@@ -6,6 +6,7 @@
   const homeRoutes = new Set(['/game/menu/main', '/game/menu/game_modes']);
   const rankingRoutes = new Set(['/leaderboard', '/my-lap-times', '/leaderboard-rankings', '/multiplayer-rankings']);
   const storeRoutes = !chartsOnly && new RegExp(`^(?:${config.store.route})$`);
+  const competitionRoutes = !chartsOnly && new RegExp(`^(?:${config.competitions.route})$`);
   const translatedText = new Map();
   const translatedAttributes = new Map();
   let lastSection;
@@ -137,6 +138,124 @@
     ['cb0c01d191aca343']: '北', ['37e67bfc3abe1d4c']: '东北', ['c00bf080c8cc9186']: '东', ['5c028b2577f29250']: '东南',
     ['d60c1322ca8b9500']: '南', ['6a02a12fb7f19199']: '西南', ['d20c0cd611f523d2']: '西', ['29e665f2acf801b2']: '西北',
   };
+  const monthNumber = new Map(
+    ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      .map((month, index) => [month, index + 1]),
+  );
+  const weekdays = { Mon: '周一', Tue: '周二', Wed: '周三', Thu: '周四', Fri: '周五', Sat: '周六', Sun: '周日' };
+  const raceDurationUnits = {
+    h: '小时', m: '分钟', s: '秒', min: '分钟', minute: '分钟', minutes: '分钟', lap: '圈', laps: '圈',
+  };
+
+  function rankedDetails(parent, text) {
+    if (parent.matches('.磕, .磸, .碛, .纠') || parent.closest('.鏳')) {
+      const duration = /^(?<race>R: )?(?<time>\d+\s*(?:minutes?|min|laps?|[hms])(?:\s+\d+\s*[ms]){0,2})$/.exec(text)?.groups;
+      if (duration) {
+        const time = duration.time.replace(/(\d+)\s*([a-z]+)/g, (_, number, unit) => `${number} ${raceDurationUnits[unit]}`);
+        return duration.race ? `正赛：${time}` : time;
+      }
+    }
+    if (parent.matches('.纊, .羨, .潪')) {
+      const round = /^Round (\d+)(?: · (Current round|Round closed|Upcoming))?$/.exec(text);
+      if (round) {
+        const state = { 'Current round': '当前轮次', 'Round closed': '本轮已结束', Upcoming: '即将开始' }[round[2]];
+        return `第 ${Number(round[1])} 轮` + (state ? ` · ${state}` : '');
+      }
+    }
+    if (parent.matches('.纙, .潐 .嫝')) {
+      const frequency = /^Every (\d+) hours?$/.exec(text);
+      if (frequency) return `每 ${frequency[1]} 小时`;
+      const daily = /^Daily · (\d{2}:\d{2}(?: & \d{2}:\d{2})*)$/.exec(text);
+      if (daily) return `每日 · ${daily[1].replaceAll(' & ', '、')}`;
+    }
+    if (parent.closest('.鐇, .纘, .潔') || parent.matches('.潈')) {
+      const formatted = text.replace(/\b(?:(Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?(\d{1,2}) ([A-Z][a-z]{2})\b/g,
+        (source, dayOfWeek, day, month) => monthNumber.has(month)
+          ? `${monthNumber.get(month)} 月 ${day} 日${dayOfWeek ? `（${weekdays[dayOfWeek]}）` : ''}` : source);
+      if (formatted !== text) return formatted;
+    }
+    if (parent.matches('.毙')) {
+      const year = /^Program (\d{4})$/.exec(text);
+      if (year) return `${year[1]} 年赛事安排`;
+    }
+    if (parent.matches('.衉')) {
+      const rating = /^(Rating|Reputation): (\d+(?:\.\d+)?)$/.exec(text);
+      if (rating) return `${rating[1] === 'Rating' ? '积分' : '信誉'}：${rating[2]}`;
+    }
+    if (parent.matches('.羡')) {
+      const progress = /^of (\d+) rounds? completed$/.exec(text);
+      if (progress) return `／ ${progress[1]} 轮已完成`;
+    }
+    if (parent.matches('.羓, .翂') && /^(?:st|nd|rd|th)$/i.test(text)) return '名';
+    if (parent.matches('.殈')) {
+      const place = /^(.+), ([^,]+)$/.exec(text);
+      const country = config.leaderboards.countries[textKey(place?.[2] ?? text)];
+      if (country) return place ? `${place[1]}，${country}` : country;
+    }
+    return null;
+  }
+
+  function translateMenuDetails(section, parent, text, id) {
+    if (section === 'ranked') return rankedDetails(parent, text);
+
+    const ranking = section === 'competitions' || section === 'leaderboards' || section === 'profile';
+    if ((ranking && parent.closest('.瑵[class*="value-"], .瑸 button > .瑐')) ||
+        (section === 'settings' && parent.closest('form.详 .瑓 :is(.瑐, .瑵[class*="value-"])'))) {
+      const country = config.leaderboards.countries[id];
+      if (country) return country;
+    }
+    if (ranking && parent.matches('.违')) {
+      const date = /^(\d{1,2}) ([A-Z][a-z]{2}) (\d{2}|\d{4})$/.exec(text);
+      if (date && monthNumber.has(date[2])) {
+        const year = date[3].length === 2 ? `20${date[3]}` : date[3];
+        return `${year}/${monthNumber.get(date[2])}/${date[1]}`;
+      }
+    }
+    if (section === 'competitions') {
+      if (parent.matches('.孺 .壂')) {
+        const remaining = /^(\d+) (day|days|hour|hours|minute|minutes) left$/.exec(text);
+        if (remaining) {
+          const unit = remaining[2].startsWith('day') ? '天' : remaining[2].startsWith('hour') ? '小时' : '分钟';
+          return `剩余 ${remaining[1]} ${unit}`;
+        }
+        const entered = /^([\d,]+) entered$/.exec(text);
+        if (entered) return `${entered[1]} 人参赛`;
+      }
+      if (parent.matches('.合.吃 .可')) {
+        const ended = /^Ended ([A-Z][a-z]{2}) (\d{1,2}), (\d{4})$/.exec(text);
+        if (ended && monthNumber.has(ended[1])) return `已于 ${ended[3]} 年 ${monthNumber.get(ended[1])} 月 ${ended[2]} 日结束`;
+      }
+      if (parent.matches('.瑸 .瑐, .瑵 span') && text.endsWith(' (all cars)')) {
+        return text.slice(0, -' (all cars)'.length) + '（全部赛车）';
+      }
+    }
+    if ((section === 'profile' || section === 'leaderboards') && parent.matches('.鴉')) {
+      const comparison = /^Beats ([\d.]+)% of the field on average, over (\d+) boards?$/.exec(text);
+      if (comparison) return `在 ${comparison[2]} 个榜单中平均超越 ${comparison[1]}% 的车手`;
+      const finish = /^Your usual finish over the last (\d+) · best P(\d+)$/.exec(text);
+      if (finish) return `最近 ${finish[1]} 场的常见名次 · 最佳第 ${finish[2]} 名`;
+    }
+    if (section === 'profile' && parent.matches('.鴤 .鴵')) {
+      const percentile = /^Top ([\d.]+)%$/.exec(text);
+      if (percentile) return `前 ${percentile[1]}%`;
+    }
+    if (section === 'profile' && parent.matches('.謄 .謎')) {
+      const stats = /^([\d,.]+) km · ([\d,]+) races? · ([\d,]+) podiums?$/.exec(text);
+      if (stats) return `${stats[1]} 公里 · ${stats[2]} 场比赛 · ${stats[3]} 次登台`;
+    }
+    if (section === 'gameOptions' && parent.matches('.姅 .嫝')) {
+      const device = /^Keyboard \((\d+)\)$/.exec(text);
+      if (device) return `键盘（${device[1]}）`;
+    }
+    if (section === 'news' && parent.matches('.辸 .辉')) {
+      const sale = /^Sale ends (\d{1,2}) ([A-Z][a-z]+)$/.exec(text);
+      const month = sale && monthNumber.get(sale[2].slice(0, 3));
+      if (month) return `优惠截至 ${month} 月 ${sale[1]} 日`;
+      const normalized = textKey(text.replace(/\s+/g, ' '));
+      return config.news.text[normalized] ?? config.store.text[normalized] ?? null;
+    }
+    return null;
+  }
 
   function sectionForPage() {
     if (location.origin !== 'https://game.raceroomracing.com') return null;
@@ -154,7 +273,7 @@
     if (path === '/game-menu/car-setup') return 'carSetup';
     if (/^\/game-menu\/options(?:\/[\w-]+){0,2}$/.test(path)) return 'gameOptions';
     if (/^\/users\/[^/]+(?:\/(?:races|statistics|achievements|leaderboards|follows))?$/.test(path)) return 'profile';
-    if (path === '/competitions') return 'competitions';
+    if (competitionRoutes.test(path)) return 'competitions';
     if (storeRoutes.test(path)) return 'store';
     return null;
   }
@@ -210,6 +329,15 @@
         }
       }
     } else if (/^\/users\/[^/]+$/.test(path)) {
+      for (const card of document.querySelectorAll('.鴊.鴤')) {
+        const title = read(card.querySelector('.鴝'));
+        if (!title) continue;
+        const entry = page.achievements[textKey(originalText(title).trim())];
+        if (!entry) continue;
+        result.set(title, entry[0]);
+        const description = read(card.querySelector('.鴉'));
+        if (description) result.set(description, entry[1]);
+      }
       for (const term of document.querySelectorAll('.謫 dl.麖 > dt')) {
         const label = read(term);
         if (!label || textKey(originalText(label).trim()) !== '04f4fe714dc35af9') continue;
@@ -463,6 +591,11 @@
           chinese = config.toolbar.text[id];
         }
       }
+      if (!chinese && !legacy && parent.matches('dialog.倬 .杄')) {
+        const car = matchLabel(text, /^(?<type>\S+) · (?<verb>\S+) (?<count>[0-9]+) (?<unit>\S+)$/,
+          { type: '66fef0810b9e2e1a', verb: 'cfdb2d7c0a10f54e', unit: ['6192a8ba805d8f10', 'f89309caa6648434'] });
+        if (car) chinese = `赛车 · 含 ${car.count} 款涂装`;
+      }
       if (!chinese && section === 'gameOptions') {
         const usable = parent.matches('.淟') && matchLabel(text, /^(?<value>\d+(?:\.\d+)?)%(?<word>.+)$/,
           { word: 'a87032334519dc84' });
@@ -512,6 +645,7 @@
         const translated = driveTranslation(parent, text, page.text);
         if (translated !== text) chinese = translated;
       }
+      if (!chinese) chinese = translateMenuDetails(section, parent, text, id);
       if (!chinese) continue;
       const target = source.replace(text, () => chinese);
       foundText.set(node, { source, target });

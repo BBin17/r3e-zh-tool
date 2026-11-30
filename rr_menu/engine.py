@@ -19,7 +19,8 @@ ASSET_NAMES = ('home-zh.js', 'home-zh.json', 'section-zh.json', 'achievements-zh
 ORIGIN = 'https://game.raceroomracing.com'
 PORT = 8080
 MENU_ROUTES = {'/game/menu/main', '/game/menu/game_modes', '/leaderboard', '/my-lap-times',
-               '/leaderboard-rankings', '/multiplayer-rankings', '/competitions', '/news', '/user-settings'}
+               '/leaderboard-rankings', '/multiplayer-rankings', '/news', '/user-settings'}
+COMPETITION_ROUTE = re.compile(r'/competitions|/competition/[0-9]+')
 # Some product slugs contain dots (e.g. mini-cooper-s-mk.3). Keep the
 # grammar shared with the overlay so detection and translation agree.
 STORE_SLUG = r'[A-Za-z0-9._~%-]+'
@@ -38,7 +39,8 @@ WATCH_EVENT = r'Local\RaceRoomHomeZhStop'
 
 
 def supports_translation(path):
-    return (path in MENU_ROUTES or STORE_ROUTE.fullmatch(path) is not None or PROFILE_ROUTE.fullmatch(path) is not None
+    return (path in MENU_ROUTES or COMPETITION_ROUTE.fullmatch(path) is not None
+            or STORE_ROUTE.fullmatch(path) is not None or PROFILE_ROUTE.fullmatch(path) is not None
             or LEGACY_ROUTES.fullmatch(path) is not None or DRIVE_ROUTE.fullmatch(path) is not None
             or RANKED_ROUTE.fullmatch(path) is not None)
 
@@ -151,6 +153,7 @@ def load_translation(directory=ASSETS, *, charts=False):
         home = load('home')
         config = load('section')
         config['store']['route'] = STORE_ROUTE.pattern
+        config['competitions']['route'] = COMPETITION_ROUTE.pattern
         config['nav'] = home['nav']
         config['home'] = {'selectors': '.坯', 'text': home['text']}
         config['profile']['text'] = config['leaderboards']['text'] | config['profile']['text']

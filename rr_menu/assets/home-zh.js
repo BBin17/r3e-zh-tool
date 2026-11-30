@@ -531,13 +531,16 @@
       if (counts) return `${counts.count} ${parent.matches('.閲') ? '款涂装' : '种布局'}`;
     }
     if (parent.matches('dl dd')) {
-      const engine = matchLabel(text, /^(?<size>[0-9]+(?:[.,][0-9]+)?)L (?<shape>[^-]+)-(?<cyl>[0-9]+) · (?<mount>[^ ]+)$/,
-        { shape: ['ef921554ecf98c76', '2448b02519cb4b28'],
-          mount: ['556816998d7e3c6d', '9d6b6dec3639b0a8', 'c76708fa9b03d1d6'] });
+      const engine = /^(?:(?:(?<size>\d+(?:[.,]\d+)?)L )?(?<shape>Inline-|Boxer-|V)(?<cyl>\d+)|Electric motor) · (?<mount>\S+)$/.exec(text)?.groups;
       if (engine) {
-        const mount = { '556816998d7e3c6d': '前置', '9d6b6dec3639b0a8': '中置', c76708fa9b03d1d6: '后置' };
-        const shape = textKey(engine.shape) === 'ef921554ecf98c76' ? '直列' : '水平对置';
-        return `${engine.size} 升 ${shape} ${engine.cyl} 缸 · ${mount[textKey(engine.mount)]}`;
+        const mounts = { '556816998d7e3c6d': '前置', '9d6b6dec3639b0a8': '中置', c76708fa9b03d1d6: '后置' };
+        const mount = mounts[textKey(engine.mount)];
+        if (mount) {
+          if (!engine.shape) return `电动机 · ${mount}`;
+          const shape = { 'Inline-': '直列', 'Boxer-': '水平对置', V: 'V 型' }[engine.shape];
+          const size = engine.size ? `${engine.size} 升 ` : '';
+          return `${size}${shape} ${engine.cyl} 缸 · ${mount}`;
+        }
       }
       const more = matchLabel(text, /^(?<names>.+) (?<join>\S+) (?<count>[0-9]+) (?<tail>\S+)$/,
         { join: '0f29c2a66beda11e', tail: 'e85541e0e515c7be' });

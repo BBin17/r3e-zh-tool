@@ -21,9 +21,9 @@ PORT = 8080
 MENU_ROUTES = {'/game/menu/main', '/game/menu/game_modes', '/leaderboard', '/my-lap-times',
                '/leaderboard-rankings', '/multiplayer-rankings', '/news', '/user-settings'}
 COMPETITION_ROUTE = re.compile(r'/competitions|/competition/[0-9]+')
-# Some product slugs contain dots (e.g. mini-cooper-s-mk.3). Keep the
-# grammar shared with the overlay so detection and translation agree.
-STORE_SLUG = r'[A-Za-z0-9._~%-]+'
+# Product slugs can contain dots, plus signs, and ampersands. Share the grammar with
+# the overlay so detection and translation agree.
+STORE_SLUG = r'[A-Za-z0-9._~%+&\-]+'
 STORE_ROUTE = re.compile(
     rf'/store(?:/(?:recommended|discounted|promotions|starter-pass|complete'
     rf'|cars(?:/{STORE_SLUG}(?:/{STORE_SLUG})?/[0-9]+)?'

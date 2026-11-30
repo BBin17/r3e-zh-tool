@@ -19,10 +19,16 @@ ASSET_NAMES = ('home-zh.js', 'home-zh.json', 'section-zh.json', 'achievements-zh
 ORIGIN = 'https://game.raceroomracing.com'
 PORT = 8080
 MENU_ROUTES = {'/game/menu/main', '/game/menu/game_modes', '/leaderboard', '/my-lap-times',
-               '/leaderboard-rankings', '/multiplayer-rankings', '/competitions', '/store',
-               '/store/cars', '/store/tracks', '/store/packs', '/store/recommended',
-               '/store/discounted', '/store/promotions', '/store/starter-pass', '/store/complete',
-               '/news', '/user-settings'}
+               '/leaderboard-rankings', '/multiplayer-rankings', '/competitions', '/news', '/user-settings'}
+# Some product slugs contain dots (e.g. mini-cooper-s-mk.3). Keep the
+# grammar shared with the overlay so detection and translation agree.
+STORE_SLUG = r'[A-Za-z0-9._~%-]+'
+STORE_ROUTE = re.compile(
+    rf'/store(?:/(?:recommended|discounted|promotions|starter-pass|complete'
+    rf'|cars(?:/{STORE_SLUG}(?:/{STORE_SLUG})?/[0-9]+)?'
+    rf'|tracks(?:/{STORE_SLUG}/{STORE_SLUG}/[0-9]+)?'
+    rf'|packs(?:/{STORE_SLUG}/[0-9]+)?))?'
+)
 PROFILE_ROUTE = re.compile(r'/users/[^/]+(?:/(?:races|statistics|achievements|leaderboards|follows))?')
 DRIVE_ROUTE = re.compile(r'/game/menu/launcher/(?:single-race|championship|track-day|leaderboard-challenge|test-cars|competition)(?:/[A-Za-z0-9_-]+){0,2}')
 RANKED_ROUTE = re.compile(r'/ranked(?:/[^/]+){0,3}|/game/menu/launcher/multiplayer')
@@ -32,7 +38,7 @@ WATCH_EVENT = r'Local\RaceRoomHomeZhStop'
 
 
 def supports_translation(path):
-    return (path in MENU_ROUTES or PROFILE_ROUTE.fullmatch(path) is not None
+    return (path in MENU_ROUTES or STORE_ROUTE.fullmatch(path) is not None or PROFILE_ROUTE.fullmatch(path) is not None
             or LEGACY_ROUTES.fullmatch(path) is not None or DRIVE_ROUTE.fullmatch(path) is not None
             or RANKED_ROUTE.fullmatch(path) is not None)
 
@@ -144,6 +150,7 @@ def load_translation(directory=ASSETS, *, charts=False):
     else:
         home = load('home')
         config = load('section')
+        config['store']['route'] = STORE_ROUTE.pattern
         config['nav'] = home['nav']
         config['home'] = {'selectors': '.坯', 'text': home['text']}
         config['profile']['text'] = config['leaderboards']['text'] | config['profile']['text']

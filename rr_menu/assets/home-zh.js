@@ -5,6 +5,7 @@
   const excluded = 'script, style, noscript, textarea, input, [contenteditable]';
   const homeRoutes = new Set(['/game/menu/main', '/game/menu/game_modes']);
   const rankingRoutes = new Set(['/leaderboard', '/my-lap-times', '/leaderboard-rankings', '/multiplayer-rankings']);
+  const storeRoutes = !chartsOnly && new RegExp(`^(?:${config.store.route})$`);
   const translatedText = new Map();
   const translatedAttributes = new Map();
   let lastSection;
@@ -154,7 +155,7 @@
     if (/^\/game-menu\/options(?:\/[\w-]+){0,2}$/.test(path)) return 'gameOptions';
     if (/^\/users\/[^/]+(?:\/(?:races|statistics|achievements|leaderboards|follows))?$/.test(path)) return 'profile';
     if (path === '/competitions') return 'competitions';
-    if (/^\/store(?:\/(?:cars|tracks|packs|recommended|discounted|promotions|starter-pass|complete))?$/.test(path)) return 'store';
+    if (storeRoutes.test(path)) return 'store';
     return null;
   }
 
@@ -380,6 +381,52 @@
     return null;
   }
 
+  function storeCardTranslation(parent, text, page) {
+    if (parent.matches('.譋')) {
+      const versions = matchLabel(text, /^(?<count>[0-9]+) (?<unit>\S+)(?: · (?<price>.+))?$/,
+        { unit: ['4671ae9768c27e33', 'c8f650ec9da9c668'] });
+      if (versions) {
+        const price = textKey(versions.price ?? '') === '1c5c36fbef82fa65' ? '免费' : versions.price;
+        return `${versions.count} 个版本${price ? ` · ${price}` : ''}`;
+      }
+      const free = matchLabel(text, /^(?<name>.+) · (?<label>\S+)$/, { label: '1c5c36fbef82fa65' });
+      if (free) return `${free.name} · 免费`;
+    }
+    if (parent.closest('.譵')) {
+      const grid = matchLabel(text, /^(?<head>.{13}) (?<name>.+) (?<tail>\S+)$/,
+        { head: '65827ae144cf5981', tail: 'af871a91e2ba7871' });
+      if (grid) return `补齐你的 ${grid.name} 赛车阵容`;
+    }
+    if (parent.matches('.閲, .豷')) {
+      const counts = matchLabel(text, /^(?<count>[0-9]+) (?<unit>\S+)$/,
+        { unit: ['6192a8ba805d8f10', 'f89309caa6648434', 'cac17cff2f19c989', 'ba9710644aaae7ef'] });
+      if (counts) return `${counts.count} ${parent.matches('.閲') ? '款涂装' : '种布局'}`;
+    }
+    if (parent.matches('dl dd')) {
+      const engine = matchLabel(text, /^(?<size>[0-9]+(?:[.,][0-9]+)?)L (?<shape>[^-]+)-(?<cyl>[0-9]+) · (?<mount>[^ ]+)$/,
+        { shape: ['ef921554ecf98c76', '2448b02519cb4b28'],
+          mount: ['556816998d7e3c6d', '9d6b6dec3639b0a8', 'c76708fa9b03d1d6'] });
+      if (engine) {
+        const mount = { '556816998d7e3c6d': '前置', '9d6b6dec3639b0a8': '中置', c76708fa9b03d1d6: '后置' };
+        const shape = textKey(engine.shape) === 'ef921554ecf98c76' ? '直列' : '水平对置';
+        return `${engine.size} 升 ${shape} ${engine.cyl} 缸 · ${mount[textKey(engine.mount)]}`;
+      }
+      const more = matchLabel(text, /^(?<names>.+) (?<join>\S+) (?<count>[0-9]+) (?<tail>\S+)$/,
+        { join: '0f29c2a66beda11e', tail: 'e85541e0e515c7be' });
+      if (more) return `${more.names}，另有 ${more.count} 项`;
+      const type = matchLabel(text, /^(?<name>.+) · (?<era>\S+)$/,
+        { name: ['09a2151ee0ef44ef', 'ecdb8efc2edaf2fa', '475260f52a65f474', 'a60721eb64aeee4f', 'c819c67574717ac1'],
+          era: 'ccd7ab041e61129f' });
+      if (type) return `${page.text[textKey(type.name)]} · ${page.text[textKey(type.era)]}`;
+    }
+    if (parent.matches('span:not([class])')) {
+      const place = /^(?<city>.+), (?<country>[^,]+)$/.exec(text)?.groups;
+      const country = page.countries[textKey(place?.country ?? text)];
+      if (country) return place ? `${place.city}，${country}` : country;
+    }
+    return null;
+  }
+
   function refresh() {
     const section = sectionForPage();
     if (section !== lastSection) restore();
@@ -448,8 +495,14 @@
         }
       }
       if (!chinese && section === 'carSetup') chinese = carSetupTranslation(parent, text, page);
-      if (!chinese && section === 'store' && parent.closest('.焧, .呕, .徹, .徸, .辜')) {
-        chinese = storeTranslation(text, page.text);
+      if (!chinese && section === 'store') {
+        if (parent.closest(page.selectors)) {
+          chinese = page.text[textKey(text.replace(/\s+/g, ' '))];
+        }
+        if (!chinese && parent.closest('.焧, .呕, .徹, .徸, .辜')) {
+          chinese = storeTranslation(text, page.text);
+        }
+        if (!chinese) chinese = storeCardTranslation(parent, text, page);
       }
       if (!chinese && section === 'replayHud' && parent.matches('.蘴 .蘽')) {
         const lap = matchLabel(text, /^(?<word>\S+)\s+(?<count>\d+)$/, { word: 'b6eb148a8b3a1b37' });
@@ -482,8 +535,13 @@
         const local = pageAttributes[name] ?? {};
         const shared = toolbarAttributes[name] ?? {};
         const id = textKey(source);
-        const target = Object.hasOwn(local, id) ? local[id] :
+        let target = Object.hasOwn(local, id) ? local[id] :
           element.closest(config.toolbar.selectors) ? shared[id] : null;
+        if (!target && section === 'store' && name === 'aria-label' && element.matches('button, [role=button]')) {
+          const pageNumber = matchLabel(source, /^(?<index>[0-9]+) (?<of>\S+) (?<total>[0-9]+)$/,
+            { of: '69343c6802bf0823' });
+          if (pageNumber) target = `第 ${pageNumber.index} 项，共 ${pageNumber.total} 项`;
+        }
         if (!target) {
           if (previous?.target === current) element.setAttribute(name, source);
           attributes.delete(name);

@@ -550,9 +550,10 @@
           era: 'ccd7ab041e61129f' });
       if (type) return `${page.text[textKey(type.name)]} · ${page.text[textKey(type.era)]}`;
     }
-    if (parent.matches('span:not([class])')) {
+    if (parent.matches('span:not([class]), .铻 > .铉')) {
       const place = /^(?<city>.+), (?<country>[^,]+)$/.exec(text)?.groups;
-      const country = page.countries[textKey(place?.country ?? text)];
+      const id = textKey(place?.country ?? text);
+      const country = page.countries[id] ?? config.leaderboards.countries[id];
       if (country) return place ? `${place.city}，${country}` : country;
     }
     return null;

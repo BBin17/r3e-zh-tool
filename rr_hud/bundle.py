@@ -17,10 +17,11 @@ from . import recipe
 
 BACKUP_DIR = 'zh-hud-backups'
 CUSTOM_FONT = f'{recipe.FONT_NAME}.ttf'
-HUD_VERSION = 3
+HUD_VERSION = 4
 _RECEIPT_PANELS = {
     1: recipe.LEGACY_PANELS,
     2: recipe.PANELS.keys() - {'message_log'},
+    3: recipe.PANELS.keys(),
     HUD_VERSION: recipe.PANELS.keys(),
 }
 CLOSE_GAME = '请先退出 RaceRoom，再操作 HUD 汉化。'

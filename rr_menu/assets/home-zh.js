@@ -148,6 +148,9 @@
   };
 
   function rankedDetails(parent, text) {
+    if (parent.matches('.殦 .殩')) {
+      return config.store.text[textKey(text.replace(/\s+/g, ' '))] ?? null;
+    }
     if (parent.matches('.磕, .磸, .碛, .纠') || parent.closest('.鏳')) {
       const duration = /^(?<race>R: )?(?<time>\d+\s*(?:minutes?|min|laps?|[hms])(?:\s+\d+\s*[ms]){0,2})$/.exec(text)?.groups;
       if (duration) {

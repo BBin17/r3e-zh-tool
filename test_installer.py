@@ -109,6 +109,14 @@ class InstallerTest(unittest.TestCase):
             self.assertEqual((hud / "message_log" / "manifest.json").read_bytes(), b"new message_log")
             bundle.prepare_launch(self.root, running=False)
             build.assert_called_once()
+
+            receipt_path = backups / recipe.RECEIPT
+            previous_receipt = bundle._receipt(hud.resolve(), backups)
+            previous_receipt["hud_version"] = 3
+            receipt_path.write_text(json.dumps(previous_receipt), encoding="utf-8")
+            bundle.prepare_launch(self.root, running=False)
+            self.assertEqual(bundle._receipt(hud.resolve(), backups)["hud_version"], bundle.HUD_VERSION)
+            self.assertEqual(build.call_count, 2)
             bundle.restore(self.root)
         self.assertFalse(backups.exists())
         for name, original in originals.items():

@@ -17,11 +17,13 @@ from . import recipe
 
 BACKUP_DIR = 'zh-hud-backups'
 CUSTOM_FONT = f'{recipe.FONT_NAME}.ttf'
-HUD_VERSION = 4
+HUD_VERSION = 5
+_PREVIOUS_PANELS = recipe.PANELS.keys() - {'message_box'}
 _RECEIPT_PANELS = {
     1: recipe.LEGACY_PANELS,
-    2: recipe.PANELS.keys() - {'message_log'},
-    3: recipe.PANELS.keys(),
+    2: _PREVIOUS_PANELS - {'message_log'},
+    3: _PREVIOUS_PANELS,
+    4: _PREVIOUS_PANELS,
     HUD_VERSION: recipe.PANELS.keys(),
 }
 CLOSE_GAME = '请先退出 RaceRoom，再操作 HUD 汉化。'
@@ -87,12 +89,16 @@ def _require_closed():
         raise RuntimeError(CLOSE_GAME)
 
 
+def _panel_dir(hud, name):
+    return hud.parent / 'message_box' / name if name == 'message_box' else hud / name
+
+
 def _manifest(hud, name):
-    return _direct(hud / name / 'manifest.json')
+    return _direct(_panel_dir(hud, name) / 'manifest.json')
 
 
 def _font(hud, name):
-    return _direct(hud / name / 'fonts' / CUSTOM_FONT)
+    return _direct(_panel_dir(hud, name) / 'fonts' / CUSTOM_FONT)
 
 
 def _hash(data: bytes) -> str:

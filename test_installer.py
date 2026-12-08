@@ -72,23 +72,9 @@ class InstallerTest(unittest.TestCase):
 
         hud = self.path.parent.parent / "Cosmo" / "hud"
         backups = self.path.parent / bundle.BACKUP_DIR
-        backups.mkdir()
         originals = {name: f"original {name}".encode() for name in recipe.PANELS}
-        old_receipt = {"hud": str(hud.resolve()), "hud_version": 2,
-                       "panels": {}, "font": bundle._hash(b"old font")}
-        for name, original in originals.items():
-            panel = hud / name
-            (panel / "fonts").mkdir(parents=True)
-            if name == "message_log":
-                (panel / "manifest.json").write_bytes(original)
-                continue
-            localized = f"old {name}".encode()
-            (panel / "manifest.json").write_bytes(localized)
-            (panel / "fonts" / bundle.CUSTOM_FONT).write_bytes(b"old font")
-            (backups / f"{name}.json").write_bytes(original)
-            old_receipt["panels"][name] = {"original": bundle._hash(original),
-                                           "localized": bundle._hash(localized)}
-        (backups / recipe.RECEIPT).write_text(json.dumps(old_receipt), encoding="utf-8")
+        panel_dirs = {name: hud / name for name in originals}
+        panel_dirs["message_box"] = hud.parent / "message_box" / "message_box"
 
         def prepare(stage, paths, *, labels):
             self.assertEqual({name: path.read_bytes() for name, path in paths.items()}, originals)
@@ -104,24 +90,38 @@ class InstallerTest(unittest.TestCase):
              patch.object(recipe, "font_available", return_value=True), \
              patch.object(recipe, "prepare", side_effect=prepare) as build, \
              patch.object(recipe, "translate_panel", return_value={"fonts": {}}):
-            bundle.prepare_launch(self.root, running=False)
-            self.assertEqual(bundle._receipt(hud.resolve(), backups)["hud_version"], bundle.HUD_VERSION)
-            self.assertEqual((hud / "message_log" / "manifest.json").read_bytes(), b"new message_log")
-            bundle.prepare_launch(self.root, running=False)
-            build.assert_called_once()
+            for previous_version in (2, 3, 4):
+                with self.subTest(previous_version=previous_version):
+                    backups.mkdir()
+                    old_receipt = {"hud": str(hud.resolve()), "hud_version": previous_version,
+                                   "panels": {}, "font": bundle._hash(b"old font")}
+                    new_panels = {"message_box", "message_log"} if previous_version == 2 else {"message_box"}
+                    for name, original in originals.items():
+                        panel = panel_dirs[name]
+                        (panel / "fonts").mkdir(parents=True, exist_ok=True)
+                        if name in new_panels:
+                            (panel / "manifest.json").write_bytes(original)
+                            continue
+                        localized = f"old {name}".encode()
+                        (panel / "manifest.json").write_bytes(localized)
+                        (panel / "fonts" / bundle.CUSTOM_FONT).write_bytes(b"old font")
+                        (backups / f"{name}.json").write_bytes(original)
+                        old_receipt["panels"][name] = {"original": bundle._hash(original),
+                                                       "localized": bundle._hash(localized)}
+                    (backups / recipe.RECEIPT).write_text(json.dumps(old_receipt), encoding="utf-8")
 
-            receipt_path = backups / recipe.RECEIPT
-            previous_receipt = bundle._receipt(hud.resolve(), backups)
-            previous_receipt["hud_version"] = 3
-            receipt_path.write_text(json.dumps(previous_receipt), encoding="utf-8")
-            bundle.prepare_launch(self.root, running=False)
-            self.assertEqual(bundle._receipt(hud.resolve(), backups)["hud_version"], bundle.HUD_VERSION)
-            self.assertEqual(build.call_count, 2)
-            bundle.restore(self.root)
-        self.assertFalse(backups.exists())
-        for name, original in originals.items():
-            self.assertEqual((hud / name / "manifest.json").read_bytes(), original)
-            self.assertFalse((hud / name / "fonts" / bundle.CUSTOM_FONT).exists())
+                    build.reset_mock()
+                    bundle.prepare_launch(self.root, running=False)
+                    self.assertEqual(bundle._receipt(hud.resolve(), backups)["hud_version"], bundle.HUD_VERSION)
+                    for name in ("message_log", "message_box"):
+                        self.assertEqual((panel_dirs[name] / "manifest.json").read_bytes(), f"new {name}".encode())
+                    bundle.prepare_launch(self.root, running=False)
+                    build.assert_called_once()
+                    bundle.restore(self.root)
+                    self.assertFalse(backups.exists())
+                    for name, original in originals.items():
+                        self.assertEqual((panel_dirs[name] / "manifest.json").read_bytes(), original)
+                        self.assertFalse((panel_dirs[name] / "fonts" / bundle.CUSTOM_FONT).exists())
 
     def test_uninstall_requires_verified_game_restore_and_allows_retry(self):
         from rr_hud import bundle, recipe
@@ -138,7 +138,7 @@ class InstallerTest(unittest.TestCase):
         localized_hash = hashlib.sha256(hud_localized).hexdigest()
         panels = {}
         for name in recipe.PANELS:
-            panel = hud / name
+            panel = bundle._panel_dir(hud, name)
             (panel / "fonts").mkdir(parents=True)
             (panel / "fonts" / bundle.CUSTOM_FONT).write_bytes(font)
             (panel / "manifest.json").write_bytes(hud_localized)
@@ -171,7 +171,7 @@ class InstallerTest(unittest.TestCase):
             def verify_restored():
                 self.assertEqual(self.path.read_bytes(), self.original)
                 for name in panels:
-                    panel = hud / name
+                    panel = bundle._panel_dir(hud, name)
                     self.assertEqual((panel / "manifest.json").read_bytes(), hud_original)
                     self.assertFalse((panel / "fonts" / bundle.CUSTOM_FONT).exists())
 

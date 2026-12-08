@@ -240,6 +240,7 @@ PANELS = {
         },
     },
     'message_log': {f'msg{i}Text': {} for i in range(8)},
+    'message_box': {'message': {}},
     'standings': {
         'sessionLabel': {
             'dc120be59da2cc6199caebaf2305fd5c5925bedf7dc1fb499e1c5ae55775c07e': '排行榜',

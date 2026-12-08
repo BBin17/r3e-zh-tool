@@ -24,10 +24,15 @@ _MESSAGE_TEXT = (
     '手动变速箱 自动变速箱 幽灵车 历史最佳 本场最快'
     '刹车偏置 牵引力控制 制动能量回收 发动机映射 FFB 倍率'
     '反打方向辅助 车身稳定控制 原厂 ABS TC MGU预设 放电速率 剩余水量'
-    '已进入游戏。已离开游戏。'
+    '已加入房间。已离开房间。 游戏'
+    '场次结束 即将进入下一场次。 正在等待仍在加载进入服务器的玩家。'
     '所挑战的幽灵车下载失败 你的排行榜成绩上传失败 竞赛连接错误 更改语言失败！'
     '：、％（）'
 )
+_MESSAGE_SIGNALS = {
+    'message_log': {element: f'{element[:-4]}_text' for element in PANELS['message_log']},
+    'message_box': {'message': 'messageBoxText'},
+}
 
 _MFD_SIGNALS = {
     'vehValue7': 'vehHeadlightsText',
@@ -136,6 +141,7 @@ def translate_panel(name: str, original: bytes, labels: Mapping[str, str] | None
         raise ValueError(f'{name} 已包含汉化字体，请先恢复原件。')
     expected = PANELS[name]
     options = MFD_OPTIONS.keys() if name == 'mfd' else set()
+    messages = _MESSAGE_SIGNALS.get(name, {})
     element_ids = expected.keys() | options
     found = set()
     for element in panel['elements']:
@@ -146,7 +152,7 @@ def translate_panel(name: str, original: bytes, labels: Mapping[str, str] | None
             continue
         if element_id in found or element.get('type') != 'text' or 'value' not in element:
             raise ValueError(f'{name} 的 {element_id} 已变化。')
-        if name == 'message_log' and element['value'] != {'signal': f'{element_id[:-4]}_text'}:
+        if element_id in messages and element['value'] != {'signal': messages[element_id]}:
             raise ValueError(f'{name} 的 {element_id} 消息信号已变化。')
         translations = expected.get(element_id, {})
         seen = set()

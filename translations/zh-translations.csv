@@ -3706,8 +3706,8 @@ $simbridge_source_editors_car_2868_description,Nissan 300ZX Z32剪影赛车在80
 $simbridge_source_editors_car_2333_2872_description,这台中置引擎原型车由5.0升Chevrolet V8发动机驱动。复合材质车身之下，是一台为让Corvette重返耐力赛最高峰而专门打造的高科技赛车。
 $simbridge_source_editors_car_2533_2874_description,自2011年首个赛季亮相以来，这台造型惊艳的鸥翼Mercedes便一直是ADAC GT Masters中最受欢迎的跑车之一。它看起来漂亮，听起来更动人，而且具备赢下比赛的实力。
 $simbridge_source_editors_car_2533_2875_description,自2011年首个赛季亮相以来，这台造型惊艳的鸥翼Mercedes便一直是ADAC GT Masters中最受欢迎的跑车之一。它看起来漂亮，听起来更动人，而且具备赢下比赛的实力。
-$MP_Player_Entered_game,已进入游戏。
-$MP_Player_left_game,已离开游戏。
+$MP_Player_Entered_game,已加入房间。
+$MP_Player_left_game,已离开房间。
 $simbridge_source_editors_car_2037_2887_description,Audi R8 LMS ULTRA是ADAC GT Masters历史上最成功超级跑车的继任者。它速度快、可靠，也深受车手喜爱，是赛车工程的一个绝佳范例，始终具备夺冠潜力。
 $MP_Join_failed_server_incompatible,加入失败：服务器不兼容
 $MP_Join_failed_server_full,加入失败：服务器已满

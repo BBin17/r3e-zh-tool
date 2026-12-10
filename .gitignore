@@ -27,3 +27,7 @@ zh-hud-backups/
 .env.*
 .venv/
 Windows-SSH.local.md
+
+# .NET 本机编译缓存
+/windows/**/bin/
+/windows/**/obj/

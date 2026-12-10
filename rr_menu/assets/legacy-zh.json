@@ -106,7 +106,7 @@
   "replayHud": {
     "selectors": ".蘭 button .瑚, .蘉, .蘬, .韠, .諂, dialog, .蘹, .蘋, .濍[popover=hint], .浥[popover=hint]",
     "scopedText": {
-      ".蘄 > .蘌:nth-child(2) .蘫": {
+      ".蘄 > .蘌 + .蘌 .蘫": {
         "3c7b7b909174693e": "车载镜头",
         "4317f53b2a253705": "自由镜头",
         "145cd5d48fb6d88a": "驾驶视角",
@@ -136,7 +136,7 @@
         "23f31ed3e4d9e9be": "车载镜头 12",
         "22f31d40d1fac400": "车载镜头 13"
       },
-      ".瑂 .嫝": {
+      ".蘄 .蘫 .瑂 .嫝": {
         "04b0013df72eec03": "选择车手",
         "324296f83bb43ec9": "选择镜头"
       }
@@ -343,6 +343,11 @@
   "gameOptions": {
     "selectors": "nav.箃 a, a.鞶, .姏 label, .蚢, .蚙, .雌, .膁, .膀, .腼, .鞁, .雜, .雘, .雹, nav.蝁, .雲, .寢, .雅, .籼, .籢, .淖, .淢, .艨, .艠, .艎, .闏, .闍, .撋, .播, .撸, .撇, .撬, .撐, .瑓 [role=option], dialog, .濍[popover=hint]",
     "scopedText": {
+      "[data-option-explanation] .蚬 > .蚈": {
+        "b37d3eba53b30c4e": "画质提升",
+        "cbecaee18056e566": "CPU 开销",
+        "28a76175f6aa67fc": "GPU 开销"
+      },
       "[data-ffb-instrument] > p": {
         "a17d38db57c84a96": "最小力抬高输出下限，强度决定曲线斜率，最大力限制输出上限。"
       },

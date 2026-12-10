@@ -33,7 +33,7 @@ STORE_ROUTE = re.compile(
 PROFILE_ROUTE = re.compile(r'/users/[^/]+(?:/(?:races|statistics|achievements|leaderboards|follows))?')
 DRIVE_ROUTE = re.compile(r'/game/menu/launcher/(?:single-race|championship|track-day|leaderboard-challenge|test-cars|competition)(?:/[A-Za-z0-9_-]+){0,2}')
 RANKED_ROUTE = re.compile(r'/ranked(?:/[^/]+){0,3}|/game/menu/launcher/multiplayer')
-LEGACY_ROUTES = re.compile(r'/game-menu/(?:garage(?:/pitstopPreset)?|car-setup|replays|replay-hud|options(?:/[A-Za-z0-9_-]+){0,2})')
+LEGACY_ROUTES = re.compile(r'/game-menu/(?:garage(?:/pitstopPreset)?|car-setup|replays|replay-hud|race-monitor|options(?:/[A-Za-z0-9_-]+){0,2})')
 GAME_BRIDGE = f"location.origin === '{ORIGIN}' && typeof window.gameClient === 'function'"
 WATCH_EVENT = r'Local\RaceRoomHomeZhStop'
 

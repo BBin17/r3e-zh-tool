@@ -1,0 +1,219 @@
+<Window x:Class="R3eZh.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Style="{StaticResource AppWindow}" WindowStartupLocation="CenterScreen"
+    Title="R3E 汉化工具" Width="780" MinWidth="670" SizeToContent="Height" Icon="app.ico">
+    <Window.Resources>
+        <SolidColorBrush x:Key="HeroBrush" Color="#1F2937"/>
+        <SolidColorBrush x:Key="HeroCaptionBrush" Color="#C7D6E9"/>
+        <SolidColorBrush x:Key="HeroDetectedBrush" Color="#A7E4C6"/>
+        <SolidColorBrush x:Key="ReadyBrush" Color="#136843"/>
+        <SolidColorBrush x:Key="ActionBrush" Color="#0865C8"/>
+        <BooleanToVisibilityConverter x:Key="WhenChecked"/>
+
+        <Style x:Key="Section" TargetType="Border" BasedOn="{StaticResource Card}">
+            <Setter Property="Padding" Value="18,10"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="FlatButton" TargetType="ButtonBase">
+            <Setter Property="Foreground" Value="{StaticResource ActionBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ButtonBase">
+                        <Border x:Name="Fill" Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="Transparent"
+                                CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fill" Property="Background" Value="#E9F2FC"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Fill" Property="Background" Value="#D9E8FA"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Fill" Property="BorderBrush" Value="{StaticResource ActionBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ExpandLink" TargetType="ToggleButton" BasedOn="{StaticResource FlatButton}">
+            <Setter Property="Content" Value="展开"/>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Content" Value="收起"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CompactButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+        </Style>
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Background" Value="#F4F6F8"/>
+            <Setter Property="BorderBrush" Value="{StaticResource RuleBrush}"/>
+            <Setter Property="Padding" Value="7,5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="19,16,19,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <Border Background="{StaticResource HeroBrush}" CornerRadius="6" Padding="19,15,18,12" Margin="0,0,0,9">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="app-icon-preview.png" Width="44" Height="44" Margin="0,0,12,0"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <StackPanel>
+                                <TextBlock Text="R3E 汉化工具" FontSize="24" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="RaceRoom Racing Experience" FontSize="13"
+                                           Foreground="{StaticResource HeroCaptionBrush}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock x:Name="VersionText" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                   FontSize="12" Foreground="{StaticResource HeroCaptionBrush}"/>
+                        <StackPanel Grid.Row="1" Margin="0,18,12,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="GameStatus" Text="正在检测 RaceRoom…" FontSize="15" FontWeight="Bold"
+                                       Foreground="{StaticResource HeroCaptionBrush}" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="LaunchStatus" Text="基础文本、网页菜单和赛中 HUD" FontSize="12"
+                                       Foreground="{StaticResource HeroCaptionBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal"
+                                    Margin="0,15,0,0" VerticalAlignment="Center">
+                            <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
+                                <Label Content="启动模式" Target="{Binding ElementName=LaunchModeBox}" FontSize="12"
+                                       Foreground="{StaticResource HeroCaptionBrush}" Padding="0,0,0,3"/>
+                                <ComboBox x:Name="LaunchModeBox" DisplayMemberPath="Title" SelectedValuePath="Mode"
+                                          Width="173" MinHeight="28" FontSize="12" VerticalContentAlignment="Center"
+                                          SelectionChanged="LaunchModeChanged"/>
+                            </StackPanel>
+                            <Button x:Name="LaunchButton" MinWidth="142" MinHeight="48" Margin="0" Click="LaunchClick"
+                                    Content="一键汉化并启动" Style="{StaticResource PrimaryButton}" IsDefault="True" IsEnabled="False"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Section}" Padding="18,12">
+                    <DockPanel>
+                        <Button x:Name="RestoreButton" DockPanel.Dock="Right" Click="RestoreClick" Content="恢复原版"
+                                Style="{StaticResource CompactButton}" MinWidth="80" VerticalAlignment="Center"
+                                FontWeight="SemiBold" Background="#F0F0F0" BorderBrush="Transparent" IsEnabled="False"/>
+                        <StackPanel Margin="0,0,12,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="基础文本" Style="{StaticResource SectionTitle}" FontSize="16"/>
+                                <TextBlock x:Name="BasicStatus" Text="等待检测" Style="{StaticResource SectionTitle}"
+                                           Foreground="{StaticResource MutedBrush}" Margin="12,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="BasicSummary" Style="{StaticResource Caption}" FontSize="12" Margin="0,4,0,0"/>
+                            <TextBlock x:Name="Components" Text="网页菜单：未启用    赛中 HUD：待检测"
+                                       Style="{StaticResource Caption}" FontSize="12" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border x:Name="GameFiles" Style="{StaticResource Section}">
+                    <StackPanel>
+                        <DockPanel>
+                            <ToggleButton x:Name="GameFilesToggle" DockPanel.Dock="Right" Style="{StaticResource ExpandLink}"
+                                          AutomationProperties.Name="游戏与文件"/>
+                            <TextBlock Text="游戏与文件" Style="{StaticResource SectionTitle}"/>
+                        </DockPanel>
+                        <StackPanel Margin="0,5,0,3"
+                                    Visibility="{Binding IsChecked, ElementName=GameFilesToggle, Converter={StaticResource WhenChecked}}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Click="BrowseGameClick" Content="选择游戏目录" Style="{StaticResource CompactButton}"/>
+                                    <Button Click="DetectClick" Content="重新检测" Style="{StaticResource CompactButton}"/>
+                                </StackPanel>
+                                <TextBox x:Name="GamePath" Text="尚未选择" Style="{StaticResource Field}"
+                                         AutomationProperties.Name="游戏安装目录"/>
+                            </DockPanel>
+                            <TextBlock x:Name="FileDetails" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,8"/>
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Click="BrowseTranslationsClick" Content="更换译文表" Style="{StaticResource CompactButton}"/>
+                                    <Button Click="DefaultTranslationsClick" Content="恢复内置译文" Style="{StaticResource CompactButton}"/>
+                                    <Button Click="OpenBackupsClick" Content="备份目录" Style="{StaticResource CompactButton}"/>
+                                    <Button Click="ShortcutClick" Content="创建桌面快捷方式" Style="{StaticResource CompactButton}"/>
+                                </StackPanel>
+                                <Label Content="翻译文件" Target="{Binding ElementName=TranslationPath}" FontSize="12"
+                                       VerticalAlignment="Center" Padding="0,0,8,0"/>
+                                <TextBox x:Name="TranslationPath" Text="内置译文" Style="{StaticResource Field}"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Section}" Margin="0">
+                    <StackPanel>
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button Click="FeedbackClick" Content="复制漏翻反馈" Style="{StaticResource FlatButton}"/>
+                                <Button Click="DiagnosticsClick" Content="复制诊断" Style="{StaticResource FlatButton}"/>
+                                <ToggleButton x:Name="OperationLogToggle" Style="{StaticResource ExpandLink}"
+                                              AutomationProperties.Name="操作日志"/>
+                            </StackPanel>
+                            <TextBlock Text="操作日志" Style="{StaticResource SectionTitle}"/>
+                        </DockPanel>
+                        <TextBox x:Name="OperationLog" Style="{StaticResource Field}"
+                                 AutomationProperties.Name="操作日志" Height="102" Margin="0,5,0,3"
+                                 VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"
+                                 Visibility="{Binding IsChecked, ElementName=OperationLogToggle, Converter={StaticResource WhenChecked}}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Margin="0,13,0,0">
+            <Grid Height="3" Background="{StaticResource RuleBrush}">
+                <ProgressBar x:Name="Progress" Minimum="0" Maximum="100" Visibility="Collapsed"
+                             Foreground="{StaticResource ActionBrush}" AutomationProperties.Name="操作进度"/>
+            </Grid>
+            <DockPanel Margin="0,7,0,0">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBlock x:Name="UpdateStatus" Style="{StaticResource Caption}" FontSize="11" VerticalAlignment="Center"/>
+                    <Button x:Name="UpdateButton" Click="UpdateClick" Content="检查更新" Style="{StaticResource FlatButton}"/>
+                    <Button Click="HelpClick" Content="使用说明" Style="{StaticResource FlatButton}"/>
+                    <Button x:Name="SponsorButton" Click="SponsorClick" Content="赞助" Style="{StaticResource FlatButton}"/>
+                    <Button Click="AboutClick" Content="关于" Style="{StaticResource FlatButton}"/>
+                </StackPanel>
+                <TextBlock x:Name="Activity" Style="{StaticResource Caption}" FontSize="12" VerticalAlignment="Center"
+                           AutomationProperties.LiveSetting="Polite" Text="就绪" Margin="0,0,12,0"/>
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>

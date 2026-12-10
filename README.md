@@ -6,7 +6,7 @@ RaceRoom Racing Experience（R3E）的非官方中文界面汉化工具。
 
 QQ 交流群 **1128386065**。
 
-主窗口的「一键汉化并启动」会准备基础文本、网页菜单和赛中 HUD 汉化，并通过 Steam 启动游戏。[查看最新发布说明](https://github.com/BBin17/r3e-zh-tool/releases/latest)
+从 0.4.0 起，正式版使用 C# / WPF。主窗口的「一键汉化并启动」会准备基础文本、网页菜单和赛中 HUD 汉化，并通过 Steam 启动游戏。[查看最新发布说明](https://github.com/BBin17/r3e-zh-tool/releases/latest)
 
 ## 下载与安装
 
@@ -65,6 +65,8 @@ R3E 汉化工具源码已在 [GitHub 公开仓库](https://github.com/BBin17/r3e
 | <img src="docs/images/donate/wechat-card.png" alt="微信支付收款码" width="320"> | <img src="docs/images/donate/alipay-card.png" alt="支付宝收款码" width="320"> |
 
 ## 开发者
+
+C# / WPF 正式版和预览版的构建方式见 [Windows WPF 版](windows/README.md)。以下 Python 构建说明供维护旧版本使用。
 
 在 Windows 上使用 Python 3.11 或更新版本。先安装项目依赖。
 

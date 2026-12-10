@@ -193,7 +193,8 @@
     if (parent.matches('.殈')) {
       const place = /^(.+), ([^,]+)$/.exec(text);
       const country = config.leaderboards.countries[textKey(place?.[2] ?? text)];
-      if (country) return place ? `${place[1]}，${country}` : country;
+      // Let the country wrap as one unit in the narrow location column.
+      if (country) return place ? `${place[1]}，${Array.from(country).join('\u2060')}` : country;
     }
     return null;
   }
@@ -270,7 +271,7 @@
     if (path === '/news') return 'news';
     if (path === '/user-settings') return 'settings';
     if (path === '/game-menu/replays') return 'replays';
-    if (path === '/game-menu/replay-hud') return 'replayHud';
+    if (path === '/game-menu/replay-hud' || path === '/game-menu/race-monitor') return 'replayHud';
     if (path === '/game-menu/garage') return 'garage';
     if (path === '/game-menu/garage/pitstopPreset') return 'pitStopPresets';
     if (path === '/game-menu/car-setup') return 'carSetup';
@@ -573,6 +574,7 @@
     const legacy = section === 'replays' || section === 'gameOptions' || section === 'garage' ||
       section === 'carSetup' || section === 'pitStopPresets' || section === 'replayHud';
     const scopedText = Object.entries(page.scopedText ?? {});
+    if (section === 'garage') scopedText.push(...Object.entries(config.replayHud.scopedText));
     const wizard = section === 'gameOptions' && /^\/game-menu\/options\/controls\/wizard\/?$/.test(location.pathname)
       ? config.controlWizard : null;
     const profileText = section === 'profile' ? profileTranslations(page) : null;

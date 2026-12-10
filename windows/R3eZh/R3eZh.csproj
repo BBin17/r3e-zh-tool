@@ -8,6 +8,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>R3E-ZH-Tool</AssemblyName>
     <Version Condition="'$(Version)' == ''">0.4.0-preview.7</Version>
+    <DefineConstants Condition="'$(NativeOfficial)' == 'true' and '$(LegacyPythonUpgrade)' == 'true'">$(DefineConstants);LEGACY_PYTHON_UPGRADE</DefineConstants>
     <ApplicationIcon>../../app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
@@ -26,4 +27,8 @@
     <EmbeddedResource Include="$(TranslationPackDir)/release-signing.pub" LogicalName="release-signing.pub" Condition="'$(TranslationPackDir)' != ''" />
     <EmbeddedResource Include="$(TranslationPackDir)/update-mirror.txt" LogicalName="update-mirror.txt" Condition="Exists('$(TranslationPackDir)/update-mirror.txt')" />
   </ItemGroup>
+  <Target Name="ValidateLegacyPythonUpgrade" BeforeTargets="CoreCompile">
+    <Error Condition="'$(NativeOfficial)' == 'true' and '$(LegacyPythonUpgrade)' != 'true' and '$(LegacyPythonUpgrade)' != 'false'"
+           Text="Use windows/build.ps1 for official releases so it can check the Python upgrade compatibility period." />
+  </Target>
 </Project>

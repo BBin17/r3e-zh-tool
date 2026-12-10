@@ -214,6 +214,7 @@ internal static class Updater
         Installation.Launch(helper, "--native-update", Environment.ProcessId.ToString(), Installation.Current, staged, hash);
     }
 
+#if LEGACY_PYTHON_UPGRADE
     internal static void ApplyLegacyHelper(int priorPid, string target, string source, string hash)
     {
         var staged = Path.GetFullPath(source);
@@ -230,6 +231,7 @@ internal static class Updater
         ApplyHelper(priorPid, destination, staged, hash);
         File.Delete(staged);
     }
+#endif
 
     internal static void ApplyHelper(int priorPid, string target, string source, string hash)
     {

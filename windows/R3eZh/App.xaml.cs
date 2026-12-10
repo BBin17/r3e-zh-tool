@@ -36,11 +36,16 @@ public partial class App : Application
                     Updater.ApplyHelper(updatePid, target, source, hash);
                     Shutdown();
                     return;
+#if LEGACY_PYTHON_UPGRADE
                 case ["--update-helper", var legacyPrior, var legacyTarget, var legacySource, var legacyHash]
                     when int.TryParse(legacyPrior, out var legacyPid):
                     Updater.ApplyLegacyHelper(legacyPid, legacyTarget, legacySource, legacyHash);
                     Shutdown();
                     return;
+#else
+                case ["--update-helper", ..]:
+                    throw new InvalidOperationException("请退出旧版工具，到 GitHub 发布页下载安装包 R3E-ZH-Tool-Setup.exe，然后覆盖安装。");
+#endif
                 case ["--cleanup-update-helper", var directory]:
                     Installation.ScheduleTempCleanup(directory);
                     if (Installation.IsInstalled) Installation.Register(Installation.Current);

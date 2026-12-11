@@ -17,13 +17,16 @@ from . import recipe
 
 BACKUP_DIR = 'zh-hud-backups'
 CUSTOM_FONT = f'{recipe.FONT_NAME}.ttf'
-HUD_VERSION = 5
-_PREVIOUS_PANELS = recipe.PANELS.keys() - {'message_box'}
+HUD_VERSION = 6
+TRANSLATION_REVISION = 4
+_V5_PANELS = recipe.PANELS.keys() - {'start_procedure'}
+_PREVIOUS_PANELS = _V5_PANELS - {'message_box'}
 _RECEIPT_PANELS = {
     1: recipe.LEGACY_PANELS,
     2: _PREVIOUS_PANELS - {'message_log'},
     3: _PREVIOUS_PANELS,
     4: _PREVIOUS_PANELS,
+    5: _V5_PANELS,
     HUD_VERSION: recipe.PANELS.keys(),
 }
 CLOSE_GAME = '请先退出 RaceRoom，再操作 HUD 汉化。'
@@ -270,7 +273,7 @@ def prepare_launch(game_dir: Path, *, running: bool) -> str:
         hud, backups = _layout(game_dir)
         with _locked(backups):
             receipt = _require_installed(hud, backups)
-            if receipt.get('hud_version', 1) != HUD_VERSION:
+            if (receipt.get('hud_version', 1), receipt.get('translation_revision', 0)) != (HUD_VERSION, TRANSLATION_REVISION):
                 raise RuntimeError('赛中 HUD 有新版译文。请退出 RaceRoom，再点「一键汉化并启动」更新。')
         return '赛中 HUD 汉化已就绪。'
     return install(game_dir, reuse_existing=True)
@@ -286,7 +289,7 @@ def install(game_dir: Path, *, reuse_existing: bool = False) -> str:
             if not reuse_existing:
                 raise ValueError('已有本地 HUD 备份，请先恢复原版。')
             previous = _require_installed(hud, backups)
-            if previous.get('hud_version', 1) == HUD_VERSION:
+            if (previous.get('hud_version', 1), previous.get('translation_revision', 0)) == (HUD_VERSION, TRANSLATION_REVISION):
                 return '赛中 HUD 汉化已就绪。'
         previous_panels = previous['panels'] if previous is not None else {}
         _check_unbacked(hud, recipe.PANELS.keys() - previous_panels.keys())
@@ -311,7 +314,8 @@ def install(game_dir: Path, *, reuse_existing: bool = False) -> str:
                     _replace(_manifest(hud, name).read_bytes(), paths[name], None)
             hashes = recipe.prepare(stage, paths, labels=labels)
             font = stage / CUSTOM_FONT
-            receipt = {'hud': str(hud), 'hud_version': HUD_VERSION, 'panels': hashes, 'font': recipe.digest(font)}
+            receipt = {'hud': str(hud), 'hud_version': HUD_VERSION, 'translation_revision': TRANSLATION_REVISION,
+                       'panels': hashes, 'font': recipe.digest(font)}
 
             # Prepare and verify the new assets before retiring the old installation.
             if previous is not None:

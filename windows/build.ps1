@@ -90,6 +90,18 @@ try {
     if ($LASTEXITCODE) { throw "NSIS installer build failed ($LASTEXITCODE)." }
     Copy-Item -LiteralPath $program -Destination (Join-Path $OutputDirectory 'R3E-ZH-Tool.exe') -Force
     Copy-Item -LiteralPath $installer -Destination (Join-Path $OutputDirectory $installerName) -Force
+    if ($official) {
+        # Dual-file Python updaters require this header even though translations are embedded.
+        $marker = Join-Path $OutputDirectory 'zh-translations.csv'
+        $header = [Text.Encoding]::ASCII.GetBytes("key,zh`n")
+        if (Test-Path -LiteralPath $marker) {
+            if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($marker)) -ne [Convert]::ToBase64String($header)) {
+                throw 'Output contains a non-marker CSV. Use a clean release directory.'
+            }
+        }
+        if ($legacyUpgrade -eq 'true') { [IO.File]::WriteAllBytes($marker, $header) }
+        elseif (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker }
+    }
     Get-Item -LiteralPath (Join-Path $OutputDirectory 'R3E-ZH-Tool.exe'), (Join-Path $OutputDirectory $installerName)
 }
 finally {

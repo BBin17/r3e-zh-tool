@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Encodings.Web;
@@ -43,7 +44,8 @@ internal static class FileOps
         Write(path, input, beforeCommit, overwrite);
     }
 
-    internal static void Write(string path, Stream input, Action? beforeCommit = null, bool overwrite = true)
+    internal static void Write(string path, Stream input, Action? beforeCommit = null, bool overwrite = true,
+        TimeSpan? waitForUnlock = null)
     {
         var folder = Path.GetDirectoryName(path)!;
         var stage = Path.Combine(folder, $".r3e-{Guid.NewGuid():N}.tmp");
@@ -55,9 +57,35 @@ internal static class FileOps
                 output.Flush(flushToDisk: true);
             }
             beforeCommit?.Invoke();
-            File.Move(stage, path, overwrite);
+            if (waitForUnlock is { } timeout)
+                MoveWhenAvailable(stage, path, overwrite, timeout);
+            else
+                File.Move(stage, path, overwrite);
         }
         finally { File.Delete(stage); }
+    }
+
+    // A Python one-file launcher can still hold its executable after its UI process exits.
+    // Retry only the atomic rename. The verified payload stays staged throughout the wait.
+    private static void MoveWhenAvailable(string stage, string path, bool overwrite, TimeSpan timeout)
+    {
+        var elapsed = Stopwatch.StartNew();
+        while (true)
+        {
+            try
+            {
+                File.Move(stage, path, overwrite);
+                return;
+            }
+            catch (Exception ex) when ((ex is IOException or UnauthorizedAccessException) &&
+                (ex.HResult & 0xffff) is 5 or 32 or 33)
+            {
+                if (elapsed.Elapsed >= timeout || !File.Exists(path) ||
+                    (File.GetAttributes(path) & FileAttributes.ReadOnly) != 0)
+                    throw new IOException($"无法替换更新文件：{path}。请退出旧工具，确认安装目录可写，再运行安装包覆盖安装。", ex);
+                Thread.Sleep(250);
+            }
+        }
     }
 
     internal static void ReplaceChecked(string path, byte[] bytes, string? previous)

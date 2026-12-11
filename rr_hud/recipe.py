@@ -11,7 +11,10 @@ import os
 from pathlib import Path
 import re
 
-from ._translations import MFD_OPTIONS, NATIVE_LABELS, PANELS
+from ._translations import (
+    DISTANCE_UNITS, MFD_OPTIONS, NATIVE_LABELS, PANELS, PIT_BUTTON_LABELS,
+    PIT_DISTANCES, START_BANNERS, START_COUNTDOWNS, START_PROMPTS,
+)
 
 
 SYSTEM_FONT = Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'Fonts' / 'msyhbd.ttc'
@@ -30,6 +33,7 @@ _MESSAGE_TEXT = (
     '：、％（）'
 )
 _MESSAGE_SIGNALS = {
+    'start_procedure': {'banner': 'spBanner', 'instruction': 'spInstruction', 'detail': 'spDetail'},
     'message_log': {element: f'{element[:-4]}_text' for element in PANELS['message_log']},
     'message_box': {'message': 'messageBoxText'},
 }
@@ -124,11 +128,48 @@ def _native_expression(element_id, value, labels):
     # Comparison is case-insensitive as in v2. The original expression is the
     # final fallback for custom presets, other languages and unknown values.
     comparison = {'op': 'uppercase', 'args': [value]}
+    choices = {labels[target]: target for target in MFD_OPTIONS[element_id] if target in labels}
+    if element_id == 'pitButtonText':
+        choices.update(PIT_BUTTON_LABELS)
     result = value
-    for target in reversed(MFD_OPTIONS[element_id]):
-        if target in labels:
-            match = {'op': 'eq', 'args': [comparison, labels[target]]}
-            result = {'op': 'if', 'args': [match, target, result]}
+    for source, target in reversed(choices.items()):
+        match = {'op': 'eq', 'args': [comparison, source]}
+        result = {'op': 'if', 'args': [match, target, result]}
+    return result
+
+
+def _op(name, *args):
+    return {'op': name, 'args': list(args)}
+
+
+def _without_prefix(value, prefix):
+    tail = _op('replace', value, prefix, '')
+    return _op('eq', value, _op('concat', prefix, tail)), tail
+
+
+def _race_prompt(panel, element, value):
+    result = value
+    if panel == 'start_procedure':
+        labels = START_BANNERS if element == 'banner' else START_PROMPTS
+        if element != 'banner':
+            for prefix, (before, after) in START_COUNTDOWNS.items():
+                matches, seconds = _without_prefix(value, prefix)
+                result = _op('if', matches, _op('concat', before, seconds, after), result)
+        for source, translation in reversed(labels.items()):
+            result = _op('if', _op('eq', value, source), translation, result)
+        return result
+
+    for prefix, translation in PIT_DISTANCES.items():
+        matches, tail = _without_prefix(value, prefix)
+        distance = value
+        for unit, localized_unit in DISTANCE_UNITS.items():
+            number = _op('replace', tail, unit, '')
+            has_unit = _op('eq', tail, _op('concat', number, unit))
+            distance = _op('if', has_unit, _op('concat', translation, number, localized_unit), distance)
+        result = _op('if', matches, distance, result)
+    if panel == 'message_log':
+        sender = {'signal': element[:-4] + '_sender'}
+        result = _op('if', _op('eq', sender, ''), result, value)
     return result
 
 
@@ -159,6 +200,8 @@ def translate_panel(name: str, original: bytes, labels: Mapping[str, str] | None
         value = _translated_value(element['value'], translations, seen) if translations else element['value']
         if seen != translations.keys():
             raise ValueError(f'{name} 的 {element_id} 文案已变化，需要重新适配。')
+        if element_id in messages:
+            value = _race_prompt(name, element_id, value)
         if element_id in options:
             value = _native_expression(element_id, value, labels or {})
         element['value'] = value
@@ -224,7 +267,10 @@ def _font_sources() -> tuple[Path, ...]:
 def _alphabet() -> str:
     return ''.join(map(chr, range(32, 127))) + ''.join(
         target for elements in PANELS.values() for labels in elements.values() for target in labels.values()
-    ) + ''.join(NATIVE_LABELS) + _MESSAGE_TEXT
+    ) + ''.join(NATIVE_LABELS) + ''.join(PIT_BUTTON_LABELS.values()) + _MESSAGE_TEXT + ''.join((
+        *START_BANNERS.values(), *START_PROMPTS.values(), *PIT_DISTANCES.values(),
+        *DISTANCE_UNITS.values(), *(part for pair in START_COUNTDOWNS.values() for part in pair),
+    ))
 
 
 def _subset_font(source, alphabet, panels):

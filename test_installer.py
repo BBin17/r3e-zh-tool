@@ -67,6 +67,69 @@ class InstallerTest(unittest.TestCase):
             self.assertEqual(self.installer.install(pack)["applied"], 2)
             self.assertTrue(self.installer.install(pack)["cached"])
 
+    def test_pit_button_keeps_current_and_legacy_actions_and_unknown_fallback(self):
+        from rr_hud import recipe
+
+        original = {"op": "uppercase", "args": [{"signal": "pitButtonText"}]}
+        legacy = {"请求进站": "REQUEST PIT STOP", "取消进站": "CANCEL PIT STOP"}
+        node = recipe._native_expression("pitButtonText", original, legacy)
+        actions = {}
+        while node.get("op") == "if":
+            condition, translation, node = node["args"]
+            self.assertEqual(condition["op"], "eq")
+            source_value, label = condition["args"]
+            self.assertEqual(source_value, {"op": "uppercase", "args": [original]})
+            actions[label] = translation
+        self.assertEqual(node, original)
+        self.assertEqual(actions["PIT IN REQUEST"], "请求进站")
+        self.assertEqual(actions["CANCEL PIT REQUEST"], "取消进站请求")
+        for translation, label in legacy.items():
+            self.assertEqual(actions[label], translation)
+
+    def test_race_prompt_signals_keep_live_values_and_player_messages(self):
+        from rr_hud import recipe
+
+        def display(node, signals):
+            if isinstance(node, str):
+                return node
+            if "signal" in node:
+                return signals[node["signal"]]
+            operation = node["op"]
+            args = node["args"]
+            if operation == "if":
+                return display(args[1] if display(args[0], signals) else args[2], signals)
+            values = [display(arg, signals) for arg in args]
+            if operation == "eq":
+                return values[0] == values[1]
+            if operation == "concat":
+                return "".join(values)
+            self.assertEqual(operation, "replace")
+            return values[0].replace(values[1], values[2])
+
+        signal = {"signal": "msg2_text"}
+        message = recipe._race_prompt("message_log", "msg2Text", signal)
+        for source, expected in [
+            ("Pit speed limit in: 77m", "距维修区限速线还有 77 米"),
+            ("Pit speed limit in: 0.5m", "距维修区限速线还有 0.5 米"),
+            ("Pit speed limit in: 24ft", "距维修区限速线还有 24 英尺"),
+            ("Pit box in: 8m", "距维修位还有 8 米"),
+            ("Pit speed limit in: 4yd", "Pit speed limit in: 4yd"),
+            ("Example: Pit speed limit in: 1m", "Example: Pit speed limit in: 1m"),
+        ]:
+            with self.subTest(source=source):
+                self.assertEqual(display(message, {"msg2_text": source, "msg2_sender": ""}), expected)
+                self.assertEqual(display(message, {"msg2_text": source, "msg2_sender": "Player"}), source)
+
+        signal = {"signal": "spInstruction"}
+        prompt = recipe._race_prompt("start_procedure", "instruction", signal)
+        for source, expected in [
+            ("Close up", "缩短与前车的距离"), ("Keep up", "跟上车队"), ("Race!", "比赛开始！"),
+            ("AI is driving. You take over in 2", "电脑驾驶，2 秒后接管"),
+            ("Other instruction", "Other instruction"),
+        ]:
+            with self.subTest(source=source):
+                self.assertEqual(display(prompt, {"spInstruction": source}), expected)
+
     def test_hud_upgrade_preserves_original_messages_for_restore(self):
         from rr_hud import bundle, recipe
 
@@ -90,12 +153,14 @@ class InstallerTest(unittest.TestCase):
              patch.object(recipe, "font_available", return_value=True), \
              patch.object(recipe, "prepare", side_effect=prepare) as build, \
              patch.object(recipe, "translate_panel", return_value={"fonts": {}}):
-            for previous_version in (2, 3, 4):
+            for previous_version in (2, 3, 4, 5, 6):
                 with self.subTest(previous_version=previous_version):
                     backups.mkdir()
                     old_receipt = {"hud": str(hud.resolve()), "hud_version": previous_version,
                                    "panels": {}, "font": bundle._hash(b"old font")}
-                    new_panels = {"message_box", "message_log"} if previous_version == 2 else {"message_box"}
+                    new_panels = {2: {"message_box", "message_log"}, 3: {"message_box"}, 4: {"message_box"}}.get(previous_version, set())
+                    if previous_version < 6:
+                        new_panels.add("start_procedure")
                     for name, original in originals.items():
                         panel = panel_dirs[name]
                         (panel / "fonts").mkdir(parents=True, exist_ok=True)
@@ -113,7 +178,7 @@ class InstallerTest(unittest.TestCase):
                     build.reset_mock()
                     bundle.prepare_launch(self.root, running=False)
                     self.assertEqual(bundle._receipt(hud.resolve(), backups)["hud_version"], bundle.HUD_VERSION)
-                    for name in ("message_log", "message_box"):
+                    for name in ("message_log", "message_box", "start_procedure"):
                         self.assertEqual((panel_dirs[name] / "manifest.json").read_bytes(), f"new {name}".encode())
                     bundle.prepare_launch(self.root, running=False)
                     build.assert_called_once()

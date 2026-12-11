@@ -27,4 +27,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File windows\build.ps1 `
 
 输出到 `dist\wpf-release`，使用原有的安装目录和发布附件名。沿用既有 Ed25519 发布清单签名流程。游戏目录中沿用 `zh-patch-backups/manifest.json` 及第 1 至 5 版 HUD 备份记录。
 
-从 0.4.0 开始，前 8 个已发布的正式版兼容 Python 0.3.44 的软件内升级。0.4.0 算第 1 个，草稿、预览版和跳过的版本号不计。构建脚本按 GitHub Releases 中已发布的较早正式版计数。第 9 个正式版起，Python 版用户可以下载安装包覆盖升级。WPF 版继续使用软件内更新。
+从 0.4.0 开始，前 8 个已发布的正式版保留 Python 版的软件内更新入口。v0.4.1 起同时支持旧版双文件更新（v0.3.2 至 v0.3.27）和签名更新（v0.3.28 至 v0.3.44）。0.4.0 算第 1 个，草稿、预览版和跳过的版本号不计。构建脚本按 GitHub Releases 中已发布的较早正式版计数。第 9 个正式版起，Python 版用户可以下载安装包覆盖升级。WPF 版继续使用软件内更新。

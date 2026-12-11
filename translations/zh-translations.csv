@@ -531,8 +531,8 @@ $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringGripWeight,�
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringGripWeight_Notes,自定义力反馈转向抓地配重力
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackCurbEffects,路肩振动
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackCurbEffects_Notes,路肩产生的振动强度
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackCurbPull,力反馈路肩拉扯
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackCurbPull_Notes,自定义力反馈路肩拉扯
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackCurbPull,压路肩时的方向盘拉力
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackCurbPull_Notes,调整车轮压过路肩时方向盘受到的拉力。
 $InGame_Shared_LeaderboardChallengeGameType,排行榜挑战
 $Country_Australia,澳大利亚
 $Country_Austria,奥地利
@@ -886,7 +886,7 @@ $simbridge_source_editors_car_caritem_1800_description,Mistral M530 是一台可
 $simbridge_source_editors_car_caritem_1803_description,这是 Mistral 的开放式座舱原型赛车。M531 搭载 8 缸发动机，输出 450 马力。这样的动力加上充沛的下压力，使它成为场上最快的赛车之一。
 $simbridge_source_editors_car_caritem_nissan_gt-r_gt3_description,每个车迷都认得“GT-R”那副极具辨识度的身板，把它开到赛道上，也永远不缺拥趸。GT-R GT3 采用 Nissan 久经考验、爆发力强且极其可靠的 3.8 V6 双涡轮增压发动机。来自东方的科技闪电。
 $simbridge_source_editors_car_caritem_1834_description,"CTR 3 的 3.8 升双涡轮水平对置 6 缸发动机在 7,100 rpm 时输出 698 HP，4,000 rpm 时最大扭矩为 708 ft/lbs。紧凑的结构与高性能，在这台发动机上合二为一。"
-$simbridge_source_editors_car_caritem_1837_description,它是世界上最快的量产车之一，0-60 加速仅需 3.2 秒，极速超过 350 km/h。水平对置 6 缸发动机响应随叫随到，配合平衡出色的底盘，在任何比赛中都是潜在的赢家。
+$simbridge_source_editors_car_caritem_1837_description,这是全球最快的量产车之一。从静止加速至 60 英里/小时只需 3.2 秒，最高时速超过 350 公里/小时。水平对置六缸发动机响应迅速，配合平衡出色的底盘，让这辆车在赛场上具备争胜实力。
 $simbridge_source_editors_car_caritem_1862_description,BMW 1985 635 CSi Gr. A 由 BMW 著名的 M 部门开发。活跃于赛场的那段岁月里，它在澳大利亚、美国和欧洲各地打响了名号，成为一位凶悍而声浪迷人的对手。
 $simbridge_source_editors_car_caritem_mclaren_mp4_12c_gtr3_description,McLaren MP4-12C GT3 建立在革命性的轻量化设计与一体成型碳纤维车架之上。McLaren 全新的 600 马力涡轮增压 V8 发动机，让它成为一股不可小觑的力量。
 $simbridge_source_editors_car_caritem_2037_description,2012 款 Audi R8 LMS Ultra 搭载 5.2 升 V10 发动机，最大功率 570 HP，并在空气动力学上做了多项改进，包括前机盖散热百叶窗和全新尾翼。
@@ -2197,13 +2197,13 @@ $InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_ToeInFront_Text,束角
 $InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_Bump_Text,压缩
 $InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_Rebound_Text,回弹
 $InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_Springs_Text,弹簧
-$InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_Camber_Text,倾角
+$InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_Camber_Text,外倾角
 $InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_RideHeight_Text,车身高度
 $InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_ToeInRear_Text,束角
 $InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_Bump_Text,压缩
 $InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_Rebound_Text,回弹
 $InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_Springs_Text,弹簧
-$InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_Camber_Text,倾角
+$InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_Camber_Text,外倾角
 $InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_RideHeight_Text,车身高度
 $InGame_GarageScreen_CarSetup_BoxBrakes_Option_BrakePressure_Text,刹车压力
 $InGame_GarageScreen_CarSetup_BoxBrakes_Option_BrakeBias_Text,刹车偏置
@@ -6456,7 +6456,7 @@ $Menu_ADAC14_Retail_ExitScreenButton_1_Text,激活 %Lhttp://game.raceroom.com
 $Menu_ADAC14_Retail_ExitScreenButton_2_Text,竞赛 %Lhttp://game.raceroom.com/partners/ADAC_GT_Masters
 $Menu_ADAC14_Retail_ExitScreenButton_3_Text,退出
 $Menu_Options_ControllerSettings_Advanced_BrakeRange,刹车上限死区
-$Menu_Options_ControllerSettings_Advanced_BrakeRange_Notes,调整以添加上限死区。适用于“Load Cell”踏板
+$Menu_Options_ControllerSettings_Advanced_BrakeRange_Notes,调高此项可让刹车更早达到最大输入，适合压感刹车踏板。
 $Menu_Options_ControllerSettings_Advanced_ClutchRange,离合器上限死区
 $Menu_Options_ControllerSettings_Advanced_ClutchRange_Notes,调整以给离合器添加上限死区
 $Menu_Options_ControllerSettings_Advanced_ShiftDeltaTime,防止连续换挡
@@ -6826,7 +6826,7 @@ $gameplay_setting_success_weight_bool_display_name,成功配重
 $gameplay_setting_race_session_length_type_display_name,比赛长度类型
 $gameplay_setting_race_session_length_type_minutes,分钟
 $gameplay_setting_race_session_length_type_laps,圈数
-$gameplay_setting_grid_order_display_name,第二场发车格
+$gameplay_setting_grid_order_display_name,第二场发车顺序
 $gameplay_setting_grid_order_own_qualifying,排位赛
 $gameplay_setting_grid_order_reverse_previous_qualifying,排位赛1倒序
 $gameplay_setting_grid_order_race_result,第一场结果
@@ -7627,7 +7627,7 @@ $simbridge_source_editors_car_11320_description,在基于 FK1 车型的前代版
 $simbridge_source_editors_car_11323_description,借助3D打印技术，一种全新形态的赛车逐渐成形：2.0 TSI 发动机输出340hp，极速可达265km/h，峰值扭矩410Nm，配合换挡更快的6速序列式变速箱与更合理的重量分配。
 $simbridge_source_editors_car_11325_description,第四代 Audi A3 发布之后，Audi 将 RS 3 LMS 的这一进化版本带到了2021赛季 FIA WTCR。
 $simbridge_source_editors_car_11328_description,Lynk & Co 03 TCR 由 Geely Group Motorsport 打造，由 Cyan Racing 驾驶，出征 Lynk & Co 的首个 FIA WTCR 赛季。按照规则，该车搭载 2.0 升四缸涡轮增压发动机，输出 350hp、420Nm。Yvan Muller、Thed Björk、Andy Priaulx 和 Yann Ehrlacher 四位车手参与了 Cyan Racing 主导的研发工作。
-$simbridge_source_editors_car_11342_description,Mazda 进军 DPi 原型车组别的作品从2017年一直征战到2021年，最终赢下了 Road Atlanta、Sebring 和 Daytona 等经典北美赛事。它以 LMP2 底盘为核心开发，却远不止于此。2升涡轮发动机不知怎么榨出了疯狂的600hp，碳纤维车身则被包裹在一套效率极高的空气动力学套件之中。
+$simbridge_source_editors_car_11342_description,马自达 RT24-P 于 2017 至 2021 年参加 DPi 原型车组比赛，曾在亚特兰大公路赛道、赛百灵和代托纳赢得北美经典耐力赛。这辆赛车以 LMP2 底盘为基础，搭配碳纤维车身和高效的空气动力学套件，2.0 升涡轮增压发动机可输出 600 马力。
 $HaloVisibilityToggle_Note,切换座舱视角下 HALO 的渲染
 $HaloVisibilityToggle,HALO 显示 开/关
 $Menu_Options_Keybinding_Control___Activate_Fifth_MGU_preset,MGU 预设 5
@@ -7696,8 +7696,8 @@ $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackUndersteerEffect_Not
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackUndersteerEffect,FFB 转向不足效果
 $simbridge_source_editors_car_12237_description,BMW 2022年的 GT3 利器，速度与凶悍外形一样出众；它也是新一代“对车手友好”的 GT 赛车之一，搭载最新的 KW 悬挂技术。这台前沿赛车已为 BMW 拿下多场胜利，包括2023年 Dubai 24 Hours。
 $simbridge_source_editors_car_12240_description,全新 Mercedes-AMG GT3 以焕然一新的设计语言令人过目难忘：抢眼的前包围、辨识度极高的翼片，以及全新的前扩散器。2020年初，它在客户赛车赛场完成首秀，此后带领众多车队登上最高领奖台。
-$simbridge_source_editors_car_12319_description,Audi 的 GT3 Evo II 继续把这台 R8 LMS 打磨得更加锋利。速度更快，空气动力学更高效，悬挂也得到升级，那台低吼的 V10 发动机一耳就能认出。R8 LMS 于2008年开发、2009年首次参赛，两代车型、多次进化，累计生产近300台。R8 已在24小时耐力赛中拿下13场全场胜利，在12小时赛事中赢得8场，还有数不清的分站冠军——这足以让它稳稳占据 GT3 万神殿中的一席。
-$simbridge_source_editors_car_12352_description,Audi 的 GT3 Evo II 继续把这台 R8 LMS 打磨得更加锋利。速度更快，空气动力学更高效，悬挂也得到升级，那台低吼的 V10 发动机一耳就能认出。R8 LMS 于2008年开发、2009年首次参赛，两代车型、多次进化，累计生产近300台。R8 已在24小时耐力赛中拿下13场全场胜利，在12小时赛事中赢得8场，还有数不清的分站冠军——这足以让它稳稳占据 GT3 万神殿中的一席。
+$simbridge_source_editors_car_12319_description,升级到 GT3 Evo II 后，奥迪 R8 LMS 的速度更快，空气动力学效率更高，悬架也经过改进。V10 发动机独特的轰鸣声一听就能认出来。R8 LMS 于 2008 年开始研发，2009 年首次参赛。历经两代车型和多次升级，共生产了近 300 辆。除了众多单场胜利，R8 还在 24 小时耐力赛中 13 次夺得全场冠军，在 12 小时耐力赛中 8 次夺得全场冠军，成为 GT3 赛场上的代表车型之一。
+$simbridge_source_editors_car_12352_description,升级到 GT3 Evo II 后，奥迪 R8 LMS 的速度更快，空气动力学效率更高，悬架也经过改进。V10 发动机独特的轰鸣声一听就能认出来。R8 LMS 于 2008 年开始研发，2009 年首次参赛。历经两代车型和多次升级，共生产了近 300 辆。除了众多单场胜利，R8 还在 24 小时耐力赛中 13 次夺得全场冠军，在 12 小时耐力赛中 8 次夺得全场冠军，成为 GT3 赛场上的代表车型之一。
 $simbridge_source_editors_car_12405_description,每一台新 Ferrari 都与众不同，296 GT3 也不例外。设计现代而大胆，这台中后置发动机的猛兽用2.9升双涡轮 V6 输出600hp；它在 Nürburgring 24 Hours 上首秀即夺冠，而那场比赛正是在令人生畏的 Nordschleife 赛道上举行。
 $simbridge_source_editors_car_12421_description,每一台新 Ferrari 都与众不同，296 GT3 也不例外。设计现代而大胆，这台中后置发动机的猛兽用2.9升双涡轮 V6 输出600hp；它在 Nürburgring 24 Hours 上首秀即夺冠，而那场比赛正是在令人生畏的 Nordschleife 赛道上举行。
 $simbridge_source_editors_car_12430_description,"BMW M8 GTE 是一台为耐力赛而生、志在登顶的顶级赛车。M8 GTE 在2017年法兰克福车展亮相，标志着 BMW 在阔别六年之后重返 Le Mans 及其他重要赛事。这台赛车搭载基于4.4升 BMW S63 双涡轮 V8 发动机改造而来的动力单元，针对比赛条件下的性能与效率做了优化。
@@ -7737,7 +7737,7 @@ $AutoExposurePercentage,自动曝光强度
 $Highest_Text,超高
 $OVERCAST,阴天
 $simbridge_source_editors_car_12771_description,Lamborghini Huracán GT3 EVO2代表着意大利赛车工程的巅峰。作为Huracán GT3系列的最新进化，它拥有更强的空气动力学、前沿技术与强悍的自然吸气V10发动机。EVO2以毫不妥协的性能为目标，下压力与操控进一步提升，成为赛道上的统治力量。坐进这台竞速杰作，释放只有Lamborghini才能给予的原始动力与敏捷。
-$simbridge_source_editors_car_12788_description,Audi 的 GT3 Evo II 继续把这台 R8 LMS 打磨得更加锋利。速度更快，空气动力学更高效，悬挂也得到升级，那台低吼的 V10 发动机一耳就能认出。R8 LMS 于2008年开发、2009年首次参赛，两代车型、多次进化，累计生产近300台。R8 已在24小时耐力赛中拿下13场全场胜利，在12小时赛事中赢得8场，还有数不清的分站冠军——这足以让它稳稳占据 GT3 万神殿中的一席。
+$simbridge_source_editors_car_12788_description,升级到 GT3 Evo II 后，奥迪 R8 LMS 的速度更快，空气动力学效率更高，悬架也经过改进。V10 发动机独特的轰鸣声一听就能认出来。R8 LMS 于 2008 年开始研发，2009 年首次参赛。历经两代车型和多次升级，共生产了近 300 辆。除了众多单场胜利，R8 还在 24 小时耐力赛中 13 次夺得全场冠军，在 12 小时耐力赛中 8 次夺得全场冠军，成为 GT3 赛场上的代表车型之一。
 $simbridge_source_editors_car_12790_description,BMW 2022年的 GT3 利器，速度与凶悍外形一样出众；它也是新一代“对车手友好”的 GT 赛车之一，搭载最新的 KW 悬挂技术。这台前沿赛车已为 BMW 拿下多场胜利，包括2023年 Dubai 24 Hours。
 $simbridge_source_editors_car_12792_description,每一台新 Ferrari 都与众不同，296 GT3 也不例外。设计现代而大胆，这台中后置发动机的猛兽用2.9升双涡轮 V6 输出600hp；它在 Nürburgring 24 Hours 上首秀即夺冠，而那场比赛正是在令人生畏的 Nordschleife 赛道上举行。
 $simbridge_source_editors_car_12795_description,Lamborghini Huracán GT3 EVO2代表着意大利赛车工程的巅峰。作为Huracán GT3系列的最新进化，它拥有更强的空气动力学、前沿技术与强悍的自然吸气V10发动机。EVO2以毫不妥协的性能为目标，下压力与操控进一步提升，成为赛道上的统治力量。坐进这台竞速杰作，释放只有Lamborghini才能给予的原始动力与敏捷。
@@ -7781,7 +7781,7 @@ $simbridge_source_editors_track_trackitem_13119_description,Hockenheimring的漂
 $simbridge_source_editors_car_13172_description,BMW GT3主力车型的最新进化，带来更精细的空气动力学、更高的传动效率与最新的KW悬架套件。成果是一台更稳定、更灵敏的M4 GT3，把稳定性与速度推向耐力赛的更深处。
 $simbridge_source_editors_car_13174_description,McLaren 720S GT3 EVO，英国赛车造诣的终极体现。GT3 EVO在前作成功的基础上，带来升级的空气动力学、精调的悬架，以及响应更为迅捷的双涡轮增压V8发动机。它专为卓越速度与精准度而工程化，驾驶体验无可比拟。坐进座舱，驾驶McLaren 720S GT3 EVO征服赛道，感受创新与性能的共振。
 $simbridge_source_editors_car_13183_description,Renault Laguna Supertouring是一款按90年代末Super Touring规则打造的赛车化轿车。它曾征战BTCC等系列赛，配备自然吸气2.0L发动机、序列式变速箱与竞赛取向的空气动力学套件。凭借灵活的车身与轻量化设计，Laguna在与国际强敌的较量中屡有斩获。
-$simbridge_source_editors_car_13190_description,Audi 的 GT3 Evo II 继续把这台 R8 LMS 打磨得更加锋利。速度更快，空气动力学更高效，悬挂也得到升级，那台低吼的 V10 发动机一耳就能认出。R8 LMS 于2008年开发、2009年首次参赛，两代车型、多次进化，累计生产近300台。R8 已在24小时耐力赛中拿下13场全场胜利，在12小时赛事中赢得8场，还有数不清的分站冠军——这足以让它稳稳占据 GT3 万神殿中的一席。
+$simbridge_source_editors_car_13190_description,升级到 GT3 Evo II 后，奥迪 R8 LMS 的速度更快，空气动力学效率更高，悬架也经过改进。V10 发动机独特的轰鸣声一听就能认出来。R8 LMS 于 2008 年开始研发，2009 年首次参赛。历经两代车型和多次升级，共生产了近 300 辆。除了众多单场胜利，R8 还在 24 小时耐力赛中 13 次夺得全场冠军，在 12 小时耐力赛中 8 次夺得全场冠军，成为 GT3 赛场上的代表车型之一。
 $Mandatory_Pitstop_Virtual_Energy,虚拟能量
 $InGame_DTMHud_Overlay_StopAndGoPenalty_Virtual_Energy_Description,虚拟能量耗尽
 $Menu_Shared_ManualWithAutoBlip,手动 + 自动补油
@@ -7948,3 +7948,12 @@ $InGame_Overlay_TrackLimitsWarning,赛道边界
 $InGame_Overlay_TrackLimitsBanked,已累计
 $Menu_Mirror_OwnCar_Notes,在座舱后视镜中显示本车车身。需要“中”或“高”后视镜质量。
 $Menu_Mirror_OwnCar,后视镜中的本车
+$simbridge_source_editors_car_14155_description,"这辆前轮驱动的四门赛车制造于 1999 年，符合 Super Touring 的 2 升组别规则。它采用右舵布局，2.0 升自然吸气四缸发动机通过六速序列式变速箱驱动前轮。游戏中最大功率为 294 bhp，含车手重 1,055 公斤。
+涂装来自 1997 至 1999 年英国房车锦标赛和 1998 年德国 STW 房车赛。在 RaceRoom 的 Super Touring 组，它与阿尔法·罗密欧 156、奥迪 A4、宝马 320i、福特 Mondeo、本田 Accord、欧宝 Vectra、标致 406、雷诺 Laguna、沃尔沃 850 和 S40 同场竞技。"
+$simbridge_source_editors_car_14164_description,"这是第五代 Clio Cup 的 2024 年改款车型，参加了 2026 年 Clio Cup 系列赛。它搭载 1.3 升涡轮增压四缸发动机，通过序列式变速箱驱动前轮。
+2026 年赛季在欧洲设有七站，多数与 Ultimate Cup Series 同场举行。游戏收录了 GPA Racing、Rangoni Corse、Milan Compétition、GM Sport、Stucki Motorsport 和 Westbourne Motorsport 等参赛车队的涂装。David Pouget 和 GPA Racing 分别夺得了 2025 年车手和车队冠军。Clio 在 RaceRoom 中设有独立组别。"
+$simbridge_source_editors_car_14161_description,"这款改款 911 Cup 于 2025 年 8 月亮相，从 2026 赛季起在保时捷美孚 1 号超级杯和部分卡雷拉杯赛事中接替 992 GT3 Cup。保时捷将车名简化为 911 Cup。它基于 992.2 代 911 打造，车头沿用了同期 911 GT3 的设计。
+4.0 升自然吸气水平对置六缸发动机输出 512 bhp，比前款多 10 bhp，搭配六速序列式变速箱。截至 2025 年 8 月，保时捷已为单一车型赛事制造了 5,381 辆 911。在 RaceRoom 中，这款车与耐力赛版 992 同属保时捷 992 GT3 Cup 组。"
+$simbridge_source_editors_track_trackitem_9656_description,"第戎-普勒努瓦赛道坐落在法国勃艮第的丘陵间，靠近第戎市。赛道于 1972 年 5 月启用，为举办 1977 年法国大奖赛而延长至现在的 3.801 公里。
+这里举办过六场 F1 大奖赛，分别是 1974、1977、1979、1981 和 1984 年的法国大奖赛，以及 1982 年的瑞士大奖赛。1979 年，让-皮埃尔·雅布依为雷诺拿下 F1 涡轮增压赛车的首胜，同场的吉尔·维伦纽夫和勒内·阿尔努则为第二名展开了轮对轮的较量。如今，法国 FFSA GT 锦标赛仍在这里举行。
+赛道按顺时针方向行驶，共有 12 个弯，高低落差约 30 米，节奏流畅，平均速度很高。"

@@ -17,6 +17,20 @@ import updater
 
 
 class UpdateFilesTest(unittest.TestCase):
+
+    def test_native_python_compatibility_marker_counts_published_stable_releases(self):
+        from release_signing import needs_legacy_csv
+
+        def release(tag, **fields):
+            return {"tag_name": tag, "published_at": "2026-12-11", "prerelease": False, "draft": False, **fields}
+
+        published = [release(f"v0.4.{i}") for i in (0, 1, 2, 4, 5, 6, 8)]
+        noise = [release("v0.3.44"), release("v0.4.0"), release("v0.4.3", draft=True),
+                 release("v0.4.7", prerelease=True), release("v0.4.9", published_at=None)]
+        self.assertTrue(needs_legacy_csv("v0.4.10", published + noise))
+        self.assertFalse(needs_legacy_csv("v0.4.11", published + [release("v0.4.10")] + noise))
+        self.assertTrue(needs_legacy_csv("v0.4.10", published + [release("v0.4.10")] + noise))
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="更新 %R3E_TEST% ")
         self.addCleanup(self.temp.cleanup)

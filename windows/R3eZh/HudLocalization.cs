@@ -11,7 +11,8 @@ internal sealed class HudLocalization
 {
     private const string FontName = "r3eracezh";
     private const string ReceiptName = "receipt.json";
-    private const int Version = 5;
+    private const int Version = 6;
+    private const int TranslationRevision = 4;
     private static readonly Regex Digest = new(@"\A[0-9a-f]{64}\z");
     private static readonly Lazy<JsonObject> Definitions =
         new(() => JsonNode.Parse(Assets.Read("HudTranslations.json"))!.AsObject());
@@ -34,7 +35,7 @@ internal sealed class HudLocalization
     }
 
     private sealed record PanelHash(string Original, string Localized);
-    private sealed record Receipt(string Hud, int Version, string Font, Dictionary<string, PanelHash> Panels);
+    private sealed record Receipt(string Hud, int Version, int Revision, string Font, Dictionary<string, PanelHash> Panels);
 
     private string Panel(string name) => name == "message_box"
         ? Path.Combine(Path.GetDirectoryName(hud)!, "message_box", name) : Path.Combine(hud, name);
@@ -54,8 +55,9 @@ internal sealed class HudLocalization
     private static HashSet<string> Expected(int version) => version switch
     {
         1 => ["timing_panel", "pit_limiter", "status_strip"],
-        2 => Names.Where(name => name is not ("message_log" or "message_box")).ToHashSet(),
-        3 or 4 => Names.Where(name => name != "message_box").ToHashSet(),
+        2 => Names.Where(name => name is not ("message_log" or "message_box" or "start_procedure")).ToHashSet(),
+        3 or 4 => Names.Where(name => name is not ("message_box" or "start_procedure")).ToHashSet(),
+        5 => Names.Where(name => name != "start_procedure").ToHashSet(),
         Version => Names.ToHashSet(),
         _ => throw new InvalidDataException("此 HUD 备份需要兼容的汉化工具版本。")
     };
@@ -85,12 +87,12 @@ internal sealed class HudLocalization
         var files = Directory.EnumerateFileSystemEntries(FileOps.Direct(backups)).Select(Path.GetFileName);
         if (!files.ToHashSet().SetEquals(panels.Keys.Select(name => name + ".json").Append(ReceiptName)))
             throw new InvalidDataException("HUD 备份目录包含未知文件或缺少原件。");
-        return new Receipt(hud, version, font, panels);
+        return new Receipt(hud, version, json["translation_revision"]?.GetValue<int>() ?? 0, font, panels);
     }
 
     private void WriteReceipt(string folder, Receipt receipt)
     {
-        var json = new { hud = receipt.Hud, hud_version = receipt.Version, font = receipt.Font,
+        var json = new { hud = receipt.Hud, hud_version = receipt.Version, translation_revision = receipt.Revision, font = receipt.Font,
             panels = receipt.Panels.ToDictionary(item => item.Key,
                 item => new { original = item.Value.Original, localized = item.Value.Localized }) };
         FileOps.Write(Path.Combine(folder, ReceiptName), JsonSerializer.SerializeToUtf8Bytes(json, FileOps.JsonOptions));
@@ -135,7 +137,7 @@ internal sealed class HudLocalization
         if (previous is not null)
         {
             if (!Verify(backups, previous)) throw new InvalidDataException("HUD 安装不完整，请先恢复原版。");
-            if (previous.Version == Version) return "赛中 HUD 汉化已就绪。";
+            if (previous.Version == Version && previous.Revision == TranslationRevision) return "赛中 HUD 汉化已就绪。";
         }
 
         var stage = Path.Combine(Path.GetDirectoryName(backups)!, $".r3e-hud-stage-{Guid.NewGuid():N}");
@@ -166,7 +168,7 @@ internal sealed class HudLocalization
                 FileOps.Write(Original(originalFolder, name), bytes, overwrite: false);
             }
             var font = HudFont.Create(panels, Recipe["alphabet"]!.GetValue<string>(), stage);
-            var receipt = new Receipt(hud, Version, FileOps.Hash(font), Names.ToDictionary(name => name,
+            var receipt = new Receipt(hud, Version, TranslationRevision, FileOps.Hash(font), Names.ToDictionary(name => name,
                 name => new PanelHash(FileOps.Hash(originals[name]), FileOps.Hash(packets[name]))));
             WriteReceipt(originalFolder, receipt);
 
@@ -326,6 +328,8 @@ internal sealed class HudLocalization
                 if (!seen.SetEquals(table.Select(entry => entry.Key)))
                     throw new InvalidDataException($"{name} 的 {id} HUD 文案已变化。");
             }
+            if (messages[id] is JsonValue sourceSignal)
+                value = RacePrompt(name, id, sourceSignal.GetValue<string>());
             if (options[id] is JsonArray choices)
                 value = NativeExpression(id, value, choices, labels);
             element["value"] = value?.DeepClone();
@@ -360,6 +364,47 @@ internal sealed class HudLocalization
     private static JsonObject Expression(string operation, params JsonNode?[] args) =>
         new() { ["op"] = operation, ["args"] = new JsonArray(args) };
 
+    private static (JsonObject Matches, JsonObject Tail) WithoutPrefix(string signal, string prefix)
+    {
+        var tail = Expression("replace", Signal(signal), prefix, "");
+        return (Expression("eq", Signal(signal), Expression("concat", prefix, tail.DeepClone())), tail);
+    }
+
+    private static JsonObject RacePrompt(string panel, string id, string signal)
+    {
+        var result = Signal(signal);
+        if (panel == "start_procedure")
+        {
+            var table = id == "banner" ? "startBanners" : "startPrompts";
+            if (id != "banner")
+                foreach (var (prefix, pair) in Recipe["startCountdowns"]!.AsObject())
+                {
+                    var (matches, seconds) = WithoutPrefix(signal, prefix);
+                    result = Expression("if", matches, Expression("concat",
+                        pair![0]!.DeepClone(), seconds, pair[1]!.DeepClone()), result);
+                }
+            foreach (var (source, translation) in Recipe[table]!.AsObject().Reverse())
+                result = Expression("if", Expression("eq", Signal(signal), source), translation!.DeepClone(), result);
+            return result;
+        }
+
+        foreach (var (prefix, translation) in Recipe["pitDistances"]!.AsObject())
+        {
+            var (matches, tail) = WithoutPrefix(signal, prefix);
+            var distance = Signal(signal);
+            foreach (var (unit, localizedUnit) in Recipe["distanceUnits"]!.AsObject())
+            {
+                var number = Expression("replace", tail.DeepClone(), unit, "");
+                var hasUnit = Expression("eq", tail.DeepClone(), Expression("concat", number.DeepClone(), unit));
+                distance = Expression("if", hasUnit,
+                    Expression("concat", translation!.DeepClone(), number, localizedUnit!.DeepClone()), distance);
+            }
+            result = Expression("if", matches, distance, result);
+        }
+        return panel == "message_log"
+            ? Expression("if", Expression("eq", Signal(id[..^4] + "_sender"), ""), result, Signal(signal)) : result;
+    }
+
     private static JsonNode? NativeExpression(string id, JsonNode? source, JsonArray choices,
         Dictionary<string, string> labels)
     {
@@ -369,14 +414,20 @@ internal sealed class HudLocalization
             source is JsonObject expression && expression["op"]?.GetValue<string>() == "if";
         if (!valid) throw new InvalidDataException($"mfd 的 {id} 状态表达式已变化。");
         var test = Expression("uppercase", source?.DeepClone());
-        var result = source?.DeepClone();
-        foreach (var item in choices.Reverse())
+        var translations = new Dictionary<string, string>();
+        foreach (var choice in choices)
         {
-            var translation = item!.GetValue<string>();
+            var translation = choice!.GetValue<string>();
             if (labels.TryGetValue(translation, out var original))
-                result = Expression("if", Expression("eq", test.DeepClone(), JsonValue.Create(original)),
-                    JsonValue.Create(translation), result);
+                translations[original] = translation;
         }
+        if (id == "pitButtonText")
+            foreach (var (original, translation) in Recipe["pitButtonLabels"]!.AsObject())
+                translations[original] = translation!.GetValue<string>();
+        var result = source?.DeepClone();
+        foreach (var (original, translation) in translations.Reverse())
+            result = Expression("if", Expression("eq", test.DeepClone(), JsonValue.Create(original)),
+                JsonValue.Create(translation), result);
         return result;
     }
 }

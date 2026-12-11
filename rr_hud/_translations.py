@@ -1,5 +1,46 @@
 """Scoped Chinese labels with SHA-256 matches for locally sourced text."""
 
+START_BANNERS = {
+    'ROLLING START': '滚动发车',
+    'START CORRIDOR': '发车通道',
+    'GREEN': '绿旗',
+    'FORMATION LAP': '编队圈',
+    'PIT LANE START': '维修区发车',
+}
+
+START_PROMPTS = {
+    'Close up': '缩短与前车的距离',
+    'Keep up': '跟上车队',
+    'Race!': '比赛开始！',
+    'Hold your place': '保持当前位置',
+    'Back off': '拉开车距',
+    'Slow down': '减速',
+    'Too close: back off': '车距过近，拉开距离',
+    'Closing too fast: lift': '接近前车过快，松开油门',
+    'Retake your place': '回到原来的位置',
+    'Single file': '排成一列',
+    'Too slow: speed up': '车速过低，请加速',
+    'Let your group catch up': '等本组车手跟上',
+    'Accelerate to start the race': '加速开始比赛',
+    'Wait in the pit lane': '在维修区等待',
+    'This is not the race start': '比赛尚未开始',
+    'Your group is next': '下一组轮到你发车',
+}
+
+START_COUNTDOWNS = {
+    'AI is driving. You take over in ': ['电脑驾驶，', ' 秒后接管'],
+}
+
+PIT_DISTANCES = {
+    'Pit speed limit in: ': '距维修区限速线还有 ',
+    'Pit box in: ': '距维修位还有 ',
+}
+
+DISTANCE_UNITS = {
+    'm': ' 米',
+    'ft': ' 英尺',
+}
+
 # Manifest matches include the exact source case, punctuation and spacing.
 PANELS = {
     'timing_panel': {
@@ -174,7 +215,7 @@ PANELS = {
     },
     'mfd': {
         'pageTitle': {
-            '8e99cd986fa2ec261c93d7669c1edfb2477d3b6355a6fb4fb08be4deba52ae2f': '相对位置',
+            '8e99cd986fa2ec261c93d7669c1edfb2477d3b6355a6fb4fb08be4deba52ae2f': '前后车时差',
             'e8d08c77c81a458f35b5eec2340ba18b1da647142ea258fc7c943a335f32af28': '进站',
             'a62394ba4acc97cd00f78b57e4ff3a1e623525529df2981dea2a3650ba56a77f': '车辆',
             '74beb729e4ccb757e74413e04c569ad3040c88a3b3dc18351c130ce72b903dbd': '圈速',
@@ -182,6 +223,15 @@ PANELS = {
         },
         'tabHide__text': {
             '0c944fca9b62a9a163cf17603a8c44c3b7dcd2dd8186fd09e3ba007bb02bba18': '隐藏',
+        },
+        'tabRelative__text': {
+            'a5ff31a786131881f751fe03b831f88fe35cc272bcf9e6dc440b60412a1c0525': '前后车',
+        },
+        'tabVehicle__text': {
+            '94e933443685b1506e9df6c5c8999e46053f52b21b03839356d88dbc12cfe7ef': '车辆',
+        },
+        'tabLap__text': {
+            'c4356b7f4136bad32649aea79f819d4b048b897e70c44b985f21b33ae6042e88': '圈速',
         },
         'tabPit__text': {
             '24c32f8b97218e6ae946901ea6e3cb2a151f94e7686a6ccd1d492cd76ad02a83': '进站',
@@ -195,11 +245,38 @@ PANELS = {
         'vehLabel2': {
             'dcd283bce28c457df7377f798aed7f3bed1447c08aee193ec1b7f78f55d01191': '制动力分配',
         },
+        'vehLabel3': {
+            'e3a2f201d6215f88170a8d3882db30fff627f8917731295e9f31cbc9f9c6e46c': '发动机模式',
+        },
+        'vehLabel4': {
+            '85fb3845c5d5219c6bf53189521bab873aa67342d3c7045c62f9f328278a0250': '能量回收',
+        },
+        'vehLabel5': {
+            'bb740faec9a96fed1a0ee58a64a9c9c044730c6f8dc260cd04968189bba2d196': '能量释放',
+        },
+        'vehLabel6': {
+            '9aa3847c66dbed00a87effddf8132b5527d8106cb4893f3d40f3ee5a7809f55f': '电机预设',
+        },
         'vehLabel7': {
             '002224876c15127a6131d3244ce2248bb7cdc20b76cbb0cf6230e2534ee5e05a': '车灯',
         },
         'ffbLabel': {
             'fe1bcef174e3c70f2b1671b900a170541481725a76e20f7d8cbe0a6dad54fad8': '方向盘力反馈',
+        },
+        'lapHName': {
+            'c4356b7f4136bad32649aea79f819d4b048b897e70c44b985f21b33ae6042e88': '圈次',
+        },
+        'lapHTime': {
+            '5888675d99b95617ba8cccd20dabe5554e91c71f3877c69d759bd8a5f162ae70': '单圈用时',
+        },
+        'lapHFuel': {
+            '0e2f3c1696028c617b97909d5e87a76d369e535a6a15f409bd876c119af6a382': '燃油',
+        },
+        'lapOptLabel': {
+            '749330bda7fdc0d3bbf34bff9941a547d28b6cf4786c8e2cc51f46c3967c6437': '理论最快',
+        },
+        'lapBestLabel': {
+            '16b7940e30c20d40fbf33678ab8eba9d289148d7932dd3fa8c6d92cdf9947b17': '最快圈',
         },
         'pitLabel0': {
             '2ac620c6a7e03d42cab0d35de06aa6f698120cebdc73e4b5828092e5633cd2cf': '预设',
@@ -238,6 +315,10 @@ PANELS = {
             '6fa34c323d0c66d6559709bce91b80a5f1e0a06d1af363eea0d5af3624d7fe3a': '进站耗时',
             'd8509e57859f8772176ab793809b5cdecf2df6643256ce62727072531c7d820f': '预计进站耗时',
         },
+    },
+    'start_procedure': {
+        'banner': {}, 'instruction': {}, 'detail': {},
+        'editMode__label': {'382dc0cf2b3b912f32214c46ce85c109da6db611ed3a5dfd25082906c2dc792d': '发车提示'},
     },
     'message_log': {f'msg{i}Text': {} for i in range(8)},
     'message_box': {'message': {}},
@@ -293,6 +374,12 @@ PANELS = {
             'ddf15407a6a421fb7849f121e1aa174080f71f92cf9dc6af700b67a7f46065d8': '排名面板',
         },
     },
+}
+
+# Labels supplied by the current game's pit request control.
+PIT_BUTTON_LABELS = {
+    'PIT IN REQUEST': '请求进站',
+    'CANCEL PIT REQUEST': '取消进站请求',
 }
 
 # Option comparisons use the HUD runtime's uppercase normalization.

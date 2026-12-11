@@ -219,17 +219,30 @@ internal static class Updater
     {
         var staged = Path.GetFullPath(source);
         var destination = Path.GetFullPath(target);
+        var folder = Path.GetDirectoryName(destination)!;
+        if (!string.Equals(Path.GetDirectoryName(staged), folder, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("旧版升级文件目录不匹配。");
+
         var name = Path.GetFileName(staged);
-        // The signed Python updater keeps the download next to the installed EXE
-        // and invokes a verified copy of the download as its helper.
-        if (!string.Equals(Path.GetDirectoryName(staged), Path.GetDirectoryName(destination), StringComparison.OrdinalIgnoreCase) ||
-            !name.StartsWith(".r3e-update-", StringComparison.Ordinal) ||
+        var helperHash = FileOps.HashFile(Installation.Current)!;
+        string? marker = null;
+        if (name.Equals("R3E-ZH-Tool.new.exe", StringComparison.OrdinalIgnoreCase))
+        {
+            // Older Python clients pass a CSV path in the final argument instead of a digest.
+            marker = FileOps.Direct(Path.Combine(folder, "zh-translations.new.csv"));
+            if (!string.Equals(marker, Path.GetFullPath(hash), StringComparison.OrdinalIgnoreCase) ||
+                new FileInfo(marker).Length != 7 || !File.ReadAllBytes(marker).AsSpan().SequenceEqual("key,zh\n"u8))
+                throw new InvalidDataException("旧版升级兼容文件校验失败。");
+            hash = helperHash;
+        }
+        else if (!name.StartsWith(".r3e-update-", StringComparison.Ordinal) ||
             !name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ||
-            !ShaFormat.IsMatch(hash) || FileOps.HashFile(Installation.Current) != hash)
+            !ShaFormat.IsMatch(hash) || helperHash != hash)
             throw new InvalidDataException("旧版升级文件校验失败。");
 
         ApplyHelper(priorPid, destination, staged, hash);
         File.Delete(staged);
+        if (marker is not null) File.Delete(marker);
     }
 #endif
 
@@ -246,7 +259,14 @@ internal static class Updater
             var actual = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(input));
             if (actual != hash) throw new InvalidDataException("更新 SHA256 校验失败。");
             input.Position = 0;
-            FileOps.Write(target, input);
+            try
+            {
+                FileOps.Write(target, input, waitForUnlock: TimeSpan.FromSeconds(120));
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                throw new IOException($"无法写入更新文件：{target}。请确认安装目录可写，再运行安装包覆盖安装。", ex);
+            }
             try
             {
                 Installation.Register(target);

@@ -70,9 +70,11 @@ def github_releases() -> Iterator[dict]:
 
 
 def needs_legacy_csv(version: str, releases: Iterable[dict]) -> bool:
-    """Keep the marker for the first five new public stable releases."""
-    baseline = parse_version(LEGACY_CSV_BASELINE)
+    """Match the WPF helper window, preserving the historical Python release policy."""
     target = parse_version(version)
+    wpf = target >= (0, 4, 1)
+    baseline = (0, 4, 0) if wpf else parse_version(LEGACY_CSV_BASELINE)
+    count = 8 if wpf else LEGACY_CSV_RELEASE_COUNT
     published = set()
     for release in releases:
         if release["draft"] or release["prerelease"] or not release["published_at"]:
@@ -81,9 +83,9 @@ def needs_legacy_csv(version: str, releases: Iterable[dict]) -> bool:
         if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
             continue
         published_version = parse_version(tag)
-        if baseline < published_version < target:
+        if published_version < target and (published_version > baseline or (wpf and published_version == baseline)):
             published.add(published_version)
-            if len(published) == LEGACY_CSV_RELEASE_COUNT:
+            if len(published) == count:
                 return False
     return True
 
@@ -100,6 +102,12 @@ def sign_manifest(key: Ed25519PrivateKey, folder: Path, version: str,
     if setup.extract(EXE_NAME) != (folder / EXE_NAME).read_bytes():
         raise ValueError("安装包内的程序与发布程序不一致。")
     parse_pack(app.extract(PACK_NAME), public_key)
+    write_verified_manifest(key, folder, version, include_legacy_csv=include_legacy_csv)
+
+
+def write_verified_manifest(key: Ed25519PrivateKey, folder: Path, version: str,
+                            *, include_legacy_csv: bool) -> None:
+    """Sign already verified build artifacts and the marker used by historical clients."""
     lines = [manifest_header(version)]
     legacy_csv = folder / LEGACY_CSV_NAME
     if legacy_csv.exists() and legacy_csv.read_bytes() != LEGACY_CSV_CONTENT:

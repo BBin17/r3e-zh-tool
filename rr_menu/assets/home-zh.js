@@ -9,6 +9,7 @@
   const competitionRoutes = !chartsOnly && new RegExp(`^(?:${config.competitions.route})$`);
   const translatedText = new Map();
   const translatedAttributes = new Map();
+  const tyreValues = new Map();
   let lastSection;
   let stopped = false;
   let queued = false;
@@ -200,6 +201,40 @@
   }
 
   function translateMenuDetails(section, parent, text, id) {
+    if (parent.matches('.铞 > .铒') && /^enter$/i.test(text)) return '回车';
+    if (parent.matches('.覲')) {
+      const empty = /^No results for "([\s\S]*)"$/.exec(text);
+      if (empty) return `未找到与“${empty[1]}”相关的结果`;
+      if (text === 'Searching…') return '正在搜索…';
+    }
+    if ((section === 'leaderboards' && parent.matches('.违.迹')) ||
+        (section === 'profile' && parent.matches('.謩 .狱'))) {
+      const top = /^Top ([\d.]+)%$/i.exec(text);
+      if (top) return `前 ${top[1]}%`;
+    }
+    if (section === 'profile' && parent.matches('.謩 .狱')) {
+      const reputation = /^Reputation (\d+)$/.exec(text);
+      if (reputation) return `信誉 ${reputation[1]}`;
+      const rate = /^([\d.]+)% (finished|clean)$/.exec(text);
+      if (rate) return rate[2] === 'finished' ? `已完赛 ${rate[1]}%` : `干净圈 ${rate[1]}%`;
+    }
+    if (section === 'profile' && parent.closest('a.鴊[href$="/races"]')) {
+      if (parent.matches('.鴵') && /^P\d+$/.test(text)) return `第 ${text.slice(1)} 名`;
+      if (parent.matches('.鴋') && /^of [\d,]+$/.test(text)) return `共 ${text.slice(3)} 人`;
+      if (parent.matches('.鴉')) {
+        const parts = text.split(' · ');
+        if (parts.length >= 2) {
+          const date = parts.pop();
+          const mode = parts.pop();
+          const modes = {Ranked: '积分赛', Community: '社区比赛', 'Single player': '单人模式'};
+          const relative = /^(\d+) (second|minute|hour|day|week|month|year)s? ago$/.exec(date);
+          const units = {second:'秒', minute:'分钟', hour:'小时', day:'天', week:'周', month:'个月', year:'年'};
+          const when = relative ? `${relative[1]} ${units[relative[2]]}前` :
+            ({today:'今天', yesterday:'昨天', 'last week':'上周', 'last month':'上月', 'last year':'去年', now:'刚刚'})[date.toLowerCase()] ?? date;
+          return [...parts, modes[mode] ?? mode, when].join(' · ');
+        }
+      }
+    }
     if (section === 'ranked') return rankedDetails(parent, text);
 
     const ranking = section === 'competitions' || section === 'leaderboards' || section === 'profile';
@@ -293,6 +328,10 @@
     }
     translatedText.clear();
     translatedAttributes.clear();
+    for (const [input, {source, target}] of tyreValues) {
+      if (input.value === target) input.value = source;
+    }
+    tyreValues.clear();
   }
 
   function originalText(node) {
@@ -341,6 +380,13 @@
         result.set(title, entry[0]);
         const description = read(card.querySelector('.鴉'));
         if (description) result.set(description, entry[1]);
+        const unit = read(card.querySelector('.鴋'));
+        const value = [...(card.querySelector('.鴵')?.childNodes ?? [])]
+          .find(node => node.nodeType === Node.TEXT_NODE && /^[\d,.]+$/.test(originalText(node).trim()));
+        if (unit && value && originalText(unit).trim() === 'to go' && entry[2]) {
+          result.set(value, `还差 ${originalText(value).trim()}`);
+          result.set(unit, entry[2]);
+        }
       }
       for (const term of document.querySelectorAll('.謫 dl.麖 > dt')) {
         const label = read(term);
@@ -417,7 +463,7 @@
       }
       return page.help[(hash >>> 0).toString(16)] ?? null;
     }
-    if (parent.matches('.洤 .洱 .嫝, .麺.儹 > .儓, .儑')) {
+    if (parent.matches('.洤 .洱 .嫝, .麺.儹 > .儓, .儑') || parent.closest('[data-setting] .浞')) {
       const gear = matchLabel(text, /^(?<number>\d+)(?<ordinal>.{2})(?<label>.+)$/, {
         ordinal: ['4b522242fe11fb15', '593661cf0e87a0d4', '595476e39ea238bf', '414546916a4bcdcf'], label: '8a8665508dadcbb9',
       });
@@ -571,6 +617,19 @@
     if (!section || !document.body) return { active: Boolean(section), labels: [] };
 
     const page = config[section];
+    if (section === 'carSetup') {
+      // The stepper renders the compound in a read-only input and a width-measuring span.
+      for (const input of document.querySelectorAll('[data-setting^="TyreCompound"] input[data-stepper-input][readonly]')) {
+        const previous = tyreValues.get(input);
+        const source = previous?.target === input.value ? previous.source : input.value;
+        const target = page.tyres[textKey(source)];
+        if (target) {
+          if (input.value !== target) input.value = target;
+          tyreValues.set(input, {source, target});
+        } else tyreValues.delete(input);
+      }
+      for (const input of tyreValues.keys()) if (!input.isConnected) tyreValues.delete(input);
+    }
     const legacy = section === 'replays' || section === 'gameOptions' || section === 'garage' ||
       section === 'carSetup' || section === 'pitStopPresets' || section === 'replayHud';
     const scopedText = Object.entries(page.scopedText ?? {});
@@ -636,7 +695,10 @@
           if (direction) chinese = `${wind.value} 米/秒 · ${direction}`;
         }
       }
-      if (!chinese && section === 'carSetup') chinese = carSetupTranslation(parent, text, page);
+      if (!chinese && section === 'carSetup') {
+        if (parent.matches('[data-setting^="TyreCompound"] .浮')) chinese = page.tyres[id];
+        if (!chinese) chinese = carSetupTranslation(parent, text, page);
+      }
       if (!chinese && section === 'store') {
         if (parent.closest(page.selectors)) {
           chinese = page.text[textKey(text.replace(/\s+/g, ' '))];

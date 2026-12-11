@@ -12,7 +12,7 @@ internal sealed class HudLocalization
     private const string FontName = "r3eracezh";
     private const string ReceiptName = "receipt.json";
     private const int Version = 6;
-    private const int TranslationRevision = 4;
+    private const int TranslationRevision = 5;
     private static readonly Regex Digest = new(@"\A[0-9a-f]{64}\z");
     private static readonly Lazy<JsonObject> Definitions =
         new(() => JsonNode.Parse(Assets.Read("HudTranslations.json"))!.AsObject());

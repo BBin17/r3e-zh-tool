@@ -18,7 +18,7 @@ from . import recipe
 BACKUP_DIR = 'zh-hud-backups'
 CUSTOM_FONT = f'{recipe.FONT_NAME}.ttf'
 HUD_VERSION = 6
-TRANSLATION_REVISION = 4
+TRANSLATION_REVISION = 5
 _V5_PANELS = recipe.PANELS.keys() - {'start_procedure'}
 _PREVIOUS_PANELS = _V5_PANELS - {'message_box'}
 _RECEIPT_PANELS = {

@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 import os
@@ -130,6 +131,18 @@ class InstallerTest(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertEqual(display(prompt, {"spInstruction": source}), expected)
 
+    def test_escape_prompt_glyphs_are_in_both_hud_fonts(self):
+        from rr_hud import recipe
+
+        root = Path(__file__).resolve().parent
+        with (root / "translations/zh-translations.csv").open(encoding="utf-8-sig", newline="") as source:
+            titles = {row["key"]: row["zh"] for row in csv.DictReader(source)}
+        native = json.loads((root / "windows/R3eZh/HudTranslations.json").read_text(encoding="utf-8"))
+        for action in ("$MultiPlayer_ReturnToGarage", "$TryBeforeYouBuy_ReturnToStore"):
+            prompt = f"{titles['$hold']} ESC 1 {titles['$second']}: {titles[action]}"
+            for alphabet in (recipe._alphabet(), native["alphabet"]):
+                self.assertFalse(set(prompt) - set(alphabet), prompt)
+
     def test_hud_upgrade_preserves_original_messages_for_restore(self):
         from rr_hud import bundle, recipe
 
@@ -158,6 +171,8 @@ class InstallerTest(unittest.TestCase):
                     backups.mkdir()
                     old_receipt = {"hud": str(hud.resolve()), "hud_version": previous_version,
                                    "panels": {}, "font": bundle._hash(b"old font")}
+                    if previous_version == 6:
+                        old_receipt["translation_revision"] = 4  # v0.4.1, with the previous font subset
                     new_panels = {2: {"message_box", "message_log"}, 3: {"message_box"}, 4: {"message_box"}}.get(previous_version, set())
                     if previous_version < 6:
                         new_panels.add("start_procedure")

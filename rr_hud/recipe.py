@@ -30,6 +30,8 @@ _MESSAGE_TEXT = (
     '已加入房间。已离开房间。 游戏'
     '场次结束 即将进入下一场次。 正在等待仍在加载进入服务器的玩家。'
     '所挑战的幽灵车下载失败 你的排行榜成绩上传失败 竞赛连接错误 更改语言失败！'
+    # The Esc prompt is composed from localized game strings at runtime.
+    '长按 秒 返回车库 返回商店'
     '：、％（）'
 )
 _MESSAGE_SIGNALS = {

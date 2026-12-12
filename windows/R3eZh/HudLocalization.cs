@@ -2,17 +2,15 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using System.Windows;
-using System.Windows.Media;
 
 namespace R3eZh;
 
 internal sealed class HudLocalization
 {
-    private const string FontName = "r3eracezh";
+    internal const string FontName = "r3eracezh";
     private const string ReceiptName = "receipt.json";
-    private const int Version = 7;
-    private const int TranslationRevision = 6;
+    private const int Version = 8;
+    private const int TranslationRevision = 8;
     private static readonly Regex Digest = new(@"\A[0-9a-f]{64}\z");
     private static readonly Lazy<JsonObject> Definitions =
         new(() => JsonNode.Parse(Assets.Read("HudTranslations.json"))!.AsObject());
@@ -22,20 +20,33 @@ internal sealed class HudLocalization
 
     private readonly string hud;
     private readonly string backups;
-    private readonly string gameFiles;
+    private readonly string game;
 
     internal HudLocalization(string game)
     {
-        gameFiles = Path.Combine(game, "Game");
-        var data = Path.Combine(gameFiles, "GameData");
+        this.game = game;
+        var data = Path.Combine(game, "Game", "GameData");
         hud = FileOps.Direct(Path.Combine(data, "Cosmo", "hud"));
         backups = FileOps.Direct(Path.Combine(data, "General", "zh-hud-backups"));
         if (!Directory.Exists(hud) || !Directory.Exists(Path.GetDirectoryName(backups)))
             throw new DirectoryNotFoundException("未找到游戏的 HUD 或 General 文件夹。");
     }
 
-    private sealed record PanelHash(string Original, string Localized);
-    private sealed record Receipt(string Hud, int Version, int Revision, string Font, Dictionary<string, PanelHash> Panels);
+    private sealed record PanelHash(string Original, string Localized, string Font);
+    private sealed record Receipt(string Hud, int Version, int Revision, Dictionary<string, PanelHash> Panels);
+
+    // These live messages are formatted by the game from the base translations.
+    // Include the earlier target prompt for users retaining an older language pack.
+    internal static string RequiredAlphabet()
+    {
+        var input = Assets.LoadTranslations(null);
+        var table = Assets.ParseTranslations(input.Bytes, input.Signed);
+        string[] keys = ["$BeatTargetTime", "$Player_Control", "$AI_Control", "$hold", "$second",
+            "$MultiPlayer_ReturnToGarage", "$TryBeforeYouBuy_ReturnToStore", "$WrongWay", "$Disqualified",
+            "$DeviceDisconnected", "$ScreenshotTaken", "$NewSessionBest", "$MP_Player_Entered_game", "$MP_Player_left_game"];
+        return Recipe["alphabet"]!.GetValue<string>() + "打破目标时间" +
+            string.Concat(keys.Select(key => table.GetValueOrDefault(key)));
+    }
 
     private string Panel(string name) => Path.Combine(Path.GetDirectoryName(hud)!, name switch
     {
@@ -58,12 +69,15 @@ internal sealed class HudLocalization
     }
 
     // A receipt must match the catalog of its own version, including on upgrade.
-    private static readonly string[] LegacyPanels = ["timing_panel", "pit_limiter", "status_strip",
-        "mfd", "standings", "message_log", "message_box", "start_procedure"];
-    private static HashSet<string> Expected(int version) => version == Version ? Names.ToHashSet() :
-        LegacyPanels.Take(version switch
+    private static readonly string[] PanelHistory = ["timing_panel", "pit_limiter", "status_strip",
+        "mfd", "standings", "message_log", "message_box", "start_procedure",
+        "ffb_graph", "instrument_pod", "chrome_trackmap", "reset", "chrome_mirror", "data_display",
+        "delta_timer", "input_graph", "input_meter", "radar", "resource_bars", "session_flag",
+        "starting_lights", "tires", "replay_progress", "connection_error"];
+    private static HashSet<string> Expected(int version) =>
+        PanelHistory.Take(version switch
         {
-            1 => 3, 2 => 5, 3 or 4 => 6, 5 => 7, 6 => 8,
+            1 => 3, 2 => 5, 3 or 4 => 6, 5 => 7, 6 => 8, 7 or 8 => 24,
             _ => throw new InvalidDataException("此 HUD 备份需要兼容的汉化工具版本。")
         }).ToHashSet();
 
@@ -76,30 +90,32 @@ internal sealed class HudLocalization
         if (!string.Equals(receiptHud, hud, StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("HUD 备份与所选游戏目录不匹配。");
         var version = json["hud_version"]?.GetValue<int>() ?? 1;
-        var font = json["font"]?.GetValue<string>() ?? "";
+        // Versions 1–7 stored a single font digest shared by every panel.
+        var sharedFont = version < 8 ? json["font"]?.GetValue<string>() : null;
         var panelNode = json["panels"]?.AsObject() ?? throw new InvalidDataException("HUD 备份缺少面板记录。");
-        if (!Expected(version).SetEquals(panelNode.Select(entry => entry.Key)) || !Digest.IsMatch(font))
+        if (!Expected(version).SetEquals(panelNode.Select(entry => entry.Key)))
             throw new InvalidDataException("HUD 备份面板或字体校验记录无效。");
         var panels = new Dictionary<string, PanelHash>();
         foreach (var (name, value) in panelNode)
         {
             var original = value?["original"]?.GetValue<string>() ?? "";
             var localized = value?["localized"]?.GetValue<string>() ?? "";
-            if (!Digest.IsMatch(original) || !Digest.IsMatch(localized) || original == localized)
+            var font = (version < 8 ? sharedFont : value?["font"]?.GetValue<string>()) ?? "";
+            if (!Digest.IsMatch(original) || !Digest.IsMatch(localized) || !Digest.IsMatch(font) || original == localized)
                 throw new InvalidDataException($"HUD 备份校验记录无效：{name}");
-            panels.Add(name, new PanelHash(original, localized));
+            panels.Add(name, new PanelHash(original, localized, font));
         }
         var files = Directory.EnumerateFileSystemEntries(FileOps.Direct(backups)).Select(Path.GetFileName);
         if (!files.ToHashSet().SetEquals(panels.Keys.Select(name => name + ".json").Append(ReceiptName)))
             throw new InvalidDataException("HUD 备份目录包含未知文件或缺少原件。");
-        return new Receipt(hud, version, json["translation_revision"]?.GetValue<int>() ?? 0, font, panels);
+        return new Receipt(hud, version, json["translation_revision"]?.GetValue<int>() ?? 0, panels);
     }
 
     private void WriteReceipt(string folder, Receipt receipt)
     {
-        var json = new { hud = receipt.Hud, hud_version = receipt.Version, translation_revision = receipt.Revision, font = receipt.Font,
+        var json = new { hud = receipt.Hud, hud_version = receipt.Version, translation_revision = receipt.Revision,
             panels = receipt.Panels.ToDictionary(item => item.Key,
-                item => new { original = item.Value.Original, localized = item.Value.Localized }) };
+                item => new { original = item.Value.Original, localized = item.Value.Localized, font = item.Value.Font }) };
         FileOps.Write(Path.Combine(folder, ReceiptName), JsonSerializer.SerializeToUtf8Bytes(json, FileOps.JsonOptions));
     }
 
@@ -114,9 +130,9 @@ internal sealed class HudLocalization
             var font = FileOps.HashFile(Font(name));
             if (manifest != hashes.Original && manifest != hashes.Localized)
                 throw new InvalidDataException($"HUD 文件与备份记录不匹配：{name}");
-            if (font is not null && font != receipt.Font)
+            if (font is not null && font != hashes.Font)
                 throw new InvalidDataException($"HUD 字体校验失败：{name}");
-            complete &= manifest == hashes.Localized && font == receipt.Font;
+            complete &= manifest == hashes.Localized && font == hashes.Font;
         }
         return complete;
     }
@@ -130,7 +146,7 @@ internal sealed class HudLocalization
             if (!Verify(backups, receipt)) return "待恢复";
             return receipt.Version == Version && receipt.Revision == TranslationRevision ? "已安装" : "待更新";
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or JsonException or InvalidOperationException)
         {
             return $"读取失败：{ex.Message}";
         }
@@ -140,6 +156,8 @@ internal sealed class HudLocalization
     {
         Steam.RequireClosed();
         using var operation = Lock();
+        if (!Expected(Version).SetEquals(Names))
+            throw new InvalidDataException("HUD 面板清单与备份版本不匹配。");
         var previous = Directory.Exists(backups) ? ReadReceipt() : null;
         if (previous is not null)
         {
@@ -174,9 +192,20 @@ internal sealed class HudLocalization
                 { WriteIndented = false }));
                 FileOps.Write(Original(originalFolder, name), bytes, overwrite: false);
             }
-            var font = HudFont.Create(panels, Recipe["alphabet"]!.GetValue<string>(), stage);
-            var receipt = new Receipt(hud, Version, TranslationRevision, FileOps.Hash(font), Names.ToDictionary(name => name,
-                name => new PanelHash(FileOps.Hash(originals[name]), FileOps.Hash(packets[name]))));
+            var alphabet = RequiredAlphabet();
+            var fonts = new Dictionary<string, byte[]>();
+            var hashesByPanel = new Dictionary<string, PanelHash>();
+            foreach (var group in panels.GroupBy(panel => panel.Key is "standings" or "mfd"))
+            {
+                var font = HudFont.Create(group, alphabet, stage, includeDriverNames: group.Key);
+                var digest = FileOps.Hash(font);
+                foreach (var (name, _) in group)
+                {
+                    fonts.Add(name, font);
+                    hashesByPanel.Add(name, new PanelHash(FileOps.Hash(originals[name]), FileOps.Hash(packets[name]), digest));
+                }
+            }
+            var receipt = new Receipt(hud, Version, TranslationRevision, hashesByPanel);
             WriteReceipt(originalFolder, receipt);
 
             if (previous is not null) RestoreCore(previous);
@@ -190,7 +219,7 @@ internal sealed class HudLocalization
             {
                 foreach (var (name, hashes) in receipt.Panels)
                 {
-                    FileOps.ReplaceChecked(Font(name), font, null);
+                    FileOps.ReplaceChecked(Font(name), fonts[name], null);
                     FileOps.ReplaceChecked(Manifest(name), packets[name], hashes.Original);
                 }
                 if (!Verify(backups, receipt)) throw new IOException("HUD 安装后校验失败。");
@@ -245,7 +274,7 @@ internal sealed class HudLocalization
             Steam.RequireClosed();
             var font = Font(name);
             var current = FileOps.HashFile(font);
-            if (FileOps.HashFile(Manifest(name)) != hashes.Original || current is not null && current != receipt.Font)
+            if (FileOps.HashFile(Manifest(name)) != hashes.Original || current is not null && current != hashes.Font)
                 throw new IOException($"HUD 文件在恢复期间发生变化：{name}");
             if (current is not null) File.Delete(font);
         }
@@ -265,28 +294,37 @@ internal sealed class HudLocalization
         catch (UnauthorizedAccessException) { }
     }
 
-    private Dictionary<string, string> NativeLabels()
+    private static readonly System.Buffers.SearchValues<byte> Letters =
+        System.Buffers.SearchValues.Create("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"u8);
+
+    internal Dictionary<string, string> NativeLabels()
     {
         var definitions = Recipe["nativeLabels"]!.AsObject();
         var missing = definitions.SelectMany(item => item.Value![1]!.AsArray())
             .Select(node => node!.GetValue<string>()).ToHashSet();
         var found = new Dictionary<string, string>();
         var seen = new HashSet<string>();
-        var executable = File.Exists(Path.Combine(gameFiles, "RRRE64.exe")) ? "RRRE64.exe" : "RRRE.exe";
-        foreach (var file in new[] { executable, "cosmo.dll" })
+        foreach (var source in Steam.GameBinaries(game, includeCosmo: true))
         {
             if (missing.Count == 0) break;
-            var source = FileOps.Direct(Path.Combine(gameFiles, file));
             if (!File.Exists(source)) continue;
             using var input = File.OpenRead(source);
             if (input.Length > 64 << 20) continue;
             var bytes = new byte[input.Length];
             input.ReadExactly(bytes);
-            foreach (var match in Regex.EnumerateMatches(Encoding.ASCII.GetString(bytes), "[A-Za-z]+"))
+            // Search raw bytes without allocating a second UTF-16 copy of each binary.
+            var remaining = bytes.AsSpan();
+            while (!remaining.IsEmpty)
             {
-                // Index into the bytes directly. Every ASCII match is one byte per character.
-                if (match.Length > 16) continue;
-                var word = Encoding.ASCII.GetString(bytes, match.Index, match.Length).ToUpperInvariant();
+                var start = remaining.IndexOfAny(Letters);
+                if (start < 0) break;
+                remaining = remaining[start..];
+                var length = remaining.IndexOfAnyExcept(Letters);
+                if (length < 0) length = remaining.Length;
+                var token = remaining[..length];
+                remaining = remaining[length..];
+                if (length > 16) continue;
+                var word = Encoding.ASCII.GetString(token).ToUpperInvariant();
                 if (!seen.Add(word)) continue;
                 var hash = FileOps.Hash(Encoding.ASCII.GetBytes(word));
                 if (missing.Remove(hash)) found[hash] = word;
@@ -344,8 +382,8 @@ internal sealed class HudLocalization
             }
             if (messages[id] is JsonValue sourceSignal)
                 value = RacePrompt(name, id, sourceSignal.GetValue<string>());
-            if (options[id] is JsonArray choices)
-                value = NativeExpression(id, value, choices, labels);
+            if (options.ContainsKey(id))
+                value = NativeExpression(id, value, labels);
             element["value"] = value?.DeepClone();
             element["fontFamily"] = FontName;
             element.Remove("fontWeight");
@@ -419,9 +457,9 @@ internal sealed class HudLocalization
             ? Expression("if", Expression("eq", Signal(id[..^4] + "_sender"), ""), result, Signal(signal)) : result;
     }
 
-    private static JsonNode? NativeExpression(string id, JsonNode? source, JsonArray choices,
-        Dictionary<string, string> labels)
+    internal static JsonNode? NativeExpression(string id, JsonNode? source, Dictionary<string, string> labels)
     {
+        var choices = Recipe["mfdOptions"]![id]!.AsArray();
         var signal = Recipe["mfdSignals"]![id]?.GetValue<string>();
         var valid = signal is not null ? JsonNode.DeepEquals(source, Signal(signal)) :
             id == "pitButtonText" ? JsonNode.DeepEquals(source, Expression("uppercase", Signal("pitButtonText"))) :
@@ -443,63 +481,5 @@ internal sealed class HudLocalization
             result = Expression("if", Expression("eq", test.DeepClone(), JsonValue.Create(original)),
                 JsonValue.Create(translation), result);
         return result;
-    }
-}
-
-internal static class HudFont
-{
-    internal static byte[] Create(Dictionary<string, JsonObject> panels, string alphabet, string folder)
-    {
-        var types = new[] { "Microsoft YaHei", "DengXian", "SimHei", "SimSun" };
-        var required = alphabet.EnumerateRunes().Select(rune => rune.Value).ToHashSet();
-        var errors = new List<string>();
-        foreach (var family in types)
-        foreach (var weight in new[] { FontWeights.Bold, FontWeights.Normal }.Distinct())
-        {
-            var typeface = new Typeface(new FontFamily(family), FontStyles.Normal, weight, FontStretches.Normal);
-            if (!typeface.TryGetGlyphTypeface(out var source) || !source.FamilyNames.Values.Any(name =>
-                name.Equals(family, StringComparison.OrdinalIgnoreCase))) continue;
-            if (source.EmbeddingRights is not (FontEmbeddingRight.Installable or FontEmbeddingRight.PreviewAndPrint or
-                FontEmbeddingRight.Editable)) continue;
-            try
-            {
-                var cmap = source.CharacterToGlyphMap;
-                if (!required.All(cmap.ContainsKey)) continue;
-                var keep = cmap.Where(item => required.Contains(item.Key) || item.Key is >= 0xA0 and <= 0x52F ||
-                    item.Key is >= 0x1E00 and <= 0x20CF).Select(item => item.Value).Distinct().ToArray();
-                var bytes = source.ComputeSubset(keep);
-                if (bytes.Length < 4 || !bytes.AsSpan(0, 4).SequenceEqual(new byte[] { 0, 1, 0, 0 }))
-                    continue;
-                var path = Path.Combine(folder, $"font-{Guid.NewGuid():N}.ttf");
-                File.WriteAllBytes(path, bytes);
-                var subset = new GlyphTypeface(new Uri(path));
-                if (!required.All(subset.CharacterToGlyphMap.ContainsKey))
-                    throw new InvalidDataException("生成的 HUD 字体子集缺少字符。");
-                VerifyWidths(panels, subset);
-                return bytes;
-            }
-            catch (Exception ex) when (ex is IOException or InvalidOperationException or ArgumentException or NotSupportedException)
-            {
-                errors.Add($"{family}：{ex.Message}");
-            }
-        }
-        throw new InvalidDataException($"无法从 Windows 简体中文字体生成 HUD 字形。{string.Join("；", errors.Distinct())}");
-    }
-
-    private static void VerifyWidths(Dictionary<string, JsonObject> panels, GlyphTypeface font)
-    {
-        foreach (var (name, panel) in panels)
-        foreach (var element in panel["elements"]!.AsArray())
-        {
-            if (element?["fontFamily"]?.GetValue<string>() != "r3eracezh" || element["value"] is not JsonValue value ||
-                !value.TryGetValue<string>(out var text) || element["width"] is not JsonValue width ||
-                !width.TryGetValue<double>(out var availableWidth))
-                continue;
-            if (element["fontSize"] is not JsonValue size || !size.TryGetValue<double>(out var fontSize) || fontSize <= 0)
-                throw new InvalidDataException($"{name} 的 HUD 字号无效。");
-            var widthUsed = text.EnumerateRunes().Sum(rune => font.AdvanceWidths[font.CharacterToGlyphMap[rune.Value]]) * fontSize;
-            if (widthUsed > availableWidth)
-                throw new InvalidDataException($"{name} 的 {element["id"]} 中文超出原有宽度。");
-        }
     }
 }

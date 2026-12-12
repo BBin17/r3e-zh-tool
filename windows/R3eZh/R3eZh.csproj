@@ -7,16 +7,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>R3E-ZH-Tool</AssemblyName>
-    <Version Condition="'$(Version)' == ''">0.4.3-preview.3</Version>
+    <Version Condition="'$(Version)' == ''">0.4.4-preview.2</Version>
     <DefineConstants Condition="'$(NativeOfficial)' == 'true' and '$(LegacyPythonUpgrade)' == 'true'">$(DefineConstants);LEGACY_PYTHON_UPGRADE</DefineConstants>
     <ApplicationIcon>../../app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
     <AssemblyMetadata Include="R3eZhOfficial" Value="$(NativeOfficial)" />
-    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
-    <EmbeddedResource Include="../../blowfish_tables.json" LogicalName="blowfish_tables.json" />
-    <EmbeddedResource Include="../../rr_menu/assets/*" LogicalName="%(Filename)%(Extension)" />
+    <ProjectReference Include="../TranslationFormat/TranslationFormat.csproj" />
+    <InternalsVisibleTo Include="LocalizationChecks" />
+    <EmbeddedResource Include="../../rr_menu/assets/*-zh.json;../../rr_menu/assets/*-zh.js" LogicalName="%(Filename)%(Extension)" />
     <EmbeddedResource Include="HudTranslations.json" LogicalName="HudTranslations.json" />
     <Resource Include="../../app.ico" Link="app.ico" />
     <Resource Include="../../app-icon-preview.png" Link="app-icon-preview.png" />
@@ -27,9 +27,11 @@
     <EmbeddedResource Include="../../translations/zh-translations.csv" LogicalName="zh-translations.csv" Condition="'$(TranslationPackDir)' == ''" />
     <EmbeddedResource Include="$(TranslationPackDir)/zh-translations.r3ezh" LogicalName="zh-translations.r3ezh" Condition="'$(TranslationPackDir)' != ''" />
     <EmbeddedResource Include="$(TranslationPackDir)/release-signing.pub" LogicalName="release-signing.pub" Condition="'$(TranslationPackDir)' != ''" />
-    <EmbeddedResource Include="$(TranslationPackDir)/update-mirror.txt" LogicalName="update-mirror.txt" Condition="Exists('$(TranslationPackDir)/update-mirror.txt')" />
+    <EmbeddedResource Include="$(TranslationPackDir)/update-mirror.txt" LogicalName="update-mirror.txt" Condition="'$(TranslationPackDir)' != '' and Exists('$(TranslationPackDir)/update-mirror.txt')" />
   </ItemGroup>
   <Target Name="ValidateLegacyPythonUpgrade" BeforeTargets="CoreCompile">
+    <Error Condition="'$(NativeOfficial)' == 'true' and '$(TranslationPackDir)' == ''"
+           Text="An official build requires signed translations and a public key." />
     <Error Condition="'$(NativeOfficial)' == 'true' and '$(LegacyPythonUpgrade)' != 'true' and '$(LegacyPythonUpgrade)' != 'false'"
            Text="Use windows/build.ps1 for official releases so it can check the Python upgrade compatibility period." />
   </Target>

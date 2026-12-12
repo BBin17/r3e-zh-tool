@@ -7,31 +7,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-function Test-LegacyPythonUpgrade([version] $TargetVersion) {
-    $firstCompatibleVersion = [version] '0.4.0'
-    $compatibleReleaseCount = 8
-    $publishedVersions = [System.Collections.Generic.HashSet[version]]::new()
-    $headers = @{
-        Accept = 'application/vnd.github+json'
-        'User-Agent' = 'R3E-ZH-Tool-build'
-    }
-    for ($page = 1; ; $page++) {
-        $url = "https://api.github.com/repos/BBin17/r3e-zh-tool/releases?per_page=100&page=$page"
-        $releases = Invoke-RestMethod -Uri $url -Headers $headers -TimeoutSec 20
-        if ($releases -isnot [array]) { throw 'GitHub did not return a release list.' }
-        foreach ($release in $releases) {
-            if ($release.draft -or $release.prerelease -or -not $release.published_at -or
-                $release.tag_name -cnotmatch '^v(?<version>[0-9]+\.[0-9]+\.[0-9]+)$') { continue }
-            $tagVersion = $null
-            if ([version]::TryParse($Matches.version, [ref] $tagVersion) -and
-                $tagVersion -ge $firstCompatibleVersion -and $tagVersion -lt $TargetVersion) {
-                [void] $publishedVersions.Add($tagVersion)
-                if ($publishedVersions.Count -ge $compatibleReleaseCount) { return $false }
-            }
-        }
-        if ($releases.Count -lt 100) { return $true }
-    }
-}
+. (Join-Path $PSScriptRoot 'Compatibility.ps1')
+. (Join-Path $PSScriptRoot 'VerifyRelease.ps1')
 
 $root = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $PSScriptRoot 'R3eZh\R3eZh.csproj'
@@ -60,6 +37,19 @@ if (-not $OutputDirectory) {
 }
 [void] (New-Item -ItemType Directory -Path $OutputDirectory -Force)
 $OutputDirectory = (Resolve-Path -LiteralPath $OutputDirectory).ProviderPath
+if ($official) {
+    $marker = Join-Path $OutputDirectory 'zh-translations.csv'
+    $header = [Text.Encoding]::ASCII.GetBytes("key,zh`n")
+    if ((Test-Path -LiteralPath $marker) -and
+        [Convert]::ToBase64String([IO.File]::ReadAllBytes($marker)) -ne [Convert]::ToBase64String($header)) {
+        throw 'Output contains a non-marker CSV. Use a clean release directory.'
+    }
+    foreach ($signed in 'SHA256SUMS.txt', 'SHA256SUMS.sig') {
+        if (Test-Path -LiteralPath (Join-Path $OutputDirectory $signed)) {
+            throw 'Output contains a signed release. Use a clean release directory.'
+        }
+    }
+}
 $buildRoot = Join-Path ([IO.Path]::GetTempPath()) ('r3e-wpf-build-' + [guid]::NewGuid().ToString('N'))
 $appPublish = Join-Path $buildRoot 'app'
 $makensis = (Get-Command makensis.exe -ErrorAction SilentlyContinue).Source
@@ -88,19 +78,19 @@ try {
         "/DOUTPUT_FILE=$installer" "/DAPP_ICON=$appIcon" "/DPAYLOAD_FILE=$program" `
         "/DEXTRA_SIZE_KB=$extraSize" $installerScript
     if ($LASTEXITCODE) { throw "NSIS installer build failed ($LASTEXITCODE)." }
+    if ($official) {
+        $report = Test-PublishedFiles -Program $program -Installer $installer -Version $ReleaseVersion `
+            -Legacy $legacyUpgrade -Pack $TranslationPackDir -SourceRoot $root -Scratch $buildRoot
+    }
     Copy-Item -LiteralPath $program -Destination (Join-Path $OutputDirectory 'R3E-ZH-Tool.exe') -Force
     Copy-Item -LiteralPath $installer -Destination (Join-Path $OutputDirectory $installerName) -Force
     if ($official) {
         # Dual-file Python updaters require this header even though translations are embedded.
-        $marker = Join-Path $OutputDirectory 'zh-translations.csv'
-        $header = [Text.Encoding]::ASCII.GetBytes("key,zh`n")
-        if (Test-Path -LiteralPath $marker) {
-            if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($marker)) -ne [Convert]::ToBase64String($header)) {
-                throw 'Output contains a non-marker CSV. Use a clean release directory.'
-            }
-        }
         if ($legacyUpgrade -eq 'true') { [IO.File]::WriteAllBytes($marker, $header) }
         elseif (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker }
+        $receipt = $OutputDirectory + '.verification.json'
+        $report | ConvertTo-Json | Set-Content -Encoding ASCII -LiteralPath $receipt
+        Write-Host "Verified release: $receipt"
     }
     Get-Item -LiteralPath (Join-Path $OutputDirectory 'R3E-ZH-Tool.exe'), (Join-Path $OutputDirectory $installerName)
 }

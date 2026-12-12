@@ -11,7 +11,8 @@ public partial class MainWindow : Window
 {
     private string? game;
     private string? translation;
-    private MenuLocalization? menu;
+    private readonly LocalizationWorkflow workflow;
+    private bool checkingUpdate;
     private Updater.Release? pendingUpdate;
     private string gameBuild = "未读取";
     private string gameVersion = "未读取";
@@ -28,6 +29,11 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        workflow = new LocalizationWorkflow(LocalizationOperations.SystemOperations, Log, state =>
+        {
+            menuStatus = state;
+            RefreshComponents();
+        });
         Title = $"{Installation.Name} v{Installation.Version}";
         VersionText.Text = $"v{Installation.Version}";
         MaxHeight = SystemParameters.WorkArea.Height;
@@ -40,6 +46,8 @@ public partial class MainWindow : Window
         };
         Loaded += async (_, _) =>
         {
+            try { Installation.RefreshInstalledVersion(); }
+            catch (Exception ex) { Log($"无法更新已安装版本信息：{ex.Message}"); }
             try { translation = Installation.ReadPreference(); }
             catch (Exception ex) { Log($"无法读取上次选择的译文：{ex.Message}"); }
             SetTranslationLabel();
@@ -169,7 +177,7 @@ public partial class MainWindow : Window
         OperationLog.ScrollToEnd();
     }
 
-    private async Task Run(string message, Func<Task> action, bool showError = true)
+    private async Task Run(string message, Func<Task> action)
     {
         if (busy) return;
         SetBusy(true);
@@ -183,7 +191,7 @@ public partial class MainWindow : Window
         {
             Activity.Text = ex.Message;
             Log(ex.Message);
-            if (showError) MessageBox.Show(this, ex.Message, Installation.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, ex.Message, Installation.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally { SetBusy(false); }
     }
@@ -192,7 +200,8 @@ public partial class MainWindow : Window
     {
         busy = value;
         LaunchButton.IsEnabled = RestoreButton.IsEnabled = !value && game is not null;
-        GameFiles.IsEnabled = LaunchModeBox.IsEnabled = UpdateButton.IsEnabled = !value;
+        GameFiles.IsEnabled = LaunchModeBox.IsEnabled = !value;
+        UpdateButton.IsEnabled = !value && !checkingUpdate;
         Progress.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
         Progress.IsIndeterminate = value;
     }
@@ -297,75 +306,23 @@ public partial class MainWindow : Window
     private async void LaunchClick(object sender, RoutedEventArgs e)
     {
         if (game is not { } selected || ChooseLaunchOption() is not { } option) return;
-        await Run("正在准备 RaceRoom 汉化…", async () =>
-        {
-            var start = await Task.Run(() =>
-            {
-                var steam = Steam.ForGame(selected);
-                Steam.RequireClientFor(option);
-                return Steam.CreateLaunch(steam, selected, option);
-            });
-            var includeMenu = true;
-            await StopMenu();
-            try { await Task.Run(MenuLocalization.CheckPort); }
-            catch (InvalidOperationException ex)
-            {
-                if (MessageBox.Show(this, $"{ex.Message}\n\n跳过网页菜单，继续准备基础文本和 HUD？",
-                    Installation.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
-                    return;
-                includeMenu = false;
-            }
+        await Run("正在准备 RaceRoom 汉化…", () =>
+            workflow.Launch(selected, translation, option, ConfirmLaunch,
+                async () => { await ReadBaseStatus(selected); RefreshComponents(); },
+                () => { hudStatus = "已安装"; RefreshComponents(); },
+                message => Activity.Text = message));
+    }
 
-            await Task.Run(() => Installation.RememberGame(selected));
-            try
-            {
-                Activity.Text = "正在准备基础文本…";
-                var source = translation;
-                var outcome = await Task.Run(() => new BaseLocalization(selected).Install(source, Log));
-                Log(outcome);
-                await ReadBaseStatus(selected);
-                RefreshComponents();
-            }
-            catch (Exception ex)
-            {
-                Log($"基础文本：{ex.Message}");
-                basicStatus = "准备失败";
-                RefreshComponents();
-                if (MessageBox.Show(this, $"{ex.Message}\n\n保留当前基础文本，继续准备菜单和 HUD？",
-                    Installation.Name, MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
-                    return;
-            }
-            Activity.Text = "正在准备赛中 HUD…";
-            Log(await Task.Run(() => new HudLocalization(selected).Install()));
-            hudStatus = "已安装";
-            RefreshComponents();
-            try
-            {
-                menuStatus = includeMenu ? "等待游戏页面" : "已跳过";
-                RefreshComponents();
-                if (includeMenu)
-                {
-                    var session = menu = new MenuLocalization();
-                    session.Start(Log, state => _ = Dispatcher.InvokeAsync(() =>
-                    {
-                        if (menu != session) return;
-                        menuStatus = state;
-                        RefreshComponents();
-                    }));
-                }
-                await Task.Run(() =>
-                {
-                    Steam.RequireClientFor(option);
-                    Steam.Launch(start, includeMenu);
-                });
-                Log($"已请求启动 RaceRoom · {option.Title}");
-            }
-            catch
-            {
-                await StopMenu();
-                throw;
-            }
-        });
+    private bool ConfirmLaunch(LaunchIssue issue, string message)
+    {
+        if (issue == LaunchIssue.MenuPort)
+            return MessageBox.Show(this, $"{message}\n\n跳过网页菜单，继续准备基础文本和 HUD？",
+                Installation.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+
+        basicStatus = "准备失败";
+        RefreshComponents();
+        return MessageBox.Show(this, $"{message}\n\n保留当前基础文本，继续准备菜单和 HUD？",
+            Installation.Name, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
     }
 
     private async void RestoreClick(object sender, RoutedEventArgs e)
@@ -375,31 +332,9 @@ public partial class MainWindow : Window
             return;
         await Run("正在恢复原版…", async () =>
         {
-            Steam.RequireClosed();
-            await StopMenu();
-            await Task.Run(MenuLocalization.Restore);
-            menuStatus = "已停用";
-            var errors = new List<string>();
-            foreach (var restore in new Func<string>[] { () => new HudLocalization(selected).Restore(),
-                () => new BaseLocalization(selected).Restore() })
-            {
-                try { Log(await Task.Run(restore)); }
-                catch (Exception ex) { errors.Add(ex.Message); }
-            }
-            await Detect(selected);
-            if (errors.Count > 0) throw new IOException(string.Join(Environment.NewLine, errors));
+            try { await workflow.Restore(() => [selected]); }
+            finally { await Detect(selected); }
         });
-    }
-
-    private async Task StopMenu()
-    {
-        if (menu is null) return;
-        var active = menu;
-        menu = null;
-        menuStatus = "已停用";
-        RefreshComponents();
-        try { await active.Stop(); }
-        finally { active.Dispose(); }
     }
 
     private async void UpdateClick(object sender, RoutedEventArgs e)
@@ -415,7 +350,7 @@ public partial class MainWindow : Window
                     Progress.IsIndeterminate = false;
                     Progress.Value = percent;
                 }));
-                await StopMenu();
+                await workflow.StopMenu();
                 Updater.StartHelper(staged.Directory, staged.Hash);
                 // The watcher may already have exited. Avoid calling Close inside OnClosing.
                 exitReady = true;
@@ -439,20 +374,30 @@ public partial class MainWindow : Window
             }
             return;
         }
-        await Run("正在检查更新…", async () =>
+        if (checkingUpdate) return;
+        checkingUpdate = true;
+        UpdateButton.IsEnabled = false;
+        UpdateStatus.Text = "正在检查";
+        try
         {
-            UpdateStatus.Text = "正在检查";
-            try { pendingUpdate = await Updater.Check(); }
-            catch
-            {
-                UpdateStatus.Text = "检查失败";
-                throw;
-            }
+            pendingUpdate = await Updater.Check();
             UpdateStatus.Text = pendingUpdate is null ? "未发现新版本" : "发现新版本";
             UpdateLabel.Text = pendingUpdate is null ? "检查更新" : $"下载更新 {pendingUpdate.Tag}";
             if (pendingUpdate is not null) Log($"发现新版本 {pendingUpdate.Tag}。");
             else if (manual) Log("未发现新版本。");
-        }, showError: manual);
+        }
+        catch (Exception ex)
+        {
+            UpdateStatus.Text = "检查失败";
+            Log($"检查更新：{ex.Message}");
+            if (manual && IsVisible)
+                MessageBox.Show(this, ex.Message, Installation.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        finally
+        {
+            checkingUpdate = false;
+            UpdateButton.IsEnabled = !busy;
+        }
     }
 
     private string VersionDetails =>
@@ -460,13 +405,13 @@ public partial class MainWindow : Window
 
     private void DiagnosticsClick(object sender, RoutedEventArgs e)
     {
-        var paths = string.Join("、", menu?.Paths ?? []);
+        var paths = string.Join("、", workflow.MenuPaths);
         Copy($"R3E 汉化工具诊断\n{VersionDetails}\n基础文本：{basicStatus}\n网页菜单：{menuStatus}    赛中 HUD：{hudStatus}\n菜单页面：{paths}", "已复制诊断。");
     }
 
     private void FeedbackClick(object sender, RoutedEventArgs e)
     {
-        var paths = string.Join("、", menu?.Paths ?? []);
+        var paths = string.Join("、", workflow.MenuPaths);
         Copy($"R3E 网页菜单漏翻反馈\n{VersionDetails}\n网页菜单：{menuStatus}\n页面：{paths}\n漏翻文字：\n操作步骤：",
             "已复制漏翻反馈。");
     }
@@ -497,13 +442,14 @@ public partial class MainWindow : Window
 
     protected override async void OnClosing(CancelEventArgs e)
     {
-        if (!exitReady && (busy || menu is not null))
+        if (!exitReady && (busy || workflow.HasMenu))
         {
             e.Cancel = true;
             if (!busy)
             {
                 SetBusy(true);
-                await StopMenu();
+                try { await workflow.StopMenu(); }
+                catch (Exception ex) { Log($"停止网页菜单：{ex.Message}"); }
                 // The watcher may already have exited. Avoid calling Close inside OnClosing.
                 exitReady = true;
                 _ = Dispatcher.InvokeAsync(Close);

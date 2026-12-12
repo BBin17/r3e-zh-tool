@@ -8,8 +8,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../R3eZh/Assets.cs;../R3eZh/FileOps.cs;../R3eZh/Steam.cs;../R3eZh/GlobalUsings.cs;../R3eZh/BaseLocalization.cs;../R3eZh/Jca.cs;../R3eZh/MenuLocalization.cs;../R3eZh/HudLocalization.cs" />
-    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
-    <EmbeddedResource Include="../../rr_menu/assets/*;../../blowfish_tables.json;../../translations/zh-translations.csv;../R3eZh/HudTranslations.json" LogicalName="%(Filename)%(Extension)" />
+    <Using Include="System.IO" />
+    <ProjectReference Include="../R3eZh/R3eZh.csproj" />
   </ItemGroup>
 </Project>

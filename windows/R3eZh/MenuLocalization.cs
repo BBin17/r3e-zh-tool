@@ -10,7 +10,7 @@ using System.Text.RegularExpressions;
 
 namespace R3eZh;
 
-internal sealed class MenuLocalization : IDisposable
+internal sealed class MenuLocalization : IMenuSession
 {
     private const string Origin = "https://game.raceroomracing.com";
     private const string Bridge = "location.origin === '" + Origin + "' && typeof window.gameClient === 'function'";
@@ -34,7 +34,7 @@ internal sealed class MenuLocalization : IDisposable
 
     private readonly CancellationTokenSource cancellation = new();
     private Task? watcher;
-    internal string[] Paths { get; private set; } = [];
+    public string[] Paths { get; private set; } = [];
 
     internal static void CheckPort()
     {
@@ -168,7 +168,7 @@ internal sealed class MenuLocalization : IDisposable
             program.Replace(marker, charts.ToJsonString(), StringComparison.Ordinal) + "(true)");
     }
 
-    internal void Start(Action<string> log, Action<string> status)
+    public void Start(Action<string> log, Action<string> status)
     {
         if (watcher is not null) throw new InvalidOperationException("网页菜单汉化正在运行。");
         var signal = new EventWaitHandle(false, EventResetMode.ManualReset, EventName, out var created);
@@ -244,12 +244,12 @@ internal sealed class MenuLocalization : IDisposable
                     if ((await page.Evaluate(Bridge))?.GetValue<bool>() != true) continue;
                     await page.Evaluate(scripts.Charts);
                     var result = await page.Evaluate(scripts.Overlay, await page.World(frameId));
-                    if (result?["active"]?.GetValue<bool>() != true || result["labels"] is not JsonArray { Count: > 0 } labels)
-                        continue;
+                    if (AttachedLabels(result) is not int count) continue;
                     documents[endpoint] = document;
                     failures.Remove(endpoint);
                     applied = true;
-                    log($"网页菜单已汉化：{SafeRoute(path)}（{labels.Count} 项）");
+                    log(count > 0 ? $"网页菜单已汉化：{SafeRoute(path)}（{count} 项）" :
+                        $"网页菜单已连接：{SafeRoute(path)}，正在监视页面变化。");
                 }
                 catch (Exception ex) when (!token.IsCancellationRequested &&
                     ex is IOException or WebSocketException or OperationCanceledException or JsonException
@@ -274,6 +274,10 @@ internal sealed class MenuLocalization : IDisposable
         }
     }
 
+    // The observer may already be translating aria-labels before any visible text exists.
+    internal static int? AttachedLabels(JsonNode? result) =>
+        result?["active"]?.GetValue<bool>() == true && result["labels"] is JsonArray labels ? labels.Count : null;
+
     internal static string SafeRoute(string path) =>
         path.StartsWith("/users/", StringComparison.Ordinal) ? "/users/<用户>" :
         Route.IsMatch(path) ? path : "<未适配页面>";
@@ -285,11 +289,11 @@ internal sealed class MenuLocalization : IDisposable
         {
             using (existing) existing.Set();
             if (DateTime.UtcNow >= deadline) throw new InvalidOperationException("菜单汉化监视尚未退出。");
-            await Task.Delay(150);
+            await Task.Delay(150).ConfigureAwait(false);
         }
     }
 
-    internal async Task Stop()
+    public async Task Stop()
     {
         await cancellation.CancelAsync();
         if (watcher is not null) await watcher;

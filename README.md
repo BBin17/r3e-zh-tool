@@ -66,45 +66,9 @@ R3E 汉化工具源码已在 [GitHub 公开仓库](https://github.com/BBin17/r3e
 
 ## 开发者
 
-C# / WPF 正式版和预览版的构建方式见 [Windows WPF 版](windows/README.md)。以下 Python 构建说明供维护旧版本使用。
+主程序与维护工具统一使用 .NET 10。Windows 上双击 `启动工具.cmd` 运行 WPF 预览版，双击 `打包EXE.cmd` 生成自包含程序和 NSIS 安装包。也可直接打开 [Visual Studio 解决方案](windows/R3eZh.slnx)。
 
-在 Windows 上使用 Python 3.11 或更新版本。先安装项目依赖。
-
-```bash
-python -m pip install -r requirements-build.txt
-```
-
-源码运行：
-
-```bash
-python app.py
-```
-
-构建默认使用仓库里的[基础译文表](translations/zh-translations.csv)，维护者可用 `make_publish_csv.py` 从本地工作表导出 `key,zh` CSV。签名电脑需要 Python 3.11+、`cryptography` 和 `pyinstaller`。第一次使用时在源码目录外生成 Ed25519 私钥并安全备份。后续发布复用同一把私钥，已安装的工具使用内置公钥验签。
-
-```bash
-python release_signing.py --key /path/to/release-signing.pem init-key
-python release_signing.py --key /path/to/release-signing.pem pack translations/zh-translations.csv release
-```
-
-将生成的 `zh-translations.r3ezh` 和 `release-signing.pub` 放入 Windows 工作目录的 `release`。PyInstaller 会生成带内置签名译文包的 EXE。网页菜单继续一次载入各页译文，供游戏切页时直接使用。
-
-```bash
-python build_release.py
-```
-
-将构建生成的两个 EXE 放到签名电脑的干净目录，再生成签名清单。标签要和程序版本一致。
-
-```bash
-python release_signing.py --key /path/to/release-signing.pem manifest dist/release v0.3.31 --official
-```
-
-### 发布新版
-
-代码贡献在公开仓库接收。发布前请核对公开仓库包含对应的源码，正式构建使用维护者本地准备的完整译文和发布签名私钥。用户下载与软件内检查更新统一使用 [BBin17/r3e-zh-tool 的 Releases](https://github.com/BBin17/r3e-zh-tool/releases)。
-
-在公开仓库创建 Release 草稿，标签指向公开仓库的 `main`。上传 `R3E-ZH-Tool-Setup.exe`、`R3E-ZH-Tool.exe`、`SHA256SUMS.txt` 和 `SHA256SUMS.sig`。如果签名阶段生成了只有表头的 `zh-translations.csv`，一并上传。GitHub 自动生成的 Source code 压缩包只有公开下载仓库中的内容。
-
-从 v0.3.30 之后数五次公开正式发布，前五次都附兼容 CSV，第六次起省略。`manifest --official` 从 GitHub 核对已发布的正式版本。跳过的版本号、本地测试包、草稿和预览版都不计入。退役时在新版发布说明中提醒 v0.3.27 及以前的用户覆盖安装一次。
-
-公开仓库保留历次正式 Release。自动清理工作流已停用。恢复历史版本时保留原发布附件，不将历史版设为 Latest。
+- [开发与回归测试](windows/README.md)介绍构建方式、Windows 副本验证、旧版兼容期和正式版发布流程。
+- [翻译工具](windows/TranslationTool/README.md)负责导出工作表、提取发布译文和生成离线补丁。
+- [签名工具](windows/ReleaseTool/README.md)负责生成签名译文包，核对 Windows 构建结果并签署发布清单。
+- [架构审查](docs/architecture.md)说明当前模块及后续升级方向。

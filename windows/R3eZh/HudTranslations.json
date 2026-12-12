@@ -195,6 +195,9 @@
       }
     },
     "mfd": {
+      "relativeName": null,
+      "userName": null,
+      "lapSelName": null,
       "pageTitle": {
         "8e99cd986fa2ec261c93d7669c1edfb2477d3b6355a6fb4fb08be4deba52ae2f": "前后车时差",
         "e8d08c77c81a458f35b5eec2340ba18b1da647142ea258fc7c943a335f32af28": "进站",
@@ -314,6 +317,10 @@
       "message": {}
     },
     "standings": {
+      "name": null,
+      "namePlayer": null,
+      "lbName": null,
+      "lbNamePlayer": null,
       "sessionLabel": {
         "dc120be59da2cc6199caebaf2305fd5c5925bedf7dc1fb499e1c5ae55775c07e": "排行榜",
         "e7932041b7015d184f77bc5a4befcd13a1910a2735567c087c89afc794135c09": "练习",

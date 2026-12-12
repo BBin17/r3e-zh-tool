@@ -10,8 +10,6 @@ internal static class Updater
 {
     internal const string Project = "https://github.com/BBin17/r3e-zh-tool";
     private const string Api = "https://api.github.com/repos/BBin17/r3e-zh-tool/releases";
-    private const string Sums = "SHA256SUMS.txt";
-    private const string Signature = "SHA256SUMS.sig";
     private const int MaxAsset = 250 * 1024 * 1024;
     private static readonly Regex TagFormat = new(@"\Av[0-9]+(?:\.[0-9]+){1,3}\z");
     private static readonly Regex ShaFormat = new(@"\A[a-f0-9]{64}\z");
@@ -19,7 +17,7 @@ internal static class Updater
     private static string? Mirror { get; } = ReadMirror();
 
     internal sealed record Release(string Tag, string Notes, Dictionary<string, Uri> Assets, bool Mirrored);
-    private sealed record Source(Release Release, string Hash);
+    internal sealed record Source(Release Release, string Hash);
 
     static Updater() => Client.DefaultRequestHeaders.UserAgent.ParseAdd("R3E-ZH-Tool-updater");
 
@@ -92,21 +90,13 @@ internal static class Updater
 
     internal static string VerifyManifest(string tag, byte[] sums, byte[] signature)
     {
-        var domain = "R3E release manifest\0"u8.ToArray();
-        Assets.Verify([.. domain, .. sums], signature);
-        if (!sums.AsSpan().StartsWith(Encoding.ASCII.GetBytes($"# R3E release {tag}\n")))
-            throw new InvalidDataException("签名清单与版本标签不一致。");
-        var hashes = Encoding.ASCII.GetString(sums).Split('\n').Skip(1)
-            .Select(line => line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
-            .Where(fields => fields.Length == 2 && fields[1] == Installation.ExeName).Select(fields => fields[0]).ToArray();
-        return hashes.Length == 1 && ShaFormat.IsMatch(hashes[0]) ? hashes[0] :
-            throw new InvalidDataException("签名清单中的程序校验值无效。");
+        return ReleaseManifest.Verify(tag, sums, signature, Assets.Read(TranslationFormat.PublicKey));
     }
 
     private static async Task<string> Checksum(Release release)
     {
-        if (!release.Assets.ContainsKey(Installation.ExeName) || !release.Assets.TryGetValue(Sums, out var sums) ||
-            !release.Assets.TryGetValue(Signature, out var signature))
+        if (!release.Assets.ContainsKey(Installation.ExeName) || !release.Assets.TryGetValue(ReleaseManifest.Checksums, out var sums) ||
+            !release.Assets.TryGetValue(ReleaseManifest.Signature, out var signature))
             throw new InvalidDataException("发布版本缺少校验附件。");
         var manifestTask = ReadSmall(sums, 64 * 1024);
         var signatureTask = ReadSmall(signature, 64);
@@ -114,26 +104,40 @@ internal static class Updater
         return VerifyManifest(release.Tag, await manifestTask, await signatureTask);
     }
 
-    internal static async Task<(string Directory, string Hash)> Download(Release release, Action<double> progress)
+    // Each candidate must supply its own signed checksum for the requested tag.
+    // An invalid optional mirror cannot veto an already verified primary.
+    internal static async Task<(Source Primary, Source? Alternate)> ResolveSources(Release release,
+        Func<Release, Task<string>> checksum, Func<Task<Release>>? readMirror)
     {
-        Source? primary = null, alternate = null;
+        Source? primary = null;
         Exception? cause = null;
-        try { primary = new Source(release, await Checksum(release)); }
-        catch (Exception ex) when (IsNetworkError(ex)) { cause = ex; }
-        if (!release.Mirrored && Mirror is not null)
+        try { primary = new Source(release, await checksum(release)); }
+        catch (Exception ex) when (ex is InvalidDataException || IsNetworkError(ex)) { cause = ex; }
+        if (readMirror is not null)
         {
             try
             {
-                var mirror = await ReadRelease($"{Mirror}/tags/{release.Tag}", true);
+                var mirror = await readMirror();
                 if (mirror.Tag == release.Tag)
                 {
-                    var hash = await Checksum(mirror);
-                    if (primary is null || hash == primary.Hash) alternate = new Source(mirror, hash);
+                    var hash = await checksum(mirror);
+                    var verified = new Source(mirror, hash);
+                    if (primary is null) return (verified, null);
+                    if (hash == primary.Hash) return (primary, verified);
                 }
             }
-            catch (Exception ex) when (IsNetworkError(ex)) { cause ??= ex; }
+            catch (Exception ex) when (ex is InvalidDataException || IsNetworkError(ex)) { cause ??= ex; }
         }
-        if (primary is not null && alternate is not null)
+        if (primary is null) throw new IOException($"没有通过签名校验的更新源：{cause?.Message}", cause);
+        return (primary, null);
+    }
+
+    internal static async Task<(string Directory, string Hash)> Download(Release release, Action<double> progress)
+    {
+        var (primary, alternate) = await ResolveSources(release, Checksum, !release.Mirrored && Mirror is not null
+            ? () => ReadRelease($"{Mirror}/tags/{release.Tag}", true) : null);
+        Exception? cause = null;
+        if (alternate is not null)
         {
             var speeds = await Task.WhenAll(Measure(primary), Measure(alternate));
             if (speeds[1] > speeds[0] * 1.10) (primary, alternate) = (alternate, primary);
@@ -231,7 +235,8 @@ internal static class Updater
             // Older Python clients pass a CSV path in the final argument instead of a digest.
             marker = FileOps.Direct(Path.Combine(folder, "zh-translations.new.csv"));
             if (!string.Equals(marker, Path.GetFullPath(hash), StringComparison.OrdinalIgnoreCase) ||
-                new FileInfo(marker).Length != 7 || !File.ReadAllBytes(marker).AsSpan().SequenceEqual("key,zh\n"u8))
+                new FileInfo(marker).Length != ReleaseManifest.Marker.Length ||
+                !File.ReadAllBytes(marker).AsSpan().SequenceEqual(ReleaseManifest.Marker))
                 throw new InvalidDataException("旧版升级兼容文件校验失败。");
             hash = helperHash;
         }

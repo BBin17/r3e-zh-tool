@@ -96,11 +96,22 @@ internal static class Steam
         return Value(State(ReadBounded(app, 1 << 20)), "buildid");
     }
 
-    internal static string? ExeVersion(string game)
+    // Use the same folder order as the launcher, then check pre-x64 layouts.
+    internal static IEnumerable<string> GameBinaries(string game, bool includeCosmo = false)
     {
         var root = Path.Combine(game, "Game");
-        var file = new[] { Path.Combine(root, "x64", "RRRE64.exe"), Path.Combine(root, "RRRE64.exe") }
-            .FirstOrDefault(File.Exists);
+        foreach (var folder in LaunchOptions.Select(option => option.Folder).OfType<string>().Distinct().Append(""))
+        {
+            var directory = Path.Combine(root, folder);
+            yield return FileOps.Direct(Path.Combine(directory, "RRRE64.exe"));
+            if (folder.Length == 0) yield return FileOps.Direct(Path.Combine(directory, "RRRE.exe"));
+            if (includeCosmo) yield return FileOps.Direct(Path.Combine(directory, "cosmo.dll"));
+        }
+    }
+
+    internal static string? ExeVersion(string game)
+    {
+        var file = GameBinaries(game).FirstOrDefault(File.Exists);
         if (file is null) return null;
         var info = FileVersionInfo.GetVersionInfo(file);
         return info.FileVersion is null ? null :
@@ -189,7 +200,10 @@ internal static class Steam
             Convert.ToHexString(SHA1.HashData(data)) == Sha1;
     }
 
-    internal static Fingerprint? OfficialFile(string game, string build)
+    internal static Fingerprint? OfficialFile(string game, string build) =>
+        OfficialFile(game, build, Libraries());
+
+    internal static Fingerprint? OfficialFile(string game, string build, IEnumerable<string> libraries)
     {
         try
         {
@@ -205,7 +219,7 @@ internal static class Steam
                 return null;
             var steamApps = Path.GetDirectoryName(app)!;
             var caches = new[] { steamApps, Path.GetDirectoryName(steamApps)! }
-                .Concat(Libraries().SelectMany(library => new[] { library, Path.Combine(library, "steamapps") }))
+                .Concat(libraries.SelectMany(library => new[] { library, Path.Combine(library, "steamapps") }))
                 .Select(path => Path.Combine(path, "depotcache")).Distinct(StringComparer.OrdinalIgnoreCase);
             Fingerprint? found = null;
             foreach (var (depot, entry) in depots)
@@ -223,7 +237,7 @@ internal static class Steam
             }
             return found;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DecoderFallbackException)
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or DecoderFallbackException)
         {
             return null;
         }

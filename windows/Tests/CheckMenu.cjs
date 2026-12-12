@@ -24,7 +24,9 @@ async function checkMenu() {
         return walker.call(this, root, ...args);
       };
     });
-    assert((await page.evaluate(script)).active);
+    const attached = await page.evaluate(script);
+    assert(attached.active);
+    assert.deepEqual(attached.labels, [], 'An attribute-only page has a live observer and no visible labels');
     const render = () => page.evaluate(async () => {
       for (let i = 0; i < 4; ++i) await new Promise(requestAnimationFrame);
     });
@@ -75,8 +77,52 @@ async function checkMenu() {
       '最多 34 辆赛车', '很难超车', 'BTCC, DTM', 'DTM 2026', 'Fawkham, Kent']) assert(text.includes(term), term);
     await page.evaluate(() => globalThis.__r3eHomeZh.stop());
     assert.equal(await page.locator('body').innerText(), before);
+
+    await page.goto(origin + '/ranked/races/123');
+    await page.setContent(`
+      <div class="毈"><i class="殸"></i>Registered</div>
+      <div class="殼">
+        <p><strong>Your current best is: 1m 19.062s</strong></p>
+        <p>You can keep improving it until the event starts.</p>
+      </div>
+      <div id="unrelated">Registered</div><strong id="other">Your current best is: 1m 19.062s</strong>`);
+    assert.equal((await page.evaluate(script)).section, 'ranked');
+    const best = page.locator('.殼 strong');
+    assert.equal(await page.locator('.毈').innerText(), '已报名');
+    assert.equal(await best.innerText(), '个人最佳圈速：1 分 19.062 秒');
+    assert.equal(await page.locator('.殼 p:last-child').innerText(), '开赛前，你还可以继续刷新个人最佳圈速。');
+    assert.equal(await page.locator('#unrelated').innerText(), 'Registered');
+    assert.equal(await page.locator('#other').innerText(), 'Your current best is: 1m 19.062s');
+    for (const [source, translated] of [['1m 09.008s', '1 分 09.008 秒'], ['59.001s', '59.001 秒']]) {
+      await best.evaluate((el, time) => { el.firstChild.data = 'Your current best is: ' + time; }, source);
+      await render();
+      assert.equal(await best.innerText(), '个人最佳圈速：' + translated);
+    }
+    await page.evaluate(() => globalThis.__r3eHomeZh.stop());
+    assert.equal(await best.innerText(), 'Your current best is: 59.001s');
+    assert.equal(await page.locator('.毈').innerText(), 'Registered');
+
+    await page.goto(origin + '/game-menu/garage');
+    await page.setContent('<div class="崉"><ul class="侵"><li class="侻">Press return to send message</li></ul></div>');
+    assert.equal((await page.evaluate(script)).section, 'garage');
+    const hint = 'Press return to send message';
+    await page.locator('.崉').evaluate((el, text) => {
+      const input = document.createElement('input');
+      input.placeholder = text;
+      input.value = text;
+      el.append(input);
+    }, hint);
+    await render();
+    const input = page.locator('.崉 input');
+    assert.equal(await input.getAttribute('placeholder'), '按回车键发送消息');
+    assert.equal(await input.inputValue(), hint);
+    assert.equal(await page.locator('.侻').innerText(), hint);
+    await input.fill('等我一圈');
+    await page.evaluate(() => globalThis.__r3eHomeZh.stop());
+    assert.equal(await input.getAttribute('placeholder'), hint);
+    assert.equal(await input.inputValue(), '等我一圈');
     assert.deepEqual(errors, []);
-    console.log('PASS pagination, incremental updates, navigation, race setup and restoration');
+    console.log('PASS pagination, incremental updates, navigation, race setup, ranked best, chat and restoration');
   } finally {
     await browser.close();
   }

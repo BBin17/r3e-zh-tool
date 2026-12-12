@@ -15,7 +15,9 @@ internal sealed class JcaCipher
 
     private JcaCipher()
     {
-        using var json = JsonDocument.Parse(Assets.Read("blowfish_tables.json"));
+        using var source = typeof(JcaCipher).Assembly.GetManifestResourceStream("blowfish_tables.json")
+            ?? throw new InvalidDataException("缺少内置 JCA 数据表。");
+        using var json = JsonDocument.Parse(source);
         p = json.RootElement.GetProperty("p").EnumerateArray().Select(n => n.GetUInt32()).ToArray();
         s = json.RootElement.GetProperty("sbox")[1].EnumerateArray()
             .Select(n => n.GetUInt32()).Chunk(256).ToArray();

@@ -14,6 +14,16 @@ static void Reject(Action action, string message)
     catch (InvalidDataException) { Console.WriteLine("PASS rejected " + message); return; }
     throw new Exception("Unexpected acceptance of " + message);
 }
+static void CheckFont(string root, string manifest, string text)
+{
+    var panel = Path.GetDirectoryName(manifest)!;
+    var copy = Path.Combine(Directory.CreateDirectory(Path.Combine(root, Path.GetFileName(panel))).FullName, "test.ttf");
+    File.Copy(Path.Combine(panel, "fonts", HudLocalization.FontName + ".ttf"), copy);
+    var font = new System.Windows.Media.GlyphTypeface(new Uri(copy));
+    Check(text.EnumerateRunes().All(r => font.CharacterToGlyphMap.TryGetValue(r.Value, out var glyph) && glyph != 0),
+        $"renderable glyphs in {Path.GetFileName(panel)} ({new FileInfo(copy).Length} bytes)");
+}
+if (args is ["--window"]) { WindowChecks.Run(); return; }
 var testText = "甲,乙\r\n\r\n\"丙\"\n\n尾";
 var parsed = Assets.ParseTranslations(Encoding.UTF8.GetBytes(
     "\uFEFFkey,source,target\r\nA,,\"甲,乙\r\n\r\n\"\"丙\"\"\n\n尾\"\r\n\r\nB,,\r\n"), false);
@@ -24,6 +34,22 @@ var table = Assets.ParseTranslations(Assets.Read("zh-translations.csv"), false);
 Check(table["$TrackLodNotes"].Contains("\n\n"), "track detail paragraphs");
 var scripts = MenuLocalization.Scripts();
 Check(scripts.Overlay.Contains("aria-label") && !scripts.Overlay.Contains("/* TRANSLATIONS */"), "embedded menu");
+Check(MenuLocalization.AttachedLabels(JsonNode.Parse("""{"active":true,"labels":[]}""")) == 0 &&
+    MenuLocalization.AttachedLabels(JsonNode.Parse("""{"active":false,"labels":[]}""")) is null &&
+    MenuLocalization.AttachedLabels(JsonNode.Parse("""{"active":true}""")) is null,
+    "attribute-only observer stays attached, invalid or inactive pages do not");
+Check(MenuLocalization.SafeRoute("/users/driver/profile") == "/users/<用户>", "private profile route redacted");
+DataChecks.Run();
+SteamChecks.Run();
+await WorkflowChecks.Run();
+await UpdateChecks.Run();
+var output = Environment.GetEnvironmentVariable("R3E_TEST_OUTPUT");
+if (!string.IsNullOrWhiteSpace(output))
+{
+    Directory.CreateDirectory(output);
+    File.WriteAllText(Path.Combine(output,"overlay-test.js"),scripts.Overlay);
+    File.WriteAllText(Path.Combine(output,"table-test.json"),JsonSerializer.Serialize(table));
+}
 if (args.Length == 0) return;
 if (args is not ["--copy-from", var source]) throw new ArgumentException("Expected --copy-from <RaceRoom installation>");
 Steam.RequireClosed();
@@ -46,6 +72,14 @@ try
         File.Copy(Path.Combine(src,name),dest);
     }
     Copy("General/Localization.jca");
+    var sourceRoot = Path.GetFullPath(source);
+    foreach (var file in Steam.GameBinaries(sourceRoot, includeCosmo: true).Where(File.Exists))
+    {
+        if (new FileInfo(file).Length > 64 << 20) continue;
+        var dest = Path.Combine(game, Path.GetRelativePath(sourceRoot, file));
+        Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+        File.Copy(file, dest);
+    }
     foreach (var dir in new[] {"General/zh-patch-backups","General/zh-hud-backups"})
         if (Directory.Exists(Path.Combine(src,dir)))
             foreach (var f in Directory.GetFiles(Path.Combine(src,dir)))
@@ -78,6 +112,24 @@ try
     Console.WriteLine("Previous HUD " + hud.Status());
     Console.WriteLine(hud.Install());
     Check(hud.Status()=="已安装" && hud.Install().Contains("已就绪"), "HUD install and cache");
+    foreach (var name in new[] { "message_log", "message_box" })
+        CheckFont(root, panels[name], table["$BeatTargetTime"] + " 1:19.062 " + table["$Player_Control"] + "打破目标时间");
+    foreach (var name in new[] { "standings", "mfd" })
+    {
+        CheckFont(root, panels[name], "Z. 张晓宇陈林王龍賽車");
+        var original = JsonNode.Parse(File.ReadAllBytes(Path.Combine(general, "zh-hud-backups", name + ".json")))!;
+        var updated = JsonNode.Parse(File.ReadAllBytes(panels[name]))!;
+        string[] ids = name == "standings" ? ["name", "namePlayer", "lbName", "lbNamePlayer"]
+            : ["relativeName", "userName", "lapSelName"];
+        foreach (var id in ids)
+        {
+            JsonNode Field(JsonNode panel) => panel["elements"]!.AsArray().Single(x => x!["id"]!.GetValue<string>() == id)!;
+            var expected = Field(original).AsObject();
+            expected["fontFamily"] = HudLocalization.FontName;
+            expected.Remove("fontWeight");
+            Check(JsonNode.DeepEquals(expected, Field(updated)), $"{name}.{id} changes font only");
+        }
+    }
     foreach(var (name,path) in panels)
     {
         var elements=JsonNode.Parse(File.ReadAllBytes(path))!["elements"]!.AsArray();
@@ -123,12 +175,5 @@ try
     Check(b.Inspect().Matched==table.Count && b.Install(null,Console.WriteLine).Contains("跳过"),"match count and cache");
     Console.WriteLine(b.Restore());
     Check(FileOps.HashFile(b.FilePath)==hash,"base restored byte-for-byte");
-    var output = Environment.GetEnvironmentVariable("R3E_TEST_OUTPUT");
-    if (!string.IsNullOrWhiteSpace(output))
-    {
-        Directory.CreateDirectory(output);
-        File.WriteAllText(Path.Combine(output,"overlay-test.js"),scripts.Overlay);
-        File.WriteAllText(Path.Combine(output,"table-test.json"),JsonSerializer.Serialize(table));
-    }
 }
 finally { Directory.Delete(root,true); }

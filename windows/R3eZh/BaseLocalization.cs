@@ -86,6 +86,9 @@ internal sealed class BaseLocalization(string game)
         return content;
     }
 
+    private static bool UnusableBackup(Exception ex) =>
+        ex is IOException or UnauthorizedAccessException or InvalidDataException;
+
     private void CleanPreviousBackups(Manifest manifest, Backup keep, Action<string> log)
     {
         if (manifest.Backups.Count < 2) return;
@@ -102,7 +105,7 @@ internal sealed class BaseLocalization(string game)
                     ReadBackup(entry);
                     removable.Add(FileOps.Direct(Path.Combine(BackupPath, entry.Name)));
                 }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                catch (Exception ex) when (UnusableBackup(ex))
                 {
                     remaining.Add(entry);
                 }
@@ -118,7 +121,7 @@ internal sealed class BaseLocalization(string game)
                 }
             }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (UnusableBackup(ex))
         {
             log("保留了原版备份，暂时无法整理旧备份。");
         }
@@ -131,7 +134,7 @@ internal sealed class BaseLocalization(string game)
         foreach (var backup in manifest.Backups.AsEnumerable().Reverse().Where(item => item.Hash == hash))
         {
             try { return (backup, ReadBackup(backup)); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { error ??= ex; }
+            catch (Exception ex) when (UnusableBackup(ex)) { error ??= ex; }
         }
         if (error is not null) throw new IOException("没有可用的原版备份。", error);
         return null;
@@ -162,7 +165,7 @@ internal sealed class BaseLocalization(string game)
                 var original = ReadBackup(backup);
                 if (official.Matches(original)) return (backup, original, official);
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            catch (Exception ex) when (UnusableBackup(ex)) { }
         }
         return null;
     }

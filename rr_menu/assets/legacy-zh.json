@@ -62,6 +62,11 @@
       "35afca3b6e96310e": "取消",
       "a183c9efdb072b69": "确认",
       "c2954bc28722776a": "返回"
+    },
+    "attributes": {
+      "placeholder": {
+        "946acda08cfdeaee": "按回车键发送消息"
+      }
     }
   },
   "pitStopPresets": {

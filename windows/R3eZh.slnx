@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="R3eZh/R3eZh.csproj" />
+  <Project Path="TranslationFormat/TranslationFormat.csproj" />
+  <Project Path="TranslationTool/TranslationTool.csproj" />
+  <Project Path="ReleaseTool/ReleaseTool.csproj" />
+  <Project Path="ReleaseProbe/ReleaseProbe.csproj" />
+  <Project Path="UpgradeProbe/UpgradeProbe.csproj" />
+  <Project Path="Tests/LocalizationChecks.csproj" />
+</Solution>

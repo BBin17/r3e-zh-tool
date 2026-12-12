@@ -1,8 +1,8 @@
 @echo off
-cd /d "%~dp0"
-where pythonw >nul 2>nul
-if %errorlevel%==0 (
-    start "" pythonw "%~dp0app.py"
-) else (
-    python "%~dp0app.py"
+setlocal
+cd /d "%~dp0" || exit /b 1
+dotnet run --project "windows\R3eZh\R3eZh.csproj" --configuration Release
+if errorlevel 1 (
+    pause
+    exit /b 1
 )

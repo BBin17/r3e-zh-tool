@@ -150,6 +150,11 @@
   };
 
   function rankedDetails(parent, text) {
+    if (parent.matches('.殼 > p > strong')) {
+      const best = matchLabel(text, /^(?<label>.+?:)\s+(?:(?<minutes>\d+)m\s+)?(?<seconds>\d{2}\.\d{3})s$/,
+        { label: 'c974ed4d37ef7fd0' });
+      if (best) return `个人最佳圈速：${best.minutes ? best.minutes + ' 分 ' : ''}${best.seconds} 秒`;
+    }
     if (parent.matches('.殦 .殩')) {
       return config.store.text[textKey(text.replace(/\s+/g, ' '))] ?? null;
     }

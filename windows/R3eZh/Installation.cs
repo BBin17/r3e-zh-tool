@@ -9,7 +9,7 @@ namespace R3eZh;
 internal static class Installation
 {
     internal const string AppName = "R3E 汉化工具";
-    internal const string ExeName = "R3E-ZH-Tool.exe";
+    internal const string ExeName = ReleaseManifest.ProgramName;
     private const string StableId = "R3E-ZH-Tool";
     private const string PreviewId = "R3E-ZH-Tool-Native-Preview";
     private const string RegistryFolder = @"Software\Microsoft\Windows\CurrentVersion\Uninstall";
@@ -105,6 +105,17 @@ internal static class Installation
             finally { Marshal.FinalReleaseComObject(shortcut); }
         }
         finally { Marshal.FinalReleaseComObject(shell); }
+    }
+
+    // A previous WPF updater registers the new executable using the helper's old version.
+    // Repair only the version of an existing entry for this exact installed executable.
+    internal static void RefreshInstalledVersion()
+    {
+        if (!IsInstalled) return;
+        using (var entry = Registry.CurrentUser.OpenSubKey(UninstallKey))
+            if (entry is null || entry.GetValue("DisplayVersion") as string == Version) return;
+        using var writable = Registry.CurrentUser.OpenSubKey(UninstallKey, writable: true);
+        writable?.SetValue("DisplayVersion", Version);
     }
 
     internal static void Register(string exe)
@@ -252,17 +263,7 @@ internal static class Installation
         if (priorPid is { } pid) WaitForExit(pid);
         using var operation = Lock();
         RequireToolClosed();
-        Steam.RequireClosed();
-        MenuLocalization.StopExisting().GetAwaiter().GetResult();
-        foreach (var game in GamesForUninstall())
-        {
-            try
-            {
-                new HudLocalization(game).Restore();
-                new BaseLocalization(game).Restore();
-            }
-            catch (Exception ex) { throw new IOException($"恢复游戏失败：{game}\n{ex.Message}", ex); }
-        }
+        LocalizationWorkflow.RestoreForUninstall(LocalizationOperations.SystemOperations, GamesForUninstall);
         Steam.RequireClosed();
         RequireToolClosed();
         var folder = FileOps.Direct(Folder);

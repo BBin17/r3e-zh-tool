@@ -121,8 +121,24 @@ async function checkMenu() {
     await page.evaluate(() => globalThis.__r3eHomeZh.stop());
     assert.equal(await input.getAttribute('placeholder'), hint);
     assert.equal(await input.inputValue(), '等我一圈');
+
+    for (const path of ['/game-menu/garage', '/game-menu/race-monitor', '/game-menu/replay-hud']) {
+      await page.goto(origin + path);
+      await page.setContent(`
+        <div class="合 叩"><span>Best lap</span><span>BoP</span><span>Lap</span></div>
+        <div class="合 吃"><span>Points</span><span>25 kg / 98%</span><span>13</span><span>2</span><span>15:44.121</span></div>`);
+      assert((await page.evaluate(script)).active);
+      const headers = page.locator('.合.叩 span');
+      await page.locator('.合.叩').evaluate(row => row.insertAdjacentHTML('beforeend',
+        '<span>Points</span><span>Finish time</span>'));
+      await render();
+      assert.deepEqual(await headers.allTextContents(), ['最快圈速', 'BoP', '圈数', '积分', '完赛用时']);
+      assert.deepEqual(await page.locator('.合.吃 span').allTextContents(), ['Points', '25 kg / 98%', '13', '2', '15:44.121']);
+      await page.evaluate(() => globalThis.__r3eHomeZh.stop());
+      assert.deepEqual(await headers.allTextContents(), ['Best lap', 'BoP', 'Lap', 'Points', 'Finish time']);
+    }
     assert.deepEqual(errors, []);
-    console.log('PASS pagination, incremental updates, navigation, race setup, ranked best, chat and restoration');
+    console.log('PASS pagination, incremental updates, navigation, race setup, ranked best, chat, results and restoration');
   } finally {
     await browser.close();
   }

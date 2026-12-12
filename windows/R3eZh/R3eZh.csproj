@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>R3E-ZH-Tool</AssemblyName>
-    <Version Condition="'$(Version)' == ''">0.4.5-preview.1</Version>
+    <Version Condition="'$(Version)' == ''">0.4.6-preview.1</Version>
     <DefineConstants Condition="'$(NativeOfficial)' == 'true' and '$(LegacyPythonUpgrade)' == 'true'">$(DefineConstants);LEGACY_PYTHON_UPGRADE</DefineConstants>
     <ApplicationIcon>../../app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -18,6 +18,7 @@
     <InternalsVisibleTo Include="LocalizationChecks" />
     <EmbeddedResource Include="../../rr_menu/assets/*-zh.json;../../rr_menu/assets/*-zh.js" LogicalName="%(Filename)%(Extension)" />
     <EmbeddedResource Include="HudTranslations.json" LogicalName="HudTranslations.json" />
+    <EmbeddedResource Include="DashboardTranslations.json" LogicalName="DashboardTranslations.json" />
     <Resource Include="../../app.ico" Link="app.ico" />
     <Resource Include="../../app-icon-preview.png" Link="app-icon-preview.png" />
     <Resource Include="Art/Manthey-91-color.png" />

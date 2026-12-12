@@ -24,6 +24,7 @@ internal static class DataChecks
             var hud = new HudLocalization(game);
             CheckLabels(game, hud);
             CheckMessages();
+            CheckSuffixes();
             CheckReceipts(data, hud);
             CheckBackups(game);
         }
@@ -117,11 +118,37 @@ internal static class DataChecks
         {
             "uppercase" => Arg(0).ToUpperInvariant(),
             "eq" => (Arg(0) == Arg(1)).ToString(),
+            "or" => node["args"]!.AsArray().Any(arg => bool.Parse(Display(arg!, signals))).ToString(),
             "if" => bool.Parse(Arg(0)) ? Arg(1) : Arg(2),
             "replace" => Arg(0).Replace(Arg(1), Arg(2)),
             "concat" => string.Concat(node["args"]!.AsArray().Select(child => Display(child!, signals))),
             _ => throw new Exception("Unknown HUD expression")
         };
+    }
+
+    private static void CheckSuffixes()
+    {
+        var panel = JsonNode.Parse("""
+            {"fonts":{}, "elements":[
+                {"id":"editMode__label","type":"text","value":"RESOURCE BARS"},
+                {"id":"fuelLaps","type":"text","format":{"mode":"fixed","digits":1,"suffix":" laps"},"value":{"signal":"fuel"}},
+                {"id":"batteryLaps","type":"text","format":{"mode":"fixed","digits":1,"suffix":" laps"},"value":{"signal":"battery"}},
+                {"id":"energyLaps","type":"text","format":{"mode":"fixed","digits":1,"suffix":" laps"},"value":{"signal":"energy"}}
+            ]}
+            """)!;
+        JsonObject Translate() => HudLocalization.TranslatePanel("resource_bars", JsonSerializer.SerializeToUtf8Bytes(panel), []);
+        var result = Translate();
+        for (var i = 1; i <= 3; i++)
+        {
+            var expected = panel["elements"]![i]!.DeepClone();
+            expected["fontFamily"] = HudLocalization.FontName;
+            expected["format"]!["suffix"] = " 圈";
+            Check(JsonNode.DeepEquals(expected, result["elements"]![i]), $"resource suffix {i} preserves signal and digits");
+        }
+        panel["elements"]![1]!["format"]!["suffix"] = " seconds";
+        try { Translate(); }
+        catch (InvalidDataException) { return; }
+        throw new Exception("Unexpected resource suffix accepted");
     }
 
     private static void CheckMessages()
@@ -154,9 +181,33 @@ internal static class DataChecks
         Check(Prompt("Close up") == "缩短与前车的距离" && Prompt("Race!") == "比赛开始！" &&
             Prompt("AI is driving. You take over in 2") == "电脑驾驶，2 秒后接管" && Prompt("Other") == "Other",
             "start instruction and live countdown");
+        Check(Prompt("Stay on the left") == "保持在左侧" && Prompt("Too fast") == "车速过快" &&
+            Prompt("Off the pace for too long") == "长时间未跟上车阵" &&
+            Prompt("Moved back in 3 s") == "3 秒后将被移至队尾" &&
+            Prompt("You leave 12 s after your group's green") == "本组绿旗亮起 12 秒后再出发" &&
+            Prompt("Start offence in 10 s") == "10 秒后将判发车违规" &&
+            Prompt("Start offence in 10 laps") == "Start offence in 10 laps", "additional grid prompts and suffix checks");
+        var banner = Message("start_procedure", "banner", "START PROCEDURE",
+            new() { ["banner"] = "spBanner", ["detail"] = "spDetail", ["instruction"] = "spInstruction" });
+        Check(Display(banner, new() { ["spBanner"] = "FORMATION LAP IN 4" }) == "4 秒后开始编队圈" &&
+            Display(banner, new() { ["spBanner"] = "GREEN" }) == "绿旗", "formation lap countdown and green flag");
+        JsonNode.Parse(prompt.ToJsonString());
         var alphabet = HudLocalization.RequiredAlphabet();
         var input = Assets.LoadTranslations(null);
         var titles = Assets.ParseTranslations(input.Bytes, input.Signed);
+        Check(titles["$SplashScreen_MotD_Header2"] == "弯心猎手" &&
+            titles["$Menu_MediaItemOverlay_ApexHunt"] == "弯心猎手", "Apex Hunt headings");
+        Check(titles["$InGame_DTMHud_Overlay_QualifyingStatus_DriverMark_In"] == "晋级" &&
+            titles["$InGame_DTMHud_Overlay_QualifyingStatus_DriverMark_Out"] == "淘汰" &&
+            titles["$Qualify_Session"] == "排位赛" && titles["$Portal_MpServerInfo_Ranked"] == "积分赛" &&
+            !titles.ContainsKey("$TimingScreen_GridHeader_BallastWeight_Text"),
+            "qualifying status, ranked races and unmodified BOP");
+        Check(titles["$gameplay_setting_success_weight_bool_display_name"] == "成绩配重" &&
+            titles["$gameplay_setting_flag_type_all_visual_only"] == "仅显示旗帜" &&
+            titles["$InGame_GarageScreen_CarSetup_BoxSteering_Option_SteeringLock_Text"] == "前轮最大转角" &&
+            titles["$InGame_GarageScreen_CarSetup_BoxDifferential_Option_Power_Text"] == "加速锁止" &&
+            titles["$Portal_Multiplayer_HideFull"] == "已满员",
+            "ballast, steering lock, differential and full servers");
         Check(titles["$BeatTargetTime"] == "目标圈速" && "打破目标时间 1:19.062".All(alphabet.Contains),
             "target lap and earlier pack glyphs");
         Check(titles["$MP_Player_Entered_game"] == "已加入房间" && titles["$MP_Player_left_game"] == "已离开房间" &&
@@ -171,7 +222,10 @@ internal static class DataChecks
             var log = Display(message, new() { ["msg2_text"] = text, ["msg2_sender"] = "" });
             Check(popup == text && log == text, "HUD preserves message " + text.ReplaceLineEndings("\\n"));
         }
-        foreach (var key in new[] { "$BeatTargetTime", "$Player_Control", "$AI_Control", "$WrongWay",
+        Check(titles.Values.SelectMany(v => v).Where(c => c is >= '\u3400' and <= '\u9fff').Distinct().All(alphabet.Contains),
+            "message fonts cover every translated Han character");
+        foreach (var key in new[] { "$YellowFlag_return", "$YellowFlag_positions", "$CONTROL_WHEN_PLAYER_CROSSES",
+            "$CONTROL_WHEN_LEADER_CROSSES", "$PRIVATE_START", "$ServeWithin", "$BeatTargetTime", "$Player_Control", "$AI_Control", "$WrongWay",
             "$Disqualified", "$DeviceDisconnected", "$ScreenshotTaken", "$NewSessionBest", "$Saving_Replay",
             "$NewAlltimeBest", "$InvalidLap", "$Paused", "$CurrentLapTimeInvalid", "$NextLapTimeInvalid",
             "$New_Fastest_Lap_capitalized", "$InGame_DTMHud_Overlay_InvalidLap_ExcessiveForce_Description" })
@@ -216,10 +270,11 @@ internal static class DataChecks
         Check(hud.Status() == "待更新", "previous shared font needs regeneration");
         Write(8, 7);
         Check(hud.Status().StartsWith("读取失败"), "missing per-panel font hash rejected");
-        Write(9, 8);
+        Write(10, 10);
         Check(hud.Status().StartsWith("读取失败"), "unknown HUD version rejected");
         var current = JsonNode.Parse(File.ReadAllBytes(receipt))!.AsObject();
         current["hud_version"] = 8;
+        current["translation_revision"] = 8;
         current.Remove("font");
         foreach (var (name, panel) in current["panels"]!.AsObject())
         {
@@ -232,7 +287,18 @@ internal static class DataChecks
         Check(hud.Status() == "待更新", "HUD v8 revision 8 needs regenerated message fonts");
         current["translation_revision"] = 9;
         File.WriteAllText(receipt, current.ToJsonString());
-        Check(hud.Status() == "已安装", "HUD v8 revision 9 with separate driver fonts");
+        Check(hud.Status() == "待更新", "HUD v8 revision 9 needs dashboard support");
+        current["hud_version"] = 9;
+        current["translation_revision"] = 10;
+        File.WriteAllText(receipt, current.ToJsonString());
+        Check(hud.Status() == "已安装", "HUD v9 accepts a game without dashboards");
+        var unknown = "dd_unrecognized";
+        var record = current["panels"]!.AsObject();
+        record[unknown] = record["standings"]!.DeepClone();
+        File.WriteAllText(receipt, current.ToJsonString());
+        Check(hud.Status().Contains("备份面板"), "unrecognized dashboard rejected in v9 receipt");
+        record.Remove(unknown);
+        File.WriteAllText(receipt, current.ToJsonString());
         var driverFont = Path.Combine(cosmo, "hud", "standings", "fonts", "r3eracezh.ttf");
         File.WriteAllText(driverFont, "font");
         Check(hud.Status().StartsWith("读取失败"), "swapped driver font rejected");

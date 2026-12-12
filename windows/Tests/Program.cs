@@ -103,6 +103,16 @@ try
         var font = Path.Combine(dir,"fonts","r3eracezh.ttf");
         if (File.Exists(Path.Combine(src,font))) Copy(font);
     }
+    foreach (var name in DashboardLocalization.Names)
+    {
+        var dir = Path.Combine("Cosmo", "datadisplays", name);
+        var manifest = Path.Combine(dir, "manifest.json");
+        if (!File.Exists(Path.Combine(src, manifest))) continue;
+        Copy(manifest);
+        panels.Add(name, Path.Combine(data, manifest));
+        var font = Path.Combine(dir, "fonts", HudLocalization.FontName + ".ttf");
+        if (File.Exists(Path.Combine(src, font))) Copy(font);
+    }
     var b = new BaseLocalization(game);
     var hud = new HudLocalization(game);
     var originals = panels.ToDictionary(x=>x.Key,x=>FileOps.HashFile(x.Value));
@@ -112,10 +122,25 @@ try
     Console.WriteLine("Previous HUD " + hud.Status());
     Console.WriteLine(hud.Install());
     Check(hud.Status()=="已安装" && hud.Install().Contains("已就绪"), "HUD install and cache");
+    DashboardChecks.Run(panels);
+    var enrolled = JsonNode.Parse(File.ReadAllBytes(receiptPath))!["panels"]!.AsObject();
+    var dashboard = enrolled.Select(entry => entry.Key).FirstOrDefault(DashboardLocalization.IsKnown);
+    if (dashboard is not null)
+    {
+        var manifest = panels[dashboard];
+        File.Move(manifest, manifest + ".held");
+        try
+        {
+            Check(hud.Status().StartsWith("读取失败"), "missing enrolled dashboard detected");
+            Reject(() => hud.Restore(), "restore with missing enrolled dashboard");
+        }
+        finally { File.Move(manifest + ".held", manifest); }
+        Check(hud.Status() == "已安装", "rejected restore left all panels intact");
+    }
     foreach (var name in new[] { "message_log", "message_box" })
         CheckFont(root, panels[name], table["$BeatTargetTime"] + " 1:19.062 " + table["$Player_Control"] +
             "打破目标时间" + table["$Saving_Replay"] + table["$NewAlltimeBest"] + table["$NewSessionBest"] +
-            table["$InvalidLap"] + table["$Paused"]);
+            table["$InvalidLap"] + table["$Paused"] + HudLocalization.RequiredAlphabet());
     foreach (var name in new[] { "standings", "mfd" })
     {
         CheckFont(root, panels[name], "Z. 张晓宇陈林王龍賽車");
@@ -134,7 +159,21 @@ try
     }
     foreach(var (name,path) in panels)
     {
+        if (DashboardLocalization.IsKnown(name)) continue;
         var elements=JsonNode.Parse(File.ReadAllBytes(path))!["elements"]!.AsArray();
+        if (recipe["formatSuffixes"]![name] is JsonObject suffixes)
+        {
+            var original = JsonNode.Parse(File.ReadAllBytes(Path.Combine(general, "zh-hud-backups", name + ".json")))!;
+            foreach (var (id, map) in suffixes)
+            {
+                var expected = original["elements"]!.AsArray().Single(x => x!["id"]!.GetValue<string>() == id)!;
+                expected["fontFamily"] = HudLocalization.FontName;
+                expected.AsObject().Remove("fontWeight");
+                expected["format"]!["suffix"] = map!.AsObject().Single().Value!.DeepClone();
+                var actual = elements.Single(x => x!["id"]!.GetValue<string>() == id);
+                Check(JsonNode.DeepEquals(expected, actual), $"{name}.{id} changes suffix and font only");
+            }
+        }
         foreach (var (id,map) in recipe["panels"]![name]!.AsObject())
         {
             var el=elements.Single(x=>x!["id"]!.GetValue<string>()==id)!;
@@ -146,9 +185,30 @@ try
     }
     Console.WriteLine(hud.Restore());
     Check(panels.All(x=>FileOps.HashFile(x.Value)==originals[x.Key]),"restored "+panels.Count+" HUD panels byte-for-byte");
+    Check(hud.Restore().Contains("已是原版"), "repeat restore leaves original panels intact");
+    // Simulate a game update in this disposable copy. Leave one dashboard unknown and all others missing.
+    var dashboards = panels.Where(entry => DashboardLocalization.IsKnown(entry.Key)).ToArray();
+    foreach (var (_, path) in dashboards) File.Move(path, path + ".original");
+    if (dashboards.Length > 0) File.WriteAllText(dashboards[0].Value, "unrecognized dashboard");
     Console.WriteLine(hud.Install());
     Check(hud.Status() == "已安装", "clean installation with regenerated fonts");
+    var restoredPanels = JsonNode.Parse(File.ReadAllBytes(receiptPath))!["panels"]!.AsObject();
+    Check(restoredPanels.Count == recipe["panels"]!.AsObject().Count &&
+        !restoredPanels.Any(entry => DashboardLocalization.IsKnown(entry.Key)), "missing or unknown dashboards skipped");
+    if (dashboards.Length > 0)
+    {
+        var path = dashboards[0].Value;
+        Check(File.ReadAllText(path) == "unrecognized dashboard", "unknown dashboard left intact");
+        File.Move(path + ".original", path, overwrite: true);
+        if (DashboardLocalization.Supports(dashboards[0].Key, File.ReadAllBytes(path)))
+        {
+            Check(hud.Status() == "待更新", "newly available dashboard invalidates cache");
+            Console.WriteLine(hud.Install());
+            Check(hud.Status() == "已安装", "optional dashboard enrolled during update");
+        }
+    }
     Console.WriteLine(hud.Restore());
+    foreach (var (_, path) in dashboards.Skip(1)) File.Move(path + ".original", path);
     Check(panels.All(x=>FileOps.HashFile(x.Value)==originals[x.Key]), "clean HUD restoration");
     if (b.Inspect().Patched) Console.WriteLine(b.Restore());
     var hash = FileOps.HashFile(b.FilePath);

@@ -68,7 +68,8 @@ internal static class HudFont
                 continue;
             if (element["fontSize"] is not JsonValue size || !size.TryGetValue<double>(out var fontSize) || fontSize <= 0)
                 throw new InvalidDataException($"{name} 的 HUD 字号无效。");
-            var widthUsed = text.EnumerateRunes().Sum(rune => font.AdvanceWidths[font.CharacterToGlyphMap[rune.Value]]) * fontSize;
+            var widthUsed = text.ReplaceLineEndings("\n").Split('\n').Max(line =>
+                line.EnumerateRunes().Sum(rune => font.AdvanceWidths[font.CharacterToGlyphMap[rune.Value]])) * fontSize;
             if (widthUsed > availableWidth)
                 throw new InvalidDataException($"{name} 的 {element["id"]} 中文超出原有宽度。");
         }

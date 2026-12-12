@@ -14,7 +14,7 @@
 
 基础译文在 [`translations/zh-translations.csv`](translations/zh-translations.csv)，包含 `key,zh` 两列。请保留已有的键并编辑 `zh` 列。网页菜单译文在 `rr_menu/assets/`。涉及多个译文时，尽量按页面拆分提交。项目收录有权公开的改动。
 
-赛中 HUD 以 [HudTranslations.json](windows/R3eZh/HudTranslations.json) 为准。增改动态提示时一并检查 `alphabet` 字形与 [DataChecks](windows/Tests/DataChecks.cs)。需要从本地游戏文件导出工作表时，请用[离线翻译工具](windows/TranslationTool/README.md)。完整工作表、原文、游戏文件和私钥留在本地。
+赛中 HUD 以 [HudTranslations.json](windows/R3eZh/HudTranslations.json) 为准。增改动态提示时一并检查 `alphabet` 字形与 [DataChecks](windows/Tests/DataChecks.cs)。座舱仪表使用独立的 [DashboardTranslations.json](windows/R3eZh/DashboardTranslations.json)，新增适配时需核对原件哈希、数值信号和可用显示宽度。需要从本地游戏文件导出工作表时，请用[离线翻译工具](windows/TranslationTool/README.md)。完整工作表、原文、游戏文件和私钥留在本地。
 
 ## 在 Windows 运行和测试
 

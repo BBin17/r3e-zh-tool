@@ -55,6 +55,7 @@ public static class StartupHook
         if (app.GetManifestResourceNames().Contains("zh-translations.csv"))
             throw new InvalidDataException("Unexpected unsigned CSV in official build.");
         Compare(Path.Combine(root, "windows", "R3eZh", "HudTranslations.json"));
+        Compare(Path.Combine(root, "windows", "R3eZh", "DashboardTranslations.json"));
         foreach (var file in Directory.GetFiles(Path.Combine(root, "rr_menu", "assets"), "*-zh.*"))
             Compare(file);
         app.GetType("R3eZh.MenuLocalization", true)!.GetMethod("Scripts", Internal)!.Invoke(null, null);

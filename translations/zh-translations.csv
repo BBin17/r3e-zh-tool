@@ -21,7 +21,7 @@ $Menu_InfoPane_Shared_GlobalLeaderboardStatistics,全球排行榜统计
 $Menu_InfoPane_Shared_YourLeaderboardRecords,你的排行榜记录
 $Menu_InfoPane_Shared_AllTimeBest,历史最佳
 $Menu_InfoPane_Shared_CurrentBestLapTime,当前最快圈速
-$Menu_InfoPane_Shared_CurrentGapToLeader,当前与第1名差距
+$Menu_InfoPane_Shared_CurrentGapToLeader,当前与榜首的差距
 $Menu_InfoPane_Shared_TotalLaps,总圈数
 $Menu_InfoPane_Shared_TotalSessions,总场次
 $Menu_InfoPane_Shared_AllTimeBestLaptime,历史最快圈速
@@ -321,15 +321,15 @@ $VehicleOptionsScreen,车辆设置
 $DamageTypeToggle,损伤类型
 $DamageTypeToggle_Note,选择你偏好的损伤类型
 $Menu_Shared_Realistic,真实
-$Menu_Shared_Forgiving,宽容
+$Menu_Shared_Forgiving,宽松
 $Menu_Shared_Off,关闭
 $HudOptionsScreen,HUD设置
 $SpeedInKPHToggle,速度显示
 $SpeedInKPHToggle_Note,将数据显示单位切换为公里或英里
 $UnitSystemToggle,测量单位
 $UnitSystemToggle_Note,在英里和公里之间切换距离记录方式
-$PositionBarToggle,位置栏
-$PositionBarToggle_Note,在各种游戏模式中开启或关闭位置栏
+$PositionBarToggle,排名栏
+$PositionBarToggle_Note,在各种游戏模式中开启或关闭排名栏
 $TrackMapToggle,赛道地图
 $TrackMapToggle_Note,开启或关闭赛道地图
 $DriverNameTagsToggle,车手姓名
@@ -368,8 +368,8 @@ $STEERING_TEXT,转向
 $THROTTLE_TEXT,油门
 $BRAKE_TEXT,刹车
 $CLUTCH_TEXT,离合器
-$Menu_Options_ControllerSettings_Advanced_HoldButtonForGear,H挡换挡
-$Menu_Options_ControllerSettings_Advanced_HoldButtonForGear_Notes,如果你使用H挡变速杆，请开启此项
+$Menu_Options_ControllerSettings_Advanced_HoldButtonForGear,H 型换挡
+$Menu_Options_ControllerSettings_Advanced_HoldButtonForGear_Notes,使用 H 型换挡杆时请开启此项
 $Menu_Options_ControllerSettings_ForceFeedback_BreadcrumbNavigation_ForceFeedbackScreenName,力反馈
 $Menu_Options_ControllerSettings_ForceFeedback_Vibration,手柄振动
 $Menu_Options_ControllerSettings_ForceFeedback_Vibration_Notes,开启或关闭手柄振动
@@ -385,8 +385,8 @@ $Menu_Options_Shared_Medium,中
 $Menu_Options_ControllerSettings_Profiles_DeleteControlSetDialog_Notes,删除控制器配置
 $ControlSetDuplicated,控制方案已复制
 $PressKey,按任意键
-$Menu_Options_ControllerSettings_Advanced_AnalogSector1,模拟区段1
-$Menu_Options_ControllerSettings_Advanced_AnalogSector1_Notes,自定义模拟区段1的数值
+$Menu_Options_ControllerSettings_Advanced_AnalogSector1,模拟轴区间 1
+$Menu_Options_ControllerSettings_Advanced_AnalogSector1_Notes,自定义模拟轴区间 1 的数值
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringForce,转向力强度
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringForce_Notes,转向力效果的作用百分比
 $Menu_Options_Shared_Low,低
@@ -416,29 +416,29 @@ $InGame_Shared_WheelGreenButton_AllTimeBestGhost,历史最佳幽灵车
 $InGame_Shared_WheelGreenButton_AllTimeBestGhost_Notes,与你历史最快圈的幽灵车竞速
 $InGame_Shared_WheelGreenButton_GhostOn,幽灵车开
 $InGame_Shared_WheelGreenButton_GhostOn_Notes,开启所选幽灵车
-$InGame_Shared_WheelGreenButton_RacelineOn,辅助线开
+$InGame_Shared_WheelGreenButton_RacelineOn,开启辅助线
 $InGame_Shared_WheelGreenButton_RacelineOn_Notes,开启所选辅助线
 $Menu_Shared_GhostOn,幽灵车开
-$Menu_Shared_RacelineOn,辅助线开
+$Menu_Shared_RacelineOn,开启辅助线
 $InGame_Shared_WheelGreenButton_GhostOff,幽灵车关
 $InGame_Shared_WheelGreenButton_GhostOff_Notes,关闭所选幽灵车
 $Menu_Shared_GhostOff,幽灵车关
-$InGame_Shared_WheelGreenButton_RacelineOff,辅助线关
+$InGame_Shared_WheelGreenButton_RacelineOff,关闭辅助线
 $InGame_Shared_WheelGreenButton_RacelineOff_Notes,关闭所选辅助线
-$Menu_Shared_RacelineOff,辅助线关
-$InGame_Shared_WheelGreenButton_SessionBestGhost,场次最快幽灵车
-$InGame_Shared_WheelGreenButton_SessionBestGhost_Notes,与你场次最快圈的幽灵车竞速
+$Menu_Shared_RacelineOff,关闭辅助线
+$InGame_Shared_WheelGreenButton_SessionBestGhost,本场最快圈幽灵车
+$InGame_Shared_WheelGreenButton_SessionBestGhost_Notes,与本场个人最快圈的幽灵车竞速
 $AreYouSureApplyChanges,确定要应用新更改吗？
 $LeavingSliceWithoutApplyingChanges,更改未应用
 $NoAA,关闭
 $Lowest_Text,最低
 $Ultra_Text,超高
-$Menu_Options_ControllerSettings_Profiles_RenameProfileDialog,重命名档案
+$Menu_Options_ControllerSettings_Profiles_RenameProfileDialog,重命名配置
 $Menu_Options_ControllerSettings_Profiles_RenameProfileDialog_Notes,重命名你的自定义控制器配置
-$Menu_Options_ControllerSettings_Advanced_SteeringLock,转向角
-$Menu_Options_ControllerSettings_Advanced_SteeringLock_Notes,自定义转向角
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringWeightForce,转向配重力
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringWeightForce_Notes,自定义力反馈的转向配重力
+$Menu_Options_ControllerSettings_Advanced_SteeringLock,前轮最大转角
+$Menu_Options_ControllerSettings_Advanced_SteeringLock_Notes,自定义前轮最大转角
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringWeightForce,转向力度
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringWeightForce_Notes,调整力反馈中的转向力度
 $Menu_Options_Shared_Full,完整
 $Menu_Options_AudioOptions_MasterVolume,主音量
 $Menu_Options_AudioOptions_MasterVolume_Notes,设置游戏音效和音乐的主音量
@@ -484,7 +484,7 @@ $PlaybackReverseSlow,慢速倒退
 $PlaybackStop,停止
 $PlaybackForwardSlow,慢速前进
 $PlaybackForwardFast,快进
-$NewSessionBest,新的场次最快圈
+$NewSessionBest,刷新本场最快圈
 $Menu_SplashScreen_Continue_text,继续
 $Menu_InfoPane_Shared_CurrentGapToLeade,当前与第1名差距
 $Menu_InfoPaneTeaser_EventTrackAndLayout,已选赛道与布局
@@ -492,12 +492,12 @@ $Menu_InfoPaneTeaser_EventCarAndClass,赛事组别与车辆
 $NewAlltimeBest,刷新历史最快圈
 $Menu_ExitPopup_Quit,退出
 $Menu_ExitPopup_DoYouWantToQuit,确定要退出吗？
-$Menu_Options_AudioOptions_PlayerVolume,玩家音量
-$Menu_Options_AudioOptions_PlayerVolume_Notes,调整游戏内玩家的整体音量
+$Menu_Options_AudioOptions_PlayerVolume,本车音量
+$Menu_Options_AudioOptions_PlayerVolume_Notes,调整本车的整体音量
 $Menu_Options_AudioOptions_EngineVolume,引擎音量
 $Menu_Options_AudioOptions_EngineVolume_Notes,调整车辆引擎音量
-$Menu_Options_AudioOptions_EffectsVolume,效果音量
-$Menu_Options_AudioOptions_EffectsVolume_Notes,调整整体效果音效
+$Menu_Options_AudioOptions_EffectsVolume,音效音量
+$Menu_Options_AudioOptions_EffectsVolume_Notes,调整各类音效的整体音量
 $Menu_Options_AudioOptions_RoadNoiseVolume,路面噪音
 $Menu_Options_AudioOptions_RoadNoiseVolume_Notes,调整路面噪音音效
 $Menu_Options_AudioOptions_ScrubVolume,轮胎摩擦音量
@@ -508,12 +508,12 @@ $Menu_Options_AudioOptions_AmbianceVolume,环境音
 $Menu_Options_AudioOptions_AmbianceVolume_Notes,调整整体环境音效
 $Menu_Options_AudioOptions_ReverbFactor,混响系数
 $Menu_Options_AudioOptions_ReverbFactor_Notes,调整混响系数
-$Menu_Options_ControllerSettings_Advanced_SpeedSesivitveSteering,速度感应转向
+$Menu_Options_ControllerSettings_Advanced_SpeedSesivitveSteering,随速转向
 $Menu_Options_ControllerSettings_Advanced_SpeedSesivitveSteering_Notes,根据车速调整转向灵敏度
-$Menu_Options_ControllerSettings_Advanced_AnalogSector2,模拟区段2
-$Menu_Options_ControllerSettings_Advanced_AnalogSector2_Notes,自定义模拟区段2的数值
-$Menu_Options_ControllerSettings_Advanced_AnalogSector3,模拟区段3
-$Menu_Options_ControllerSettings_Advanced_AnalogSector3_Notes,自定义模拟区段3的数值
+$Menu_Options_ControllerSettings_Advanced_AnalogSector2,模拟轴区间 2
+$Menu_Options_ControllerSettings_Advanced_AnalogSector2_Notes,自定义模拟轴区间 2 的数值
+$Menu_Options_ControllerSettings_Advanced_AnalogSector3,模拟轴区间 3
+$Menu_Options_ControllerSettings_Advanced_AnalogSector3_Notes,自定义模拟轴区间 3 的数值
 $Menu_Options_ControllerSettings_Advanced_SteeringSensitivity,转向灵敏度
 $Menu_Options_ControllerSettings_Advanced_SteeringSesitivity_Notes,自定义转向灵敏度
 $Menu_Options_ControllerSettings_Advanced_ThrottleSensitivity,油门灵敏度
@@ -527,8 +527,8 @@ $Menu_Options_ControllerSettings_Advanced_ThrottleDeadZone_Notes,设定开始踩
 $Menu_Options_ControllerSettings_Advanced_BrakeDeadZone,刹车下限死区
 $Menu_Options_ControllerSettings_Advanced_BrakeDeadZone_Notes,设定开始刹车所需的输入量
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackStrength_Notes,总体力反馈强度
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringGripWeight,力反馈转向抓地配重力
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringGripWeight_Notes,自定义力反馈转向抓地配重力
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringGripWeight,抓地力反馈权重
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSteeringGripWeight_Notes,调整轮胎抓地力变化对转向力反馈的影响程度
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackCurbEffects,路肩振动
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackCurbEffects_Notes,路肩产生的振动强度
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackCurbPull,压路肩时的方向盘拉力
@@ -580,9 +580,9 @@ $ConnectionError_QuitButton_Text,退出到桌面
 $Menu_SplashScreen_Connecting_text,正在连接…
 $InGame_Shared_CompetitionGameType,竞赛
 $Menu_Shared_DownloadedGhost,挑战幽灵车
-$SplashScreen_MotD_Header8,赛车线
-$SplashScreen_MotD_Text8,"<font size='37'>边做边学</font>
-<font size='30'>你的赛车线会变化并反映你的驾驶风格；每次刷新最快圈时，它都会自动更新。</font>
+$SplashScreen_MotD_Header8,辅助线
+$SplashScreen_MotD_Text8,"<font size='37'>在驾驶中学习</font>
+<font size='30'>辅助线会反映你的驾驶风格，每当你刷新最快圈时就会自动更新。</font>
 <font size='37'>颜色含义</font>
 <font size='30'><ul><li>绿色 = 全油门</li><li>黄色 = 滑行或部分踩下油门</li><li>橙色 = 滑行或轻踩刹车</li><li>红色 = 重踩刹车</li><li>红色标记：刹车点</li><li>白色标记：换挡点</li></ul></font>"
 $SplashScreen_MotD_Header9,排行榜栏
@@ -613,16 +613,16 @@ $SplashScreen_MotD_Text12,"<font size='30'>访问 RaceRoom Racing Experience 在
 购买内容后，它会立即出现在游戏中供你使用。
 </font>"
 $SplashScreen_MotD_Text13,<font size='37'>PCI 祝所有 PCI Nano Racing Cup 的客户和车迷一路飞驰。</font>
-$SplashScreen_MotD_Header14,赛车线
-$SplashScreen_MotD_Text14,"<font size='37'>边做边学</font>
-<font size='30'>你的赛车线会变化并反映你的驾驶风格；每次刷新最快圈时，它都会自动更新。</font>
+$SplashScreen_MotD_Header14,辅助线
+$SplashScreen_MotD_Text14,"<font size='37'>在驾驶中学习</font>
+<font size='30'>辅助线会反映你的驾驶风格，每当你刷新最快圈时就会自动更新。</font>
 <font size='37'>颜色含义</font>
 <font size='30'><ul><li>绿色 = 全油门</li><li>黄色 = 滑行或部分踩下油门</li><li>橙色 = 滑行或轻踩刹车</li><li>红色 = 重踩刹车</li><li>红色标记：刹车点</li><li>白色标记：换挡点</li></ul></font>"
 $SplashScreen_MotD_Header1,GET REAL 组合包
 $SplashScreen_MotD_Text1,"<font size='37'>包含内容</font>
-<font size='30'><ul><li>Get Real™ 驾驶模型</li><li>车辆调校界面</li><li>轮胎磨损与升温选项</li><li>燃油消耗</li><li>损伤系统</li><li>最长 60 分钟比赛时长</li><li>大师级 Apex Hunt™</li></ul></font>"
+<font size='30'><ul><li>Get Real™ 驾驶模型</li><li>车辆调校界面</li><li>轮胎磨损与升温选项</li><li>燃油消耗</li><li>损伤系统</li><li>最长 60 分钟比赛时长</li><li>大师级弯心猎手™</li></ul></font>"
 $SplashScreen_MotD_Text2,"<font size='37'>学习工具</font>
-<font size='30'>Apex Hunt™ 可帮助你熟悉 RaceRoom Racing Experience 的所有赛道和各种布局。当你熟悉赛道后，Apex Hunt™ 会变成对你驾驶技术的挑战。</font>"
+<font size='30'>弯心猎手™ 能帮助你熟悉 RaceRoom Racing Experience 的各条赛道及其不同布局。掌握走线后，你还可以在这个模式中挑战自己的驾驶技术。</font>"
 $SplashScreen_MotD_Header3,挑战幽灵车
 $SplashScreen_MotD_Text3,"<font size='37'>你知道吗？</font>
 <font size='30'>你可以直接从排行榜挑战其他玩家的幽灵车，也可以追逐自己的幽灵车。</font>
@@ -658,9 +658,9 @@ $Menu_SinglePlayer_Difficulty_WheelButton_FuelUse_Notes,开启或关闭燃油消
 $Menu_DamageSettingsScreen_BreadcrumbNavigation_DamageSettingsScreenName,损伤设置
 $Menu_DamageSettingsScreen_WheelButton_DamageOff,无外观损伤
 $Menu_DamageSettingsScreen_WheelButton_DamageOff_Notes,无论赛道上发生什么，都不会产生外观损伤。
-$Menu_DamageSettingsScreen_WheelButton_ForgivingDamage,宽容外观损伤
+$Menu_DamageSettingsScreen_WheelButton_ForgivingDamage,外观损伤（宽松）
 $Menu_DamageSettingsScreen_WheelButton_ForgivingDamage_Notes,只有发生严重碰撞，车辆才会出现外观损伤。
-$Menu_DamageSettingsScreen_WheelButton_RealisticDamage,真实外观损伤
+$Menu_DamageSettingsScreen_WheelButton_RealisticDamage,外观损伤（真实）
 $Menu_DamageSettingsScreen_WheelButton_RealisticDamage_Notes,外观损伤按现实中的方式呈现
 $Menu_DamageSettingsScreen_WheelButton_MechanicalDamage,机械损伤
 $Menu_DamageSettingsScreen_WheelButton_MechanicalDamage_Notes,除驾驶不当造成的机械损伤外，车辆的任何外观损伤也会转化为机械损伤
@@ -672,7 +672,7 @@ $Menu_InfoPane_AdaptiveAI,自适应AI
 $Menu_MediaHub_FileTag_Mode,游戏模式
 $Menu_SelectCarModel_Dialog_AreYouSureExitCompetition_Text,确定要退出当前竞赛吗？
 $AlreadyInCompetition,你已加入一场竞赛
-$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#4_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
+$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#4_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
 $Menu_PurchasePopup_BuyConfirmButton_Text,确认购买
 $Menu_PurchasePopup_BuyButton_Text,购买
 $Menu_PurchasePopup_BackButton_Text,返回菜单
@@ -701,12 +701,12 @@ $Menu_MainMenu_ApexHunt_WheelButton_Master_Notes,查看你在大师级别完成�
 $Menu_MainMenu_ApexHunt_WheelButton_Expert_Text,专家
 $Menu_MainMenu_ApexHunt_WheelButton_Expert_Notes,查看你在专家级别完成的弯心猎手挑战。
 $Menu_MainMenu_ApexHunt_WheelButton_Advanced_Text,进阶
-$Menu_MainMenu_ApexHunt_WheelButton_Advanced_Notes,查看你在高级级别完成的弯心猎手挑战。
+$Menu_MainMenu_ApexHunt_WheelButton_Advanced_Notes,查看你在进阶级别完成的弯心猎手挑战。
 $Menu_MainMenu_ApexHunt_WheelButton_Rookie_Text,新手
 $Menu_MainMenu_ApexHunt_WheelButton_Rookie_Notes,查看你在新手级别完成的弯心猎手挑战。
 $Menu_MainMenu_ApexHunt_WheelButton_Incomplete_Text,未完成
 $Menu_MainMenu_ApexHunt_WheelButton_Incomplete_Notes,查看尚未在任何级别完成的弯心猎手挑战。
-$ApexhuntDetails,Apex Hunt 详情
+$ApexhuntDetails,弯心猎手详情
 $Menu_Options_WheelButton_Language,语言
 $Menu_Options_WheelButton_Language_Notes,选择你偏好的语言
 $LanguageScreenName,语言选择
@@ -804,12 +804,12 @@ $Menu_Options_Keybinding_Control___Toggle_AI_Control,切换 AI 控制
 $Menu_Options_Keybinding_Control___Toggle_Driver_Name_Tags,切换车手姓名
 $Menu_Options_Keybinding_Control___Toggle_Virtual_Mirror,切换虚拟后视镜
 $Menu_Options_Keybinding_Control___Toggle_Position_Bar,切换排名栏
-$Menu_Options_Keybinding_Control___Toggle_Raceline,切换行车线
+$Menu_Options_Keybinding_Control___Toggle_Raceline,切换辅助线
 $Menu_Options_Keybinding_Control___Toggle_Ghost_car,切换幽灵车
 $Menu_Options_Keybinding_Control___Toggle_Position_Bar_Settings,切换排名栏设置
 $Menu_Options_Keybinding_Control___Toggle_Free_Look,切换自由视角
 $Menu_Options_Keybinding_Control___Toggle_Track_Map,切换赛道地图
-$Menu_Options_Keybinding_Control___Toggle_Apexhunt_Display,切换Apex Hunt显示
+$Menu_Options_Keybinding_Control___Toggle_Apexhunt_Display,切换弯心猎手显示
 $Menu_Options_Keybinding_Control___Zero_Free_Look,重置自由视角
 $Menu_Options_Keybinding_Control___Handbrake,手刹
 $Menu_Options_Keybinding_Control___Time_Acceleration,时间加速
@@ -868,7 +868,7 @@ $Menu_Options_Language_Notes_de_DE,以德语游玩
 $Menu_Options_Language_Notes_it_IT,以意大利语游玩
 $Menu_Options_Language_Notes_es_ES,以西班牙语游玩
 $Menu_Options_Language_Notes_en_GB,以英语游玩
-$simbridge_source_editors_car_caritem_252_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
+$simbridge_source_editors_car_caritem_252_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
 $simbridge_source_editors_car_caritem_258_description,Georg Plasa 的 134 Judd 是为 2011 年欧洲爬山锦标赛打造的赛车，3.4 升 V8 发动机可输出 470 马力以上。轻量化车身配上蛮横的动力，正是爬山赛最理想的组合。
 $simbridge_source_editors_car_caritem_1686_description,Saleen S7R 是标准版 S7 的赛车版本，专为参加 GT 组别赛事而设计，目标是 American Le Mans Series、FIA GT Championship、24 Hours of Le Mans 这样的舞台。
 $simbridge_source_editors_car_caritem_alpina_b6_gt3_description,德国厂商 ALPINA 在 2009 年带着全新开发的 BMW ALPINA B6 GT3 重返国际赛场。V8 发动机输出 530 马力，让它在 GT3 组别中极具竞争力。
@@ -890,10 +890,10 @@ $simbridge_source_editors_car_caritem_1837_description,这是全球最快的量�
 $simbridge_source_editors_car_caritem_1862_description,BMW 1985 635 CSi Gr. A 由 BMW 著名的 M 部门开发。活跃于赛场的那段岁月里，它在澳大利亚、美国和欧洲各地打响了名号，成为一位凶悍而声浪迷人的对手。
 $simbridge_source_editors_car_caritem_mclaren_mp4_12c_gtr3_description,McLaren MP4-12C GT3 建立在革命性的轻量化设计与一体成型碳纤维车架之上。McLaren 全新的 600 马力涡轮增压 V8 发动机，让它成为一股不可小觑的力量。
 $simbridge_source_editors_car_caritem_2037_description,2012 款 Audi R8 LMS Ultra 搭载 5.2 升 V10 发动机，最大功率 570 HP，并在空气动力学上做了多项改进，包括前机盖散热百叶窗和全新尾翼。
-$simbridge_source_editors_car_caritem_2044_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
+$simbridge_source_editors_car_caritem_2044_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
 $simbridge_source_editors_car_caritem_bmw_m3_gt_2012_description,"这台 M3 猛兽赢下过多场耐力赛，其中就包括声名显赫的 Nürburgring24。
 相比量产版 BMW，它更宽、更轻，得以将高转速 V8 的动力完美传递到路面。"
-$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#1_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
+$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#1_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
 $simbridge_source_editors_car_caritem_134_judd_v8_#9_description,Georg Plasa 的 134 Judd 是为 2011 年欧洲爬山锦标赛打造的赛车，3.4 升 V8 发动机可输出约 550 马力。轻量化车身与纯粹动力的组合，让它天生适合爬山赛。
 $simbridge_source_editors_car_caritem_saleen_s7r_#1_description,Saleen S7R 是标准版 S7 的赛车版本，专为参加 GT 组别赛事而设计，目标是 American Le Mans Series、FIA GT Championship、24 Hours of Le Mans 这样的舞台。
 $simbridge_source_editors_car_caritem_canhard_r51_15_description,Canhard R51 的心脏是一台超紧凑的自然吸气 V6 发动机，在 7000 rpm 时输出 550 马力。随着转速一路冲向红线，它的声浪也一节比一节更迷人。
@@ -940,10 +940,10 @@ $simbridge_source_editors_car_caritem_saleen_s7r_#2_st_racing_description,Saleen
 $simbridge_source_editors_car_caritem_dodge_challenger_srt8_#2_description,"新千年的美式经典肌肉车，附赠烧胎保证。
 HEMI V8 发动机不管转速多少都能喷涌动力。把车头对准正确方向，踩下油门，尽情享受大排量美式动力那不容错认的咆哮。"
 $simbridge_source_editors_car_caritem_mclaren_mp4_12c_gtr3_#5_description,McLaren MP4-12C GT3 建立在革命性的轻量化设计与一体成型碳纤维车架之上。McLaren 全新的 600 马力涡轮增压 V8 发动机，让它成为一股不可小觑的力量。
-$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#2_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#3_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#5_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#6_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
+$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#2_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#3_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#5_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_caritem_aquila_cr1_sports_gt_#6_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
 $simbridge_source_editors_car_caritem_saleen_s7r_#2_description,Saleen S7R 是标准版 S7 的赛车版本，专为参加 GT 组别赛事而设计，目标是 American Le Mans Series、FIA GT Championship、24 Hours of Le Mans 这样的舞台。
 $simbridge_source_editors_car_caritem_audi_r8_lms_ultra_#21_description,2012 款 Audi R8 LMS Ultra 搭载 5.2 升 V10 发动机，最大功率 570 HP，并在空气动力学上做了多项改进，包括前机盖散热百叶窗和全新尾翼。
 $simbridge_source_editors_car_caritem_audi_r8_lms_ultra_#3_description,2012 款 Audi R8 LMS Ultra 搭载 5.2 升 V10 发动机，最大功率 570 HP，并在空气动力学上做了多项改进，包括前机盖散热百叶窗和全新尾翼。
@@ -951,7 +951,7 @@ $simbridge_source_editors_car_caritem_canhard_r52_#4_description,Canhard R52 的
 $simbridge_source_editors_car_caritem_cougar_c14/1_#2_description,Cougar C14-1 搭载轻量化且动力强劲的涡轮增压 4 缸发动机，是一台平衡得极好的赛车。无论你选择平顺精准地驾驶，还是把它硬塞进弯里，它都能保持可预测且高效。
 $simbridge_source_editors_car_caritem_cougar_c14/2_#2_description,涡轮增压 V6 发动机置于后轴之前，让 Cougar C14-2 成为一台中置发动机赛车。这样的布局造就了极为精准的操控：入弯锐利如刀，出慢弯时抓地力充沛。
 $simbridge_source_editors_car_caritem_134_judd_v8_#09_description,Georg Plasa 的 134 Judd 是为 2011 年欧洲爬山锦标赛打造的赛车，3.4 升 V8 发动机可输出约 550 马力。轻量化车身与纯粹动力的组合，让它天生适合爬山赛。
-$simbridge_source_editors_car_caritem_zakspeed_capri_#1_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
+$simbridge_source_editors_car_caritem_zakspeed_capri_#1_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
 $simbridge_source_editors_car_caritem_mclaren_mp4_12c_gtr3_#6_description,McLaren MP4-12C GT3 建立在革命性的轻量化设计与一体成型碳纤维车架之上。McLaren 全新的 600 马力涡轮增压 V8 发动机，让它成为一股不可小觑的力量。
 $simbridge_source_editors_car_caritem_bmw_z4_gt3_#7_description,"BMW Motorsport 专为 2012 赛季开发了 BMW Z4 GT3。V8 发动机最高转速可达 9,000 rpm，扭矩曲线漂亮，性能表现同样出色。"
 $simbridge_source_editors_car_caritem_audi_r8_lms_ultra_#4_description,2012 款 Audi R8 LMS Ultra 搭载 5.2 升 V10 发动机，最大功率 570 HP，并在空气动力学上做了多项改进，包括前机盖散热百叶窗和全新尾翼。
@@ -1007,7 +1007,7 @@ $Menu_MediaHub_Filters_WheelButton_Shared,已分享
 $Menu_MediaHub_Filters_WheelButton_ClearAll_Notes,清除所有已启用的筛选条件
 $Menu_MediaHub_Filters_CarFilter_NoFiltersApplied,未应用筛选条件
 $InGame_GarageScreen_CarSetup_BreadcrumbNavigation_CarSetupScreenName,车辆调校
-$ApexHuntCompletedScreen_Title,APEX HUNT 专家级完成！
+$ApexHuntCompletedScreen_Title,弯心猎手专家级挑战完成！
 $ApexHuntCompletedScreen_Text,"<font size='37'>恭喜！</font>
 <font size='20'>你已解锁此赛道布局的大师挑战！</font>"
 $ApexHuntCompletedScreen_Track_Text,赛道
@@ -1015,12 +1015,12 @@ $ApexHuntCompletedScreen_CarModel_Text,车型
 $AnimatedDriver,车手与方向盘可见性
 $AnimatedDriverToggle_Note,控制车内方向盘和车手的可见性
 $TrackTestSessionEnd,场次结束
-$simbridge_source_editors_features_get_real_driving_model_description,选择Get Real难度后，你将可以使用：由ImmersiDrive技术驱动的Get Real驾驶模型——车辆调校界面——轮胎磨损——轮胎升温——燃油消耗——损伤——最长60分钟的比赛时长——大师级Apex Hunt
+$simbridge_source_editors_features_get_real_driving_model_description,选择Get Real难度后，你将可以使用：由ImmersiDrive技术驱动的Get Real驾驶模型——车辆调校界面——轮胎磨损——轮胎升温——燃油消耗——损伤——最长60分钟的比赛时长——大师级弯心猎手
 $Menu_Shared_Get_Real_Driving_Model,真实模式
 $InGame_Shared_WheelGreenButton_ApexHuntNextLevel_Text,下一关
-$InGame_Shared_WheelGreenButton_ApexHuntNextLevel_Notes,开始下一关 Apex Hunt
+$InGame_Shared_WheelGreenButton_ApexHuntNextLevel_Notes,开始弯心猎手的下一关
 $InGame_Shared_WheelGreenButton_ApexHuntRestartLevel_Text,重新开始
-$InGame_Shared_WheelGreenButton_ApexHuntRestartLevel_Notes,重新开始当前 Apex Hunt 关卡
+$InGame_Shared_WheelGreenButton_ApexHuntRestartLevel_Notes,重新挑战弯心猎手当前关卡
 $Menu_Shared_ApexHuntRookieGhost,新手
 $Menu_Shared_ApexHuntAdvancedGhost,进阶
 $Menu_Shared_ApexHuntExpertGhost,专家
@@ -1037,15 +1037,15 @@ $InGame_Shared_WheelGreenButton_ApexHuntExpertGhost,专家
 $InGame_Shared_WheelGreenButton_ApexHuntExpertGhost_Notes,开启/关闭专家幽灵车
 $InGame_Shared_WheelGreenButton_ApexHuntMasterGhost,大师
 $InGame_Shared_WheelGreenButton_ApexHuntMasterGhost_Notes,开启/关闭大师幽灵车
-$Menu_ApexHuntCompletedScreen_Title,Apex Hunt专家关卡完成！
+$Menu_ApexHuntCompletedScreen_Title,弯心猎手专家级挑战完成！
 $Menu_ApexHuntCompletedScreen_NewStatus_Text,新状态
 $Menu_ApexHuntCompletedScreen_ExpertDriver_Text,专家车手
 $Menu_ApexHuntCompletedScreen_Track_Text,赛道
 $Menu_ApexHuntCompletedScreen_CarModel_Text,车型
 $Menu_ApexHuntCompletedScreen_LeftSideText_AlreadyOwnGetReal_text,"<font size='37'>恭喜！</font>
 <font size='30'>你已解锁大师挑战。
-请注意：大师挑战使用Get Real驾驶模型。
-你已拥有Get Real。现在可以开始本次Apex Hunt的大师挑战了！</font>"
+请注意：大师挑战使用 Get Real 驾驶模型。
+你已拥有 Get Real，现在可以开始弯心猎手的大师挑战了！</font>"
 $Menu_ApexHuntCompletedScreen_LeftSideText_NeedToOwnGetReal_Text,"<font size='37'>恭喜！</font>
 <font size='30'>你已解锁大师挑战！
 请注意：大师挑战使用Get Real驾驶模型。
@@ -1063,13 +1063,13 @@ $Menu_SelectCountryScreen_WheelGreenButton_SecelctLocation_Text,选择地点
 $Menu_SelectTrackScreen_WheelGreenButton_SecelctTrack_Notes,点击扇形区域选择
 $Menu_SelectTrackScreen_WheelGreenButton_HoverTrack_Notes,点击扇形区域选择
 $Menu_SelectLayoutScreen_WheelGreenButton_SecelctLayout_Notes,选择赛道布局
-$Menu_SelectCarClassScreen_WheelGreenButton_SecelctCarClass_Text,选择车组
-$InGame_TimingScreen_WheelButton_DisplayOff_Text,不显示位置条
-$InGame_TimingScreen_WheelButton_DisplayOff_Notes,关闭游戏内位置条
-$InGame_TimingScreen_WheelButton_DisplayPosition_Text,仅显示位置
-$InGame_TimingScreen_WheelButton_DisplayPosition_Notes,在游戏内显示仅含位置的位置条
-$InGame_TimingScreen_WheelButton_DisplayNames_Text,位置与姓名
-$InGame_TimingScreen_WheelButton_DisplayNames_Notes,在游戏内显示含位置和车手姓名的位置条
+$Menu_SelectCarClassScreen_WheelGreenButton_SecelctCarClass_Text,选择车辆组别
+$InGame_TimingScreen_WheelButton_DisplayOff_Text,不显示排名栏
+$InGame_TimingScreen_WheelButton_DisplayOff_Notes,关闭比赛中的排名栏
+$InGame_TimingScreen_WheelButton_DisplayPosition_Text,仅显示名次
+$InGame_TimingScreen_WheelButton_DisplayPosition_Notes,排名栏仅显示名次
+$InGame_TimingScreen_WheelButton_DisplayNames_Text,名次与姓名
+$InGame_TimingScreen_WheelButton_DisplayNames_Notes,排名栏显示名次和车手姓名
 $Menu_Shared_ItemForSale_Notes,点击扇形区域查看详情
 $Menu_SelectCountryScreen_WheelGreenButton_SecelctLocation_Notes,点击扇形区域选择
 $Menu_SelectCarClassScreen_WheelGreenButton_SecelctCarClass_Notes,点击扇形区域选择
@@ -2193,7 +2193,7 @@ $InGame_GarageScreen_CarSetup_BoxAerodynamics_Option_Splitter_Text,前唇
 $InGame_GarageScreen_CarSetup_BoxAerodynamics_Option_Wing_Text,尾翼
 $InGame_GarageScreen_CarSetup_BoxAntiroll_Option_AntiRollBarFront_Text,前防倾杆
 $InGame_GarageScreen_CarSetup_BoxAntiroll_Option_AntiRollBarRear_Text,后防倾杆
-$InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_ToeInFront_Text,束角
+$InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_ToeInFront_Text,前束角
 $InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_Bump_Text,压缩
 $InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_Rebound_Text,回弹
 $InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_Springs_Text,弹簧
@@ -2207,9 +2207,9 @@ $InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_Camber_Text,外倾角
 $InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_RideHeight_Text,车身高度
 $InGame_GarageScreen_CarSetup_BoxBrakes_Option_BrakePressure_Text,刹车压力
 $InGame_GarageScreen_CarSetup_BoxBrakes_Option_BrakeBias_Text,刹车偏置
-$InGame_GarageScreen_CarSetup_BoxDifferential_Option_Power_Text,动力
-$InGame_GarageScreen_CarSetup_BoxDifferential_Option_Coast_Text,滑行
-$InGame_GarageScreen_CarSetup_BoxDifferential_Option_Preload_Text,预紧
+$InGame_GarageScreen_CarSetup_BoxDifferential_Option_Power_Text,加速锁止
+$InGame_GarageScreen_CarSetup_BoxDifferential_Option_Coast_Text,滑行锁止
+$InGame_GarageScreen_CarSetup_BoxDifferential_Option_Preload_Text,预紧力
 $InGame_GarageScreen_CarSetup_BoxGearing_Option_1stGear_Text,1挡
 $InGame_GarageScreen_CarSetup_BoxGearing_Option_2ndGear_Text,2挡
 $InGame_GarageScreen_CarSetup_BoxGearing_Option_3rdGear_Text,3挡
@@ -2225,16 +2225,16 @@ $InGame_GarageScreen_CarSetup_BoxTractioncontrol_Option_Preset4_Text,预设4
 $InGame_GarageScreen_CarSetup_BoxTractioncontrol_Option_Preset5_Text,预设5
 $InGame_GarageScreen_CarSetup_BoxTractioncontrol_Option_Preset6_Text,预设6
 $Menu_ApexHuntScreen_ChallengeDetails_LocationAndLayout,地点与布局
-$Menu_ApexHuntScreen_ChallengeDetails_ClassAndCar,车组与车辆
+$Menu_ApexHuntScreen_ChallengeDetails_ClassAndCar,组别与车辆
 $Menu_ApexHuntScreen_ChallengeDetails_DrivingModel,驾驶模型
 $simbridge_source_editors_car_caritem_1756_1941_description,Dynamic Motorsport Development P20（简称 DMD P20）由一台 650 马力的涡轮增压 V6 发动机驱动。这台 LMP1 赛车的性能潜力，超过了当今赛场上大多数赛车。
 $simbridge_source_editors_car_caritem_258_2054_description,Georg Plasa 的 134 Judd 是为 2011 年欧洲爬山锦标赛打造的赛车，3.4 升 V8 发动机可输出约 550 马力。轻量化车身与纯粹动力的组合，让它天生适合爬山赛。
-$simbridge_source_editors_car_caritem_252_257_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_caritem_252_1934_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_caritem_252_1936_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_caritem_252_1937_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_caritem_252_1939_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_caritem_252_1940_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
+$simbridge_source_editors_car_caritem_252_257_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_caritem_252_1934_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_caritem_252_1936_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_caritem_252_1937_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_caritem_252_1939_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_caritem_252_1940_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
 $simbridge_source_editors_car_caritem_alpina_b6_gt3_1722_description,德国厂商 ALPINA 在 2009 年带着全新开发的 BMW ALPINA B6 GT3 重返国际赛场。V8 发动机输出 530 马力，让它在 GT3 组别中极具竞争力。
 $simbridge_source_editors_car_caritem_alpina_b6_gt3_2109_description,德国厂商 ALPINA 在 2009 年带着全新开发的 BMW ALPINA B6 GT3 重返国际赛场。V8 发动机输出 530 马力，让它在 GT3 组别中极具竞争力。
 $simbridge_source_editors_car_caritem_1695_2132_description,德国厂商 ALPINA 在 2009 年带着全新开发的 BMW ALPINA B6 GT3 重返国际赛场。V8 发动机输出 530 马力，让它在 GT3 组别中极具竞争力。
@@ -2276,8 +2276,8 @@ $simbridge_source_editors_car_caritem_1694_2145_description,Canhard R51 的心�
 $simbridge_source_editors_car_caritem_1694_2146_description,Canhard R51 的心脏是一台超紧凑的自然吸气 V8 发动机，在 7000 rpm 时输出 550 马力。随着转速一路冲向红线，它的声浪也一节比一节更迷人。
 $simbridge_source_editors_car_caritem_1741_1743_description,Canhard R52搭载5缸涡轮增压发动机，550马力推动仅780kg的车身，正是速度与性能的完美配方——而这两样，它都给得毫不吝啬。
 $simbridge_source_editors_car_caritem_1741_2052_description,Canhard R52搭载5缸涡轮增压发动机，550马力推动仅780kg的车身，正是速度与性能的完美配方——而这两样，它都给得毫不吝啬。
-$simbridge_source_editors_car_caritem_1744_1746_description,借助赛道日套件与赛车光头胎，极致豪华也能直接下赛道。这台罕见的Carlsson C25 GT一次性赛车版搭载涡轮增压V12发动机，动力与扭矩之充沛，任何车手都别无所求。
-$simbridge_source_editors_car_caritem_1744_1896_description,借助赛道日套件与赛车光头胎，极致豪华也能直接下赛道。这台罕见的Carlsson C25 GT一次性赛车版搭载涡轮增压V12发动机，动力与扭矩之充沛，任何车手都别无所求。
+$simbridge_source_editors_car_caritem_1744_1746_description,装上赛道日套件和赛车光头胎，豪华座驾也能驰骋赛场。这辆独一无二的 Carlsson C25 GT 赛车版搭载涡轮增压 V12 发动机，动力和扭矩足以满足任何车手的需求。
+$simbridge_source_editors_car_caritem_1744_1896_description,装上赛道日套件和赛车光头胎，豪华座驾也能驰骋赛场。这辆独一无二的 Carlsson C25 GT 赛车版搭载涡轮增压 V12 发动机，动力和扭矩足以满足任何车手的需求。
 $simbridge_source_editors_car_caritem_1747_1749_description,Corvette C6 GT2搭载5.5升V8发动机，低沉浑厚的声浪足以在满场GT赛车中脱颖而出。约525马力的输出不仅好听，跑起来更是快得像风。
 $simbridge_source_editors_car_caritem_1747_2112_description,Corvette C6 GT2搭载5.5升V8发动机，低沉浑厚的声浪足以在满场GT赛车中脱颖而出。约525马力的输出不仅好听，跑起来更是快得像风。
 $simbridge_source_editors_car_caritem_1747_2147_description,Corvette C6 GT2搭载5.5升V8发动机，低沉浑厚的声浪足以在满场GT赛车中脱颖而出。约525马力的输出不仅好听，跑起来更是快得像风。
@@ -2370,9 +2370,9 @@ $simbridge_source_editors_car_caritem_radical_sr9_turbo_1830_description,SR9 生
 $simbridge_source_editors_car_caritem_radical_sr9_v8_1833_description,SR9 生来就是为了征战世界各大著名赛道。它轻盈、直接、响应迅速。这一型号搭载 Judd V8 发动机，低转速下的爆发力比高转速取向的涡轮增压版本更胜一筹。
 $simbridge_source_editors_car_caritem_1686_1689_description,Saleen S7R 是标准版 S7 的赛车版本，专为参加 GT 组别赛事而设计，目标是 American Le Mans Series、FIA GT Championship、24 Hours of Le Mans 这样的舞台。
 $simbridge_source_editors_car_caritem_1686_1943_description,Saleen S7R 是标准版 S7 的赛车版本，专为参加 GT 组别赛事而设计，目标是 American Le Mans Series、FIA GT Championship、24 Hours of Le Mans 这样的舞台。
-$simbridge_source_editors_car_caritem_2044_2062_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
+$simbridge_source_editors_car_caritem_2044_2062_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
 $simbridge_source_editors_car_caritem_2116_2201_description,这台标志性的E30 M3堪称经典中的经典，它在世界各地赢下无数比赛，也拥有一批狂热的全球拥趸。近乎完美的直列4缸发动机与出色的操控，让它成为这个竞争激烈组别里的标杆车型。
-$simbridge_source_editors_features_apex_hunt_description,起初，Apex Hunt是一个学习工具，帮你熟悉RaceRoom Racing Experience的所有赛道与各种布局。当你摸清了每条赛道的走法之后，Apex Hunt™就会变成一场对你技术的挑战。
+$simbridge_source_editors_features_apex_hunt_description,弯心猎手能帮助你熟悉 RaceRoom Racing Experience 的各条赛道及其不同布局。掌握赛道走线后，你还可以在这个模式中挑战自己的驾驶技术。
 $Menu_MediaItemOverlay_TrackTest,赛道试驾
 $Menu_MediaItemOverlay_GeneratedChampionship,生成的锦标赛
 $Menu_MediaItemOverlay_Ghost,幽灵车
@@ -2409,7 +2409,7 @@ $simbridge_source_editors_car_caritem_1909_2164_description,McLaren MP4-12C GT3 
 $simbridge_source_editors_car_caritem_1909_2165_description,McLaren MP4-12C GT3 建立在革命性的轻量化设计与一体成型碳纤维车架之上。McLaren 全新的 600 马力涡轮增压 V8 发动机，让它成为一股不可小觑的力量。
 $Menu_Select_Car_Model_Dialog_AreYouSureExitCompetition_Notes,如果你现在退出此菜单，将会退出所选竞赛
 $simbridge_source_editors_car_caritem_1779_2210_description,Ford GT是一台中置引擎跑车，灵感来自1960年代标志性的GT40。优美的线条、干脆利落的操控，再加上令人陶醉的V8咆哮，让它一问世便成为新的经典。在这台猛兽般的赛车上，形式与功能完美统一。
-$simbridge_source_editors_car_caritem_2044_2211_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
+$simbridge_source_editors_car_caritem_2044_2211_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
 $simbridge_source_editors_car_caritem_1797_1799_description,"722 GT 是本就极端的 McLaren-Mercedes SLR 更精瘦、更凶悍的赛道版本。
 这款车总共只造了 21 台，能听到那台机械增压 AMG V8 苏醒的机会实属难得。好好享受。"
 $simbridge_source_editors_car_caritem_1797_2183_description,"722 GT 是本就极端的 McLaren-Mercedes SLR 更精瘦、更凶悍的赛道版本。
@@ -2423,7 +2423,7 @@ $simbridge_source_editors_car_caritem_1733_2212_description,"这台M3猛兽赢�
 $simbridge_source_editors_car_caritem_1733_2213_description,"这台M3猛兽赢下过多场耐力赛，其中包括声名显赫的Nürburgring 24小时赛。
 与BMW的量产版本相比，它更宽也更轻，得以将高转速V8的动力完美传递到路面。"
 $simbridge_source_editors_car_caritem_radical_sr9_v8_2215_description,SR9 生来就是为了征战世界各大著名赛道。它轻盈、直接、响应迅速。这一型号搭载 Judd V8 发动机，低转速下的爆发力比高转速取向的涡轮增压版本更胜一筹。
-$simbridge_source_editors_car_caritem_radical_sr9_turbo_2216_description,SR9生来就是为了征战世界各大顶级赛道。它轻巧、直接、动力强劲。这具车型搭载涡轮增压水平对置4缸发动机，高转速下比V8版本更加灵活。
+$simbridge_source_editors_car_caritem_radical_sr9_turbo_2216_description,SR9生来就是为了征战世界各大顶级赛道。它轻巧、直接、动力强劲。这款车型搭载涡轮增压水平对置4缸发动机，高转速下比V8版本更加灵活。
 $simbridge_source_editors_car_caritem_2206_2217_description,这是Dodge为比赛打造的Viper，悬挂与发动机经过升级，并加装防滚架、改用硬顶车身。8升V8怪兽发动机提供惊人的扭矩，开起来既凶狠又过瘾。
 $simbridge_source_editors_car_caritem_1733_2218_description,"这台 M3 猛兽赢下过多场耐力赛，其中就包括声名显赫的 Nürburgring24。
 相比量产版 BMW，它更宽、更轻，得以将高转速 V8 的动力完美传递到路面。"
@@ -2454,7 +2454,7 @@ $simbridge_source_editors_car_caritem_1837_2239_description,它是世界上最�
 $simbridge_source_editors_car_caritem_radical_sr9_turbo_2240_description,SR9 生来就是为了征战世界各大著名赛道。它轻盈、直接、动力充沛。这一型号搭载涡轮增压水平对置 4 缸发动机，高转速下比 V8 版本更加灵动。
 $simbridge_source_editors_car_caritem_radical_sr9_v8_2241_description,SR9 生来就是为了征战世界各大著名赛道。它轻盈、直接、响应迅速。这一型号搭载 Judd V8 发动机，低转速下的爆发力比高转速取向的涡轮增压版本更胜一筹。
 $simbridge_source_editors_car_caritem_1686_2242_description,Saleen S7R 是标准版 S7 的赛车版本，专为参加 GT 组别赛事而设计，目标是 American Le Mans Series、FIA GT Championship、24 Hours of Le Mans 这样的舞台。
-$simbridge_source_editors_car_caritem_2044_2243_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
+$simbridge_source_editors_car_caritem_2044_2243_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
 $simbridge_source_editors_car_caritem_1800_2244_description,Mistral M530 是一台可兼顾耐力赛与冲刺赛的原型赛车。双涡轮 V8 发动机采用两颗小号涡轮，几乎消除了涡轮迟滞，也让驾驶者可以用油门轻松调整车身平衡。
 $simbridge_source_editors_car_caritem_1733_description,"这台 M3 猛兽赢下过多场耐力赛，其中就包括声名显赫的 Nürburgring24。
 相比量产版 BMW，它更宽、更轻，得以将高转速 V8 的动力完美传递到路面。"
@@ -2485,7 +2485,7 @@ $simbridge_source_editors_car_caritem_alpina_b6_gt3_2258_description,德国厂�
 $simbridge_source_editors_car_caritem_2275_2277_description,它被昵称为“Turbo Brick”，棱角分明的线条让它在赛道上格外醒目，后来更成为车迷心中的邪典经典。整个80年代，240 Turbo在房车赛和拉力赛中频繁夺冠。
 $simbridge_source_editors_car_caritem_2275_2278_description,它被昵称为“Turbo Brick”，棱角分明的线条让它在赛道上格外醒目，后来更成为车迷心中的邪典经典。整个80年代，240 Turbo在房车赛和拉力赛中频繁夺冠。
 $simbridge_source_editors_car_caritem_1794_description,这台来自瑞典的绝美超跑，把简洁线条与原始动力诠释得淋漓尽致。一台巨大的5升发动机驱动着轻量化、随时可上赛道的CCGT——踩下油门踏板时可别眨眼！
-$simbridge_source_editors_car_caritem_1744_description,借助赛道日套件与赛车光头胎，极致豪华也能直接下赛道。这台罕见的Carlsson C25 GT一次性赛车版搭载涡轮增压V12发动机，动力与扭矩之充沛，任何车手都别无所求。
+$simbridge_source_editors_car_caritem_1744_description,装上赛道日套件和赛车光头胎，豪华座驾也能驰骋赛场。这辆独一无二的 Carlsson C25 GT 赛车版搭载涡轮增压 V12 发动机，动力和扭矩足以满足任何车手的需求。
 $simbridge_source_editors_car_caritem_1788_description,"这台德国制造的合法上路赛车，轻松跻身顶级超跑之列。
 它采用中置引擎、后轮驱动，双座布局，搭载经过改装的Audi V8发动机，输出接近800马力。"
 $simbridge_source_editors_car_caritem_1782_description,这台经过赛车化改装的Mustang由5.3升V8发动机提供蛮力，输出远超550马力。它吵闹、直接、飞快，开起来乐趣十足。把它推到极限，看看你能否驾驭这匹烈性小马。
@@ -2545,18 +2545,18 @@ $simbridge_source_editors_car_caritem_radical_sr9_aer_2363_description,SR9 生�
 $simbridge_source_editors_car_caritem_radical_sr9_judd_2362_description,SR9 生来就是为了征战世界各大著名赛道。它轻盈、直接、响应迅速。这一型号搭载 Judd V8 发动机，低转速下的爆发力比高转速取向的涡轮增压版本更胜一筹。
 $simbridge_source_editors_car_caritem_radical_sr9_judd_2364_description,SR9 生来就是为了征战世界各大著名赛道。它轻盈、直接、响应迅速。这一型号搭载 Judd V8 发动机，低转速下的爆发力比高转速取向的涡轮增压版本更胜一筹。
 $simbridge_source_editors_car_caritem_radical_sr9_aer_2361_description,SR9 生来就是为了征战世界各大著名赛道。它轻盈、直接、响应迅速。这一型号搭载 Judd V8 发动机，低转速下的爆发力比高转速取向的涡轮增压版本更胜一筹。
-$simbridge_source_editors_car_caritem_2044_2373_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
-$simbridge_source_editors_car_caritem_2044_2374_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
-$simbridge_source_editors_car_caritem_2044_2375_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
+$simbridge_source_editors_car_caritem_2044_2373_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
+$simbridge_source_editors_car_caritem_2044_2374_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
+$simbridge_source_editors_car_caritem_2044_2375_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
 $simbridge_source_editors_car_caritem_2116_2376_description,这台标志性的E30 M3堪称经典中的经典，它在世界各地赢下无数比赛，也拥有一批狂热的全球拥趸。近乎完美的直列4缸发动机与出色的操控，让它成为这个竞争激烈组别里的标杆车型。
 $simbridge_source_editors_car_caritem_2116_2377_description,这台标志性的E30 M3堪称经典中的经典，它在世界各地赢下无数比赛，也拥有一批狂热的全球拥趸。近乎完美的直列4缸发动机与出色的操控，让它成为这个竞争激烈组别里的标杆车型。
-$Menu_Options_ControllerSettings_Advanced_SpeedSensitiveSteeringMinSpeed,最低转向速度
-$Menu_Options_ControllerSettings_Advanced_SpeedSensitiveSteeringMaxSpeed,最高转向速度
+$Menu_Options_ControllerSettings_Advanced_SpeedSensitiveSteeringMinSpeed,随速转向起始车速
+$Menu_Options_ControllerSettings_Advanced_SpeedSensitiveSteeringMaxSpeed,随速转向上限车速
 $Menu_Options_Keybinding_Menu_Control___LeftClick,鼠标左键
 $Menu_Options_Keybinding_Menu_Control___RightClick,鼠标右键
 $Menu_Options_Keybinding_Menu_Control___Back,返回
-$Menu_Options_ControllerSettings_Advanced_SpeedSensitiveSteeringMinSpeed_Notes,自定义速度敏感转向的最低速度
-$Menu_Options_ControllerSettings_Advanced_SpeedSensitiveSteeringMaxSpeed_Notes,自定义速度敏感转向的最高速度
+$Menu_Options_ControllerSettings_Advanced_SpeedSensitiveSteeringMinSpeed_Notes,设置随速转向开始生效的车速
+$Menu_Options_ControllerSettings_Advanced_SpeedSensitiveSteeringMaxSpeed_Notes,设置随速转向达到最大调节幅度时的车速
 $Menu_Options_ControllerSettings_Advanced_AnalogSectorReturnMultiplier,回中系数
 $Menu_Options_ControllerSettings_Advanced_AnalogSectorReturnMultiplier_Notes,自定义模拟轴控制的回中系数
 $Menu_MediaHub_Filters_WheelGreenButton_RightClickToSetAsActive,右键单击扇形区域，将其设为启用的筛选条件
@@ -2575,8 +2575,8 @@ $Menu_Options_Keybinding_Control___Faster_replay_playback,加快回放速度
 $Menu_Options_Keybinding_Control___Slower_replay_playback,减慢回放速度
 $Menu_Options_Keybinding_Menu_Control___Left_Click,鼠标左键
 $Menu_Options_Keybinding_Menu_Control___Right_Click,鼠标右键
-$Menu_Options_ControllerSettings_Advanced_SpeedSesivitveSteeringMaxSpeed_Notes,自定义速度敏感转向的最高速度
-$Menu_Options_ControllerSettings_Advanced_SpeedSesivitveSteeringMinSpeed_Notes,自定义速度敏感转向的最低速度
+$Menu_Options_ControllerSettings_Advanced_SpeedSesivitveSteeringMaxSpeed_Notes,设置随速转向达到最大调节幅度时的车速
+$Menu_Options_ControllerSettings_Advanced_SpeedSesivitveSteeringMinSpeed_Notes,设置随速转向开始生效的车速
 $Menu_Shared_SpeakerSetup_NoDevice,无设备
 $Menu_Shared_SpeakerSetup_Mono,单声道
 $Menu_Shared_SpeakerSetup_Stereo,立体声
@@ -2610,13 +2610,13 @@ $Menu_InfoPane_ImmersiNovice,新手
 $Menu_SinglePlayer_Difficulty_WheelButton_NoviceDifficultyMode,新手
 $Menu_SinglePlayer_Difficulty_WheelButton_NoviceDifficultyMode_Notes,适合新手，是开始体验的最佳方式。车辆会自动刹车，你只需踩油门和转向。
 $simbridge_source_editors_car_caritem_2420_2422_description,Audi V8发动机驱动着这台低矮的空气动力学杰作。车身经过改进，让这台Audi A5 DTM的继任者对碰撞不再那么敏感，也更擅长尾流缠斗，你可以放手猛跑，全力争胜。
-$InGame_SwingmanCamera_TargetOffsetChanged,摆动镜头目标偏移
-$InGame_SwingmanCamera_SpringTensionChanged,摆动镜头弹簧张力
-$InGame_SwingmanCamera_HoldToReset,按住小键盘5键2秒以重置摆动镜头数值
-$Menu_Options_Keybinding_Control___Swingman_camera_forward,追尾摄像机前移
-$Menu_Options_Keybinding_Control___Swingman_camera_backward,追尾摄像机后移
-$Menu_Options_Keybinding_Control___Swingman_camera_increase_spring_tension,追尾摄像机：张力+
-$Menu_Options_Keybinding_Control___Swingman_camera_decrease_spring_tension,追尾摄像机：张力-
+$InGame_SwingmanCamera_TargetOffsetChanged,追车视角目标偏移
+$InGame_SwingmanCamera_SpringTensionChanged,追车视角弹簧张力
+$InGame_SwingmanCamera_HoldToReset,按住小键盘 5 键 2 秒可重置追车视角
+$Menu_Options_Keybinding_Control___Swingman_camera_forward,追车视角前移
+$Menu_Options_Keybinding_Control___Swingman_camera_backward,追车视角后移
+$Menu_Options_Keybinding_Control___Swingman_camera_increase_spring_tension,追车视角张力 +
+$Menu_Options_Keybinding_Control___Swingman_camera_decrease_spring_tension,追车视角张力 -
 $simbridge_source_editors_car_caritem_2420_2434_description,Audi V8发动机驱动着这台低矮的空气动力学杰作。车身经过改进，让这台Audi A5 DTM的继任者对碰撞不再那么敏感，也更擅长尾流缠斗，你可以放手猛跑，全力争胜。
 $simbridge_source_editors_car_caritem_2420_2435_description,Audi V8发动机驱动着这台低矮的空气动力学杰作。车身经过改进，让这台Audi A5 DTM的继任者对碰撞不再那么敏感，也更擅长尾流缠斗，你可以放手猛跑，全力争胜。
 $simbridge_source_editors_car_caritem_2420_2436_description,Audi V8发动机驱动着这台低矮的空气动力学杰作。车身经过改进，让这台Audi A5 DTM的继任者对碰撞不再那么敏感，也更擅长尾流缠斗，你可以放手猛跑，全力争胜。
@@ -2645,8 +2645,8 @@ $simbridge_source_editors_car_caritem_audi_rs_5_dtm_description,Audi V8发动机
 $Menu_Options_Keybinding_Control___R3E_A_Start_Button,开始
 $Menu_Options_Keybinding_Control___R3E_A_Toggle_Gearbox_Mode,切换变速箱模式
 $Menu_Options_Keybinding_Control___R3E_A_Secondary_Brake,副刹车
-$simbridge_source_editors_car_caritem_2044_2455_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
-$simbridge_source_editors_car_caritem_2044_2457_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
+$simbridge_source_editors_car_caritem_2044_2455_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
+$simbridge_source_editors_car_caritem_2044_2457_description,Capri 曾是一个时代的海报明星。时隔多年，这辆经典赛车依然考验着每位车手的驾驭能力。当它出现在对手的后视镜里，凌厉的车身线条说不定就能让对方主动让路。
 $simbridge_source_editors_car_1837_2460_description,它是世界上最快的量产车之一，0-60 加速仅需 3.2 秒，极速超过 350 km/h。水平对置 6 缸发动机响应随叫随到，配合平衡出色的底盘，在任何比赛中都是潜在的赢家。
 $simbridge_source_editors_car_1837_2461_description,它是世界上最快的量产车之一，0-60 加速仅需 3.2 秒，极速超过 350 km/h。水平对置 6 缸发动机响应随叫随到，配合平衡出色的底盘，在任何比赛中都是潜在的赢家。
 $simbridge_source_editors_car_1837_2462_description,它是世界上最快的量产车之一，0-60 加速仅需 3.2 秒，极速超过 350 km/h。水平对置 6 缸发动机响应随叫随到，配合平衡出色的底盘，在任何比赛中都是潜在的赢家。
@@ -2711,7 +2711,7 @@ $gameplay_setting_visual_damage_selection_off,关闭
 $gameplay_setting_visual_damage_selection_forgiving,有限
 $gameplay_setting_visual_damage_selection_realistic,完整
 $gameplay_setting_visual_damage_display_name,损伤
-$gameplay_setting_grid_position_session_display_name,发车格位置
+$gameplay_setting_grid_position_session_display_name,发车位
 $simbridge_source_editors_car_1741_2528_description,Canhard R52搭载5缸涡轮增压发动机，550马力推动仅780kg的车身，正是速度与性能的完美配方——而这两样，它都给得毫不吝啬。
 $Menu_Options_Keybinding_Control___DRS_On_for_development,DRS开启
 $Menu_Options_Keybinding_Control___DRS_Off_for_development,DRS关闭
@@ -2778,7 +2778,7 @@ $simbridge_source_editors_car_1738_2570_description,"这台紧凑的敞篷跑车
 $experience_menu_flow_title_select_manufacurer,选择厂商
 $experience_menu_flow_title_select_car,选择车辆
 $experience_menu_flow_title_select_track,选择赛道
-$simbridge_source_editors_car_1811_2572_description,Nissan是GT Masters中唯一的日本品牌，GT-R在赛道上自然不缺车迷。GT-R GT3搭载Nissan久经考验、爆发力十足且极为可靠的3.8 V6双涡轮增压发动机。这是一道来自东方的高科技闪电。
+$simbridge_source_editors_car_1811_2572_description,Nissan 是 GT Masters 中唯一的日本品牌，驾驶 GT-R 参赛自然少不了车迷为你加油。GT-R GT3 搭载 Nissan 久经考验的 3.8 升 V6 双涡轮增压发动机，爆发力十足，可靠性也极高。它就像一道来自东方的高科技闪电。
 $Menu_Shared_UnsupportedGhost,不支持的幽灵车
 $Menu_Shared_UnsupportedGhostOrGameType,不支持的幽灵车或游戏类型
 $ReducedCubeMap,降低
@@ -2804,7 +2804,7 @@ $InGame_DTMHud_Overlay_SessionInfo_TrackTemp_Text,赛道温度
 $InGame_DTMHud_Overlay_SessionInfo_WindSpeed_Text,风速
 $InGame_DTMHud_Overlay_IntroPracticeSession_Text,练习赛
 $InGame_DTMHud_Overlay_Shared_Start_Text,开始
-$InGame_DTMHud_Overlay_StartingGrid_Text,发车格
+$InGame_DTMHud_Overlay_StartingGrid_Text,发车阵容
 $InGame_DTMHud_Overlay_Shared_QualifiedDrivers_Text,已晋级车手
 $InGame_DTMHud_Overlay_PracticeResults_Text,练习赛成绩
 $InGame_DTMHud_Overlay_Qualifying4Results_Text,排位赛第4节成绩
@@ -2820,7 +2820,7 @@ $InGame_DTMHud_Overlay_LastLap_Text,最后一圈
 $Invalid_Session,无效场次
 $Practice_Session,练习赛
 $Qualify_Session,排位赛
-$Warm_Up_Session,正赛暖胎圈
+$Warm_Up_Session,赛前热身
 $Race_Session,正赛
 $Driver_standings,车手积分榜
 $Manufacturer_standings,厂商积分榜
@@ -2855,8 +2855,8 @@ $InGame_DTMHud_Overlay_ChampionshipProgress_Text,锦标赛进度
 $InGame_DTMHud_Overlay_Shared_Saved,已保存
 $Results,结果
 $Final_Qualifying_Results,最终排位赛结果
-$InGame_DTMHud_Overlay_QualifyingStatus_DriverMark_In,进站
-$InGame_DTMHud_Overlay_QualifyingStatus_DriverMark_Out,退赛
+$InGame_DTMHud_Overlay_QualifyingStatus_DriverMark_In,晋级
+$InGame_DTMHud_Overlay_QualifyingStatus_DriverMark_Out,淘汰
 $InGame_DTMHud_OverlayButton_Next,下一个
 $InGame_DTMHud_OverlayButton_Continue,继续
 $InGame_DTMHud_OverlayButton_Previous,上一个
@@ -2866,7 +2866,7 @@ $Detect_Controllers,检测控制器
 $NOSECAM,车头
 $COCKPITCAM,驾驶舱
 $TVCOCKPITCAM,电视驾驶舱
-$SWINGMANCAM,摇臂视角
+$SWINGMANCAM,追车视角
 $REARVIEWCAM,车尾
 $ONBOARDCAM,车载
 $Camera,摄像机
@@ -2876,13 +2876,13 @@ $Seconds,秒
 $Second,秒
 $Saving_Replay,正在保存回放
 $Paused,已暂停
-$simbridge_source_editors_track_trackitem_motorsport_arena_oschersleben_description,Oschersleben是一条刁钻而挑剔的赛道，海拔起伏不大，戏剧性却十足。1号弯是一个左弯，紧接着就是一个长长的180度弯，注定会有贴身缠斗和刮蹭。紧凑的减速弯必须果断进攻。
+$simbridge_source_editors_track_trackitem_motorsport_arena_oschersleben_description,Oschersleben 赛道起伏不大，却很考验车手，比赛也常常惊险刺激。第一弯向左，紧接着就是一个 180 度的长弯，车手在这里常常险些相撞，有时甚至会发生擦碰。通过狭窄的减速弯时则要果断进攻。
 $simbridge_source_editors_track_trackitem_brands_hatch_description,Brands Hatch赛道拥有极富戏剧性的弯角、坡道、落差和倾斜路面，是对车手技术的严峻考验。尤其是Paddock Hill Bend那个看不见入口的盲弯，至今仍是世界赛车运动中最经典的考验之一，从不缺少戏剧与激情。
-$simbridge_source_editors_track_trackitem_norisring_description,这条著名的街道赛道紧凑、毫不妥协，布局看似简单，实则难以驾驭。护墙始终近在咫尺，1号发夹弯前的疯狂刹车能成就你的比赛，也能毁掉它。乐趣十足！
-$simbridge_source_editors_track_trackitem_eurospeedway_lausitz_description,Lausitzring地势平坦、抓地力出色，总在诱惑你过早踩下全油门。但想做出好圈速，你必须在场内路段保持顺畅、避免失误。1号发夹弯的高路肩要温柔对待，否则圈速就要遭殃。
-$simbridge_source_editors_track_trackitem_moscow_raceway_description,"Moscow Raceway是俄罗斯第一条为承办国际赛车赛事而建的赛道。赛道布局短小且技术性强，但长直道正是为尾流和晚刹车超车准备的。
-在你摸清那些盲弯之前，别想在这里跑出速度。"
-$simbridge_source_editors_track_trackitem_red_bull_ring_spielberg_description,Red Bull Ring是传奇赛道Österreichring的现代重生，既复活了那些耳熟能详的弯角，又为一整圈挑战增添了几分新意。紧凑的弯角加上重刹车，造就了绝佳的超车机会。
+$simbridge_source_editors_track_trackitem_norisring_description,这条著名的街道赛道短而紧凑，容错空间很小。布局看似简单，真正跑好却并不容易。护墙始终近在咫尺，第一个发夹弯前的重刹就可能决定比赛成败。跑起来相当过瘾！
+$simbridge_source_editors_track_trackitem_eurospeedway_lausitz_description,Lausitzring 赛道路面平坦、抓地力出色，很容易让你在还没摸清赛道时就开得过快。想跑出好圈速，内场路段的驾驶就得平顺，不能失误。过第一个发夹弯时别过度压上高路肩，否则会损失时间。
+$simbridge_source_editors_track_trackitem_moscow_raceway_description,"Moscow Raceway 是俄罗斯首条为承办国际赛车赛事而建的赛道。赛道短而考验技术，长长的后直道则很适合利用尾流、推迟刹车点来超车。
+想在这里跑得快，得先摸清那些盲弯。"
+$simbridge_source_editors_track_trackitem_red_bull_ring_spielberg_description,Red Bull Ring 由传奇赛道 Österreichring 现代化改建而来。它保留了许多经典弯角，也为跑完一圈增添了新的挑战。急弯前的重刹区是超车的好机会。
 $Race_Winner,获胜者
 $InGame_DTMHud_Overlay_Race,正赛
 $Menu_Hud_Did_not_finish,未完赛
@@ -2915,14 +2915,14 @@ $TimingScreen_GridHeader_Status_Text,状态
 $TimingScreen_GridHeader_Car_Text,车辆
 $TimingScreen_GridHeader_NumberOfLaps_Text,圈数
 $TimingScreen_GridHeader_LapTime_Text,圈速
-$TimingScreen_GridHeader_SplitTime_Text,分段
+$TimingScreen_GridHeader_SplitTime_Text,分段计时
 $TimingScreen_GridHeader_Sector1_Text,计时段 1
 $TimingScreen_GridHeader_Sector2_Text,计时段 2
 $TimingScreen_GridHeader_Sector3_Text,计时段 3
-$TimingScreen_GridHeader_BestSector1_Text,最佳计时段 1
-$TimingScreen_GridHeader_BestSector2_Text,最佳计时段 2
-$TimingScreen_GridHeader_BestSector3_Text,最佳计时段 3
-$TimingScreen_GridHeader_PhantomLap_Text,绝对最快圈
+$TimingScreen_GridHeader_BestSector1_Text,第 1 段最佳用时
+$TimingScreen_GridHeader_BestSector2_Text,第 2 段最佳用时
+$TimingScreen_GridHeader_BestSector3_Text,第 3 段最佳用时
+$TimingScreen_GridHeader_PhantomLap_Text,理论最快圈
 $TimingScreen_Legend_OnTrack_Text,在赛道上
 $TimingScreen_Legend_InPit_Text,在维修区
 $TimingScreen_Legend_Out_Text,未完赛
@@ -2941,7 +2941,7 @@ $InGame_GarageScreen_WheelButton_SessionInfo_Notes,查看当前场次信息
 $Outlap,出场圈
 $Outlap_capitalized,出场圈
 $Invalid_Lap_Time_capitalized,无效圈速
-$New_Fastest_Lap_capitalized,新最快圈
+$New_Fastest_Lap_capitalized,刷新最快圈
 $Finish_capitalized,完赛
 $Race_Laps_capitalized,比赛圈数
 $Race_Time_capitalized,比赛时间
@@ -2963,20 +2963,20 @@ $SessionInfoScreen_Weather_Text,天气
 $SessionInfoScreen_Forecast_Text,天气预报
 $TimingScreen_SmallHeaderLeft_Text,圈
 $Refresh,刷新
-$RefreshNotes,刷新多人房间
+$RefreshNotes,刷新多人大厅
 $Back_capitalized,返回
 $simbridge_source_editors_track_trackitem_2557_description,Hockenheimring于2001年重新设计，新布局对驾驶精度要求极高，尤其是Motodrom体育场弯群中的连续组合弯。最后一圈，通往紧凑发夹弯的刹车区就是你孤注一掷的地方。
 $simbridge_source_editors_track_trackitem_2475_description,紧邻著名的Nordschleife，却带来截然不同的挑战，这是一条一流的赛道。出发后的第一个弯就是发夹弯，此后挑战接连不断，直到驶上后直道。单圈之内有多次超车机会，很适合喜欢缠斗的车手。
 $simbridge_source_editors_track_trackitem_2453_description,Circuit Zandvoort是位于荷兰的老派赛道，就坐落在海岸线旁的沙丘之间。这条4.3 km长的赛道既有高速大弧线弯，也有紧凑发夹弯，超车机会十分丰富。它是真正的挑战，车手们对它钟爱有加。
 $You_Won_capitalized,你赢了
 $Final_Championship_Standings_capitalized,锦标赛最终排名
-$IN,进站
+$IN,晋级
 $DriverAndLapTimeInformation,车手与圈速信息
 $Lock_capitalized,锁定
 $Minimize_capitalized,最小化
 $Snapshot_capitalized,截图
 $Pos_capitalized,名次
-$InGame_Shared_WheelGreenButton_Race_Text,比赛
+$InGame_Shared_WheelGreenButton_Race_Text,开始比赛
 $Exit_capitalized_To_Garage,退出
 $TimingScreen_LapsRemainingTF_Text,剩余<br/> 圈数
 $InGame_SessionTimeRemaining_Text,场次剩余时间
@@ -3010,7 +3010,7 @@ $Portal_Country_Options_SelectCountry,- 选择国家 -
 $Portal_Sidebar_Back_goBackToNewsFeed,&laquo; 返回新闻动态
 $Portal_Layout_aDisplayErrorOccurred,显示出错。
 $Portal_Widget_Abort,中止
-$Portal_User_Tab_Contacts_AcceptUser,接受用户
+$Portal_User_Tab_Contacts_AcceptUser,接受申请
 $Portal_User_Listing_Entry_Accept,接受
 $Portal_User_Controls_AccountManagement,账户管理
 $Portal_Global_AccountSettings,账户设置
@@ -3036,7 +3036,7 @@ $Portal_Store_Item_Buy,购买%s
 $Portal_Store_Item_BuyFor,以%s购买
 $Portal_Store_Item_BuyItFor,以%m %s购买
 $Portal_Store_Item_BuyItForSubItem,以%s %s购买
-$Portal_Store_Item_BuySkinFor,购买%s的涂装
+$Portal_Store_Item_BuySkinFor,以%s购买涂装
 $Portal_Store_Item_UseInCompetition,在“%s”赛事中免费试用
 $Portal_Global_Cancel,取消
 $Portal_Store_Item_BuyingSkinAllowPersonalizeCarForRacing,购买替换涂装，彰显你的风格。
@@ -3055,7 +3055,7 @@ $Portal_User_ChangeYourHeader,更改你的横幅
 $Portal_Widget_Changelog_Changelog,更新日志
 $Portal_Table_Listing_Entry_CheckOutItem,查看%s
 $Portal_Social_Prompt_CheckDisableSocialSharePopup,勾选后，社交分享弹窗将隐藏7天。<br>你仍可点击图片旁的服务<br>图标来分享图片。
-$Portal_User_CheckoutInTheStore,在商店结算%s
+$Portal_User_CheckoutInTheStore,在商店中查看%s
 $Portal_Image_Editor_ChooseImageAndThenDragItAround,选择图片
 $Portal_Image_Editor_ChooseImageSize,选择图片（%s）
 $Portal_Chat_ClickToAddFriend,点击添加好友
@@ -3099,7 +3099,7 @@ $Portal_Modal_Moderation_Content_DescribeYourIssue,描述你的问题
 $Portal_User_Tab_Contacts_DoYouWantToAcceptThisUser,接受此好友请求？
 $Portal_Team_DoYouWantToLeaveThisTeam,要退出此车队吗？
 $Portal_Team_DoYouWantToMakeThisYourPrimaryTeam,要将此车队设为主车队吗？
-$Portal_User_Tab_Contacts_DoYouWantToRejectThisUser,要拒绝此用户吗？
+$Portal_User_Tab_Contacts_DoYouWantToRejectThisUser,要拒绝该用户的申请吗？
 $Portal_User_Tab_Screenshots_DoYouWantToRemoveThisScreenshot,要删除这张截图吗？
 $Portal_User_Tab_Contacts_DoYouWantToRemoveThisUser,要移除此用户吗？
 $Portal_User_Tab_Videos_DoYouWantToRemoveThisVideo,要删除此视频吗？
@@ -3120,7 +3120,7 @@ $Portal_Global_Email,电子邮件
 $Portal_User_Tab_Videos_EnterYoutubeUrlToAddVideo,输入YouTube网址以添加视频
 $Portal_Global_EnterPassword,输入密码
 $Portal_Missing_Information_EnterEmailedActivationCode,输入邮件中的激活码
-$Portal_Index_EnterYourEmail,输入你的电子邮件
+$Portal_Index_EnterYourEmail,输入你的邮箱地址
 $Portal_User_Tab_Extended_Statistics_Help_ExtendedStatistics,扩展统计
 $Portal_User_Tab_Trophies_ExpandAll,全部展开
 $Portal_Store_Item_ExtraSkins,附加涂装
@@ -3151,7 +3151,7 @@ $Portal_Competitions_GoToLeaderboardPage,排行榜
 $Portal_Widget_Leaderboard_Content_GoToLeaderboardPageNumber,跳转到排行榜第%s页
 $Portal_User_Controls_GroupAffiliationManagement,群组归属管理
 $Portal_Leaderboard_Listing_GoToMyPosition,跳转到我的名次
-$Portal_User_Tab_Trophies_HideTheOnesYouDoNotHave,隐藏未获得的
+$Portal_User_Tab_Trophies_HideTheOnesYouDoNotHave,隐藏未获得的奖杯
 $Portal_Team_HeaderWasChanged,横幅已更改
 $Portal_User_Tab_Screenshots_Help_HoveringScreenshotInGalleryDisplaysTools,将鼠标悬停在图库中的截图上即可显示截图工具。
 $Portal_Dashboard_HideWidgets,隐藏小组件
@@ -3225,13 +3225,13 @@ $Portal_Chat_OutstandingFriendRequests,待处理的好友请求
 $Portal_Widget_Settings_ParentWidgetSection,父级小组件区域
 $Portal_User_Tab_Extended_Statistics_Help_Overview,概览
 $Portal_User_Tab_Extended_Statistics_OverallStatistics,总体统计
-$Portal_Leaderboard_Sidebar_Participate,发起排行榜挑战
+$Portal_Leaderboard_Sidebar_Participate,开始排行榜挑战
 $Portal_Chat_Partner,合作伙伴
 $Portal_Global_Password,密码
-$Portal_Leaderboard_Sidebar_ParticipateEvent,发起活动
+$Portal_Leaderboard_Sidebar_ParticipateEvent,参加赛事
 $Portal_User_Tab_Contacts_PendingFriendRequests,待处理好友请求
 $Portal_Widget_Photo_Feed_PhotoFeed,照片动态
-$Portal_User_Tab_Contacts_PendingMemberRequests,待处理成员请求
+$Portal_User_Tab_Contacts_PendingMemberRequests,待处理的入队申请
 $Portal_Account_Settings_PhoneNr,电话号码
 $Portal_Chat_PitStop,进站
 $Portal_Global_PlayingOn,正在游玩
@@ -3251,7 +3251,7 @@ $Portal_Frontpage_Carousel_Register,立即注册！
 $Portal_Index_RegisterAnAccount,注册账户
 $Portal_Index_RegisterYourAccount,注册你的账户
 $Portal_User_Listing_Entry_Reject,拒绝
-$Portal_User_Tab_Contacts_RejectUser,拒绝用户
+$Portal_User_Tab_Contacts_RejectUser,拒绝申请
 $Portal_Team_RelatedTeams,相关车队
 $Portal_User_Tab_Remove,移除
 $Portal_User_Listing_Entry_RemoveMember,移除成员
@@ -3277,7 +3277,7 @@ $Portal_Account_Settings_SavingChanges,正在保存更改…
 $Portal_Global_Screenshots,截图
 $Portal_User_Tab_Contacts_Help_Search,搜索
 $Portal_Site_Nav_SearchForItems,搜索用户 / 车辆 / 赛道 / 合作伙伴
-$Portal_User_Tab_Contacts_Help_RequestFriendshipOnDriverProfile,在任意车手资料页选择“申请好友”，即可将该车手添加为好友。
+$Portal_User_Tab_Contacts_Help_RequestFriendshipOnDriverProfile,在任意车手的资料页选择“发送好友请求”，即可向对方发出好友申请。
 $Portal_User_Settings_SelectMonth,选择月份
 $Portal_User_Settings_SelectDay,选择日期
 $Portal_User_Settings_SelectYear,选择年份
@@ -3287,7 +3287,7 @@ $Portal_Index_SendingYouAMail,正在向你发送邮件…
 $Portal_Global_ServerInformation,服务器信息
 $Portal_User_Tab_Teams_SetAsYourPrimaryTeam,将%s设为主车队
 $Portal_Global_SetAsPrimaryTeam,设为主车队
-$Portal_Widget_Leaderboard_Content_SetANewTime,设置新成绩%s
+$Portal_Widget_Leaderboard_Content_SetANewTime,跑出新圈速（%s）
 $Portal_Team_SetTeamHeaderAsPersonalHeader,将车队横幅设为个人横幅
 $Portal_User_Tab_Share,分享
 $Portal_Social_ShareTo,将%s分享到%s
@@ -3299,12 +3299,12 @@ $Portal_Social_Prompt_ShareToPintrest,分享到Pinterest
 $Portal_User_Tab_Videos_Help_ShareVideosByPastingYoutubeVideoLinkInField,在上方栏中粘贴YouTube视频链接，即可分享展现你RaceRoom竞速经历的视频。
 $Portal_Social_Prompt_ShareYourCreation,与世界分享你的作品
 $Portal_User_Tab_Screenshots_Help_ShareScreenshotsUsingSharePage,使用分享页面分享你的个性化截图，访问方便，操作简单。
-$Portal_User_Tab_Trophies_ShowTheOnesYouDoNotHaveCount,显示未获得的（%s）
+$Portal_User_Tab_Trophies_ShowTheOnesYouDoNotHaveCount,显示未获得的奖杯（%s）
 $Portal_Site_Nav_Wallet_ShowTransactionHistory,查看交易记录
 $Portal_Dashboard_ShowWidgets,显示小组件
 $Portal_Index_SignInWithYourEmail,使用电子邮件登录
 $Portal_Chat_StarterWalkthrough,新手引导
-$Portal_User_Tab_Extended_Statistics_Help_StatisticsRecordedEveryCarAndTrackYouDrive,系统会记录你驾驶的每辆车和每条赛道的统计数据，从你第一个被记录的圈开始。
+$Portal_User_Tab_Extended_Statistics_Help_StatisticsRecordedEveryCarAndTrackYouDrive,从你首次留下单圈成绩起，系统会统计你驾驶过的每辆车和跑过的每条赛道的数据。
 $Portal_User_StillToBeDecided,待定
 $Portal_Leaderboard_Subscribe,订阅
 $Portal_User_Tab_Contacts_Subscribers,订阅者
@@ -3315,20 +3315,20 @@ $Portal_Global_Brand,合作伙伴
 $Portal_Create_Team_TeamCreated,车队已创建！
 $Portal_Leaderboard_Sidebar_TeamMembersThatHaveEnteredCount,已参加的车队成员（%s）
 $Portal_Create_Team_TeamName,车队名称
-$Portal_Team_TeamRequestHasBeenSent,车队请求已发送
-$Portal_Team_TeamRequestFailed,车队请求发送失败
+$Portal_Team_TeamRequestHasBeenSent,入队申请已发送
+$Portal_Team_TeamRequestFailed,入队申请发送失败
 $Portal_Team_TeamWasReported,车队已被举报
 $Portal_User_Tab_Teams_Help_Teams,车队
 $Portal_Purchase_Verification_ThanksForYourPurchase,感谢你的购买！
 $Portal_Registration_Complete_ThankYouForRegistering,感谢注册！
 $Portal_Modal_Upgrade_Browser_OutOfDateBrowserExplanation,你使用的浏览器已过时，存在已知的安全漏洞和缺陷，功能也受限。必须升级后才能继续。
-$Portal_User_Tab_Extended_Statistics_Help_ExtendedStatisticsPopulatesOnActionHelp,完成首次竞速体验后，扩展统计标签页就会开始填充信息。
+$Portal_User_Tab_Extended_Statistics_Help_ExtendedStatisticsPopulatesOnActionHelp,完成首次驾驶后，“扩展统计”页就会开始显示数据。
 $Portal_Modal_Moderation_Content_TeamsBanner,车队横幅
 $Portal_User_Tab_Screenshots_ScreenshotWasRemoved,截图已删除
 $Portal_Modal_Moderation_Content_TeamsScreenshots,车队的截图
 $Portal_Modal_Moderation_Content_TeamsVideos,车队的视频
-$Portal_User_Tab_Contacts_UserWasAccepted,已接受该用户
-$Portal_User_Tab_Contacts_UserWasRejected,已拒绝该用户
+$Portal_User_Tab_Contacts_UserWasAccepted,已接受该用户的申请
+$Portal_User_Tab_Contacts_UserWasRejected,已拒绝该用户的申请
 $Portal_User_Tab_Contacts_UserWasRemoved,该用户已被移除
 $Portal_Modal_Moderation_Content_UsersAvatar,该用户的头像
 $Portal_Modal_Moderation_Content_UsersScreenshots,该用户的截图
@@ -3389,7 +3389,7 @@ $Portal_Dashboard_WidgetWasAddedToYourDashboard,小组件已添加到你的仪�
 $Portal_Dashboard_WidgetWasMoved,小组件已移动
 $Portal_Modal_Unsupported_Os_WindowsVersionOrLater,Windows Vista或更高版本。
 $Portal_Prompt_Yes,是
-$Portal_Verification_Options_KeepMeInformed,是，请向我通知新的可下载内容和功能更新。
+$Portal_Verification_Options_KeepMeInformed,是，有新的可下载内容或功能更新时请通知我。
 $Portal_Image_Editor_YouCanAlsoDragAndDrop,或将图片从桌面拖放至此
 $Portal_Dashboard_YouCanNotRemoveAllSections,不能移除所有小组件区域
 $Portal_Dashboard_YouCanNotRemoveAllColumns,不能移除区域内的所有列
@@ -3421,13 +3421,13 @@ $Portal_Global_Minute,分
 $Portal_Global_Minutes,分
 $Portal_Store_Item_Mood,氛围
 $Portal_Store_Item_Package,组合包
-$Portal_Store_Item_Pack,包
+$Portal_Store_Item_Pack,组合包
 $Portal_Global_Screenshot,截图
 $Portal_Competitions_Second,秒
 $Portal_Team_Team,车队
 $Portal_Competitions_Seconds,秒
 $Portal_Store_Item_Track,赛道
-$Portal_Transfer_Manager_Transfers,转会
+$Portal_Transfer_Manager_Transfers,传输任务
 $Portal_Mandatory_Info_RaceroomEntertainmentAgAllRightsReserved,© RaceRoom Entertainment AG。保留所有权利。
 $Portal_Competitions_Week,周
 $Portal_Competitions_Weeks,周
@@ -3450,7 +3450,7 @@ $Portal_Modal_Missing_Steam_Overlay_YouNeedToActivateSteamOverlayToBuyVrp,"要�
 $Portal_Global_PurchaseSuccessful,购买成功
 $Portal_Index_CookieInformation,我们的网站使用Cookie来提供更好的用户体验并处理订单。如果你对此满意，请继续正常使用本网站，
 $Portal_Index_CookieInformationLink,或了解如何管理Cookie。
-$Portal_Leaderboard_Sidebar_EnableQuickJoinByAddingCar,在筛选器中选择车辆即可启用此快速加入
+$Portal_Leaderboard_Sidebar_EnableQuickJoinByAddingCar,请先在筛选条件中选择车辆，才能快速加入。
 $Portal_Modal_Cookie_Info_InformationAboutCookies,关于Cookie的信息
 $Portal_Company_CheckOutCarInStore,在商店中查看%s
 $Portal_Global_SomethingWentWrongWithServer,我们的服务器出现问题，请重试。
@@ -3482,7 +3482,7 @@ $Portal_Message_ClickAnyKeyToContinue,按任意键继续
 $Portal_Global_Yes,是
 $Portal_Global_No,否
 $Portal_Leaderboard_Sidebar_Summary,摘要信息
-$Portal_Leaderboard_Listing_JumpToMyPosition,跳转到我的位置
+$Portal_Leaderboard_Listing_JumpToMyPosition,跳转到我的名次
 $Portal_Leaderboard_Listing_FilterByDriverName,按车手姓名筛选
 $Portal_Leaderboard_Sidebar_ResetFilters,重置筛选
 $Portal_Leaderboard_Listing_JumpToNr,跳转到#
@@ -3491,7 +3491,7 @@ $Portal_global_yes,是
 $Portal_global_no,否
 $Portal_Index_NewsletterSubscriber,订阅新闻邮件
 $Portal_User_LeaderboardListingsDifficulty,难度等级
-$Portal_Leaderboard_PositionBasedOnUnfilteredLeaderboard,全球未筛选名次
+$Portal_Leaderboard_PositionBasedOnUnfilteredLeaderboard,全球排名（未筛选）
 $Portal_Modal_Missing_Steam_Overlay_whyChangeCurrencyTitle,货币
 $Portal_Site_Nav_Wallet_changeCurrency,更改货币
 $Portal_Modal_Missing_Steam_Overlay_whyChangeCurrencyExplanation,"此处选择的货币必须与你的Steam钱包账户使用的货币类型一致。
@@ -3531,8 +3531,8 @@ $Portal_NewsFeed_AddedNewVideo,%s发布了新视频
 $Portal_NewsFeed_PurchasedContent,%s购买了%s
 $Portal_User_Info_MostUsedTrack,最常用赛道
 $Portal_NewsFeed_seeMoreVideos,查看更多视频
-$Portal_Site_Nav_Wallet_RedeemCode,兑换码
-$Portal_Modal_RedeemCode_RedeemCode,兑换码
+$Portal_Site_Nav_Wallet_RedeemCode,使用兑换码
+$Portal_Modal_RedeemCode_RedeemCode,使用兑换码
 $Portal_Modal_RedeemCode_AccessYourTransactionHistory,通过vRP菜单选项访问交易记录，查看已兑换内容的详情。
 $Portal_Modal_RedeemCode_PleaseEnterTheCodeYouWishToRedeem,输入兑换码
 $Portal_Experience_On,开
@@ -3570,7 +3570,7 @@ $Portal_Store_Redeem_ClickForMoreInformation,显示更多信息
 $Portal_Store_Redeem_SuccessfullyAquired,你已解锁“%s”
 $Portal_User_FavoriteCars,喜爱的赛车
 $Portal_User_FavoriteTracks,喜爱的赛道
-$Portal_Index_RedeemCode,兑换码
+$Portal_Index_RedeemCode,使用兑换码
 $Portal_StoreItem_Manufacturers,厂商
 $Portal_Store_Item_clickToSeeManufacturersTeam,点击查看%s的车队
 $Portal_Index_RedeemCodeHelp,此字段为选填
@@ -3582,7 +3582,7 @@ $Portal_Frontpage_OnlineStoreBuildTheGameOfYourDreams,在线商店——打造�
 $Portal_Frontpage_LicensedContentParagraph,赛车、赛道等授权内容以及游戏模式和功能均可在在线商店中购买，让你打造梦想中的游戏。
 $Portal_Frontpage_Previous,上一个
 $Portal_Frontpage_SocialGamingMetGreetCompete,社交游戏——相遇、交流、竞技
-$Portal_Frontpage_TheGameIncludesFree,游戏包含五辆免费赛车和三条精细建模的赛道，并免费提供三种驾驶模式以及在线比赛和挑战。
+$Portal_Frontpage_TheGameIncludesFree,游戏内含五辆免费赛车和三条精细建模的赛道，还免费提供三种驾驶模型以及在线比赛和挑战。
 $Portal_Frontpage_FreeToRaceJoinUsToday,FREE2RACE——今天就加入我们
 $Portal_Modal_ExperienceSelector_Back,返回
 $Portal_Modal_ExperienceSelector_Cancel,取消
@@ -3609,16 +3609,16 @@ $Portal_Activation_Complete_FinishSteps,"启动DTM Experience，使用邮箱地�
 $Portal_Activation_Complete_ThankYouForActivating,谢谢！你的账户已激活。
 $Portal_Global_Random,随机
 $Car,车辆
-$Menu_PurchasePopup_BuyDtmRedeemCode_Text,购买代码
-$Menu_PurchasePopup_RedeemDtmRedeemCode_Text,购买代码
-$simbridge_source_editors_car_2409_2660_description,这是Ford GT GT1的轻度降功率版本，但它本身就是一位组别冠军。复古的车身线条致敬1960年代标志性的Ford GT40，再加上一台出色的V8发动机，让它天生就是经典。
+$Menu_PurchasePopup_BuyDtmRedeemCode_Text,购买兑换码
+$Menu_PurchasePopup_RedeemDtmRedeemCode_Text,购买兑换码
+$simbridge_source_editors_car_2409_2660_description,这是Ford GT GT1的轻度降功率版本，但它也凭自身实力赢得过组别冠军。复古的车身线条致敬1960年代标志性的Ford GT40，再加上一台出色的V8发动机，让它天生就是经典。
 $ShowHudOverlayToggle,游戏内叠加层
 $ShowHudOverlayToggle_Note,设置驾驶时 HUD 上显示叠加层的数量
 $simbridge_source_editors_car_caritem_1738_2664_description,"这台紧凑的敞篷跑车在2012赛季加入ADAC GT Masters，一出场便成为强有力的竞争者。V8发动机最高转速可达9,000rpm，扭矩曲线漂亮，性能表现同样出色。"
 $simbridge_source_editors_car_caritem_1738_2665_description,"这台紧凑的敞篷跑车在2012赛季加入ADAC GT Masters，一出场便成为强有力的竞争者。V8发动机最高转速可达9,000rpm，扭矩曲线漂亮，性能表现同样出色。"
 $simbridge_source_editors_car_caritem_1738_2667_description,"这台紧凑的敞篷跑车在2012赛季加入ADAC GT Masters，一出场便成为强有力的竞争者。V8发动机最高转速可达9,000rpm，扭矩曲线漂亮，性能表现同样出色。"
 $simbridge_source_editors_car_caritem_2037_2668_description,Audi R8 LMS ULTRA是ADAC GT Masters历史上最成功超级跑车的继任者。它速度快、可靠，也深受车手喜爱，是赛车工程的一个绝佳范例，始终具备夺冠潜力。
-$simbridge_source_editors_car_caritem_2338_2670_description,在欧洲GT赛场上，Camaro被视为一位“狂野新来者”，凶悍的外表正好衬托出那台蛮横发动机的性能与惊人的制动力。它是一头大胆的野兽，走到哪里都是焦点。
+$simbridge_source_editors_car_caritem_2338_2670_description,Camaro 初登欧洲 GT 赛场就以狂野著称。凶悍的外形与强劲的发动机和惊人的制动力相得益彰。这台猛兽气势十足，走到哪里都是焦点。
 $simbridge_source_editors_car_2611_2672_description,由Callaway Competition开发的Corvette从ADAC GT Masters创办之初便参与其中，每个赛季都在持续进化。极具竞争力的Z06.R为Corvette车迷立下新的标杆，登上领奖台对它而言并非难事。
 $simbridge_source_editors_car_2611_2673_description,由Callaway Competition开发的Corvette从ADAC GT Masters创办之初便参与其中，每个赛季都在持续进化。极具竞争力的Z06.R为Corvette车迷立下新的标杆，登上领奖台对它而言并非难事。
 $simbridge_source_editors_car_2611_2674_description,由Callaway Competition开发的Corvette从ADAC GT Masters创办之初便参与其中，每个赛季都在持续进化。极具竞争力的Z06.R为Corvette车迷立下新的标杆，登上领奖台对它而言并非难事。
@@ -3626,7 +3626,7 @@ $simbridge_source_editors_car_2611_2675_description,由Callaway Competition开�
 $CarSelection,选择车辆
 $CarSelection_Notes,选择你的赛车
 $ErrorMessageDefault,出错了。
-$ErrorMessageDtmUnusable,该体验不可用。<br><br>如果你尚未兑换代码，请<u><a href='http://game.raceroom.com/store/?redeem=true'>点击此处</a></u>。
+$ErrorMessageDtmUnusable,该体验暂不可用。<br><br>如果你还没有使用兑换码，请<u><a href='http://game.raceroom.com/store/?redeem=true'>点击此处</a></u>。
 $ErrorMessageInternetConnectionError,网络连接出现问题。
 $ErrorContactSupport,如需了解状态更新和获取支持，请加入我们的 Discord 社区。
 $MilkyWay_Error_UserNameOrPasswordIncorrect,用户名或密码错误
@@ -3650,8 +3650,8 @@ $RearviewMirrorQualityNotes,"##后视镜质量：
 $ShaderQuality,着色器质量
 $ShaderQualityNotes,设置着色器质量
 $SteplessTraction,牵引力控制预设
-$simbridge_source_editors_car_1811_2697_description,Nissan是GT Masters中唯一的日本品牌，GT-R在赛道上自然不缺车迷。GT-R GT3搭载Nissan久经考验、爆发力十足且极为可靠的3.8 V6双涡轮增压发动机。这是一道来自东方的高科技闪电。
-$simbridge_source_editors_car_1811_2698_description,Nissan是GT Masters中唯一的日本品牌，GT-R在赛道上自然不缺车迷。GT-R GT3搭载Nissan久经考验、爆发力十足且极为可靠的3.8 V6双涡轮增压发动机。这是一道来自东方的高科技闪电。
+$simbridge_source_editors_car_1811_2697_description,Nissan 是 GT Masters 中唯一的日本品牌，驾驶 GT-R 参赛自然少不了车迷为你加油。GT-R GT3 搭载 Nissan 久经考验的 3.8 升 V6 双涡轮增压发动机，爆发力十足，可靠性也极高。它就像一道来自东方的高科技闪电。
+$simbridge_source_editors_car_1811_2698_description,Nissan 是 GT Masters 中唯一的日本品牌，驾驶 GT-R 参赛自然少不了车迷为你加油。GT-R GT3 搭载 Nissan 久经考验的 3.8 升 V6 双涡轮增压发动机，爆发力十足，可靠性也极高。它就像一道来自东方的高科技闪电。
 $simbridge_source_editors_car_2037_2702_description,Audi R8 LMS ULTRA是ADAC GT Masters历史上最成功超级跑车的继任者。它速度快、可靠，也深受车手喜爱，是赛车工程的一个绝佳范例，始终具备夺冠潜力。
 $simbridge_source_editors_car_2705_description,依照FIA Super 2000规格打造的BMW E90 320 TC，是WTCC中唯一的后驱赛车。得益于BMW深厚的赛车传统，这辆车对喜欢让车尾轻轻甩起来的车手来说，有着别样的魅力。
 $simbridge_source_editors_car_2705_2707_description,依照FIA Super 2000规格打造的BMW E90 320 TC，是WTCC中唯一的后驱赛车。得益于BMW深厚的赛车传统，这辆车对喜欢让车尾轻轻甩起来的车手来说，有着别样的魅力。
@@ -3695,14 +3695,14 @@ $UI_mediaHub_navigation,导航
 $UI_mediaHubEntryMetaDataBox_information,信息
 $BrakeMarkers,弯道标记
 $BrakeMarkersNotes,开启/关闭赛道上的弯道标记
-$simbridge_source_editors_car_2849_description,夸张的碳纤维车身配上巨大的尾翼，包裹着高科技底盘和一台输出600+ HP的发动机。这辆Carlsson是为单一目标专门打造的工具：冲上山巅，而且是第一个！
-$simbridge_source_editors_car_2849_2851_description,夸张的碳纤维车身配上巨大的尾翼，包裹着高科技底盘和一台输出600+ HP的发动机。这辆Carlsson是为单一目标专门打造的工具：冲上山巅，而且是第一个！
+$simbridge_source_editors_car_2849_description,造型夸张的碳纤维车身配有巨大的尾翼，车身之下是高科技底盘和一台输出 600+ HP 的发动机。这辆 Carlsson 专为爬山赛打造，目标只有一个——第一个冲上山顶！
+$simbridge_source_editors_car_2849_2851_description,造型夸张的碳纤维车身配有巨大的尾翼，车身之下是高科技底盘和一台输出 600+ HP 的发动机。这辆 Carlsson 专为爬山赛打造，目标只有一个——第一个冲上山顶！
 $InGame_GarageScreen_WheelButton_ChatVote_Text,聊天
 $InGame_GarageScreen_WheelButton_ChatVote_Notes,聊天投票
 $InGame_Shared_MultiplayerGameType,多人模式
 $simbridge_source_editors_car_2859_description,Fabcar 935由Bob Akin于1983年委托打造。它被定位为“最后一台935”，因此研发重点放在可靠性和减重上。Fabcar的Dave Klym成功实现了这一目标，大幅削减了车重；经过短暂测试后，Fabcar 935便投身众多耐力赛事。
 $simbridge_dtm_experience_description_portal,加入全球最具实力的房车系列赛——DTM锦标赛。收录2013赛季全部真实车队、车手与赛道。畅玩单人比赛、赛道测试与排行榜挑战。
-$simbridge_source_editors_car_2868_description,Nissan 300ZX Z32剪影赛车在80年代末征战北美IMSA GTO，既赚足眼球，也赢下比赛。钢管空间框架底盘、双叉臂悬架、700+ bhp的动力、出色的操控，再加上震撼的宽体姿态。对一台传奇赛车，你还能要求什么。
+$simbridge_source_editors_car_2868_description,Nissan 300ZX Z32剪影赛车在80年代末征战北美IMSA GTO，既赚足眼球，也赢下比赛。钢管空间框架底盘、双叉臂悬架、700+ bhp的动力、出色的操控，再加上震撼的宽体姿态。对一台传奇赛车，你还能要求什么？
 $simbridge_source_editors_car_2333_2872_description,这台中置引擎原型车由5.0升Chevrolet V8发动机驱动。复合材质车身之下，是一台为让Corvette重返耐力赛最高峰而专门打造的高科技赛车。
 $simbridge_source_editors_car_2533_2874_description,自2011年首个赛季亮相以来，这台造型惊艳的鸥翼Mercedes便一直是ADAC GT Masters中最受欢迎的跑车之一。它看起来漂亮，听起来更动人，而且具备赢下比赛的实力。
 $simbridge_source_editors_car_2533_2875_description,自2011年首个赛季亮相以来，这台造型惊艳的鸥翼Mercedes便一直是ADAC GT Masters中最受欢迎的跑车之一。它看起来漂亮，听起来更动人，而且具备赢下比赛的实力。
@@ -3788,8 +3788,8 @@ $Portal_Modal_ExperienceSelector_Next,下一个
 $Portal_Modal_ExperienceSelector_Previous,上一个
 $simbridge_source_editors_car_2923_description,Audi R8 LMS ULTRA是ADAC GT Masters历史上最成功超级跑车的继任者。它速度快、可靠，也深受车手喜爱，是赛车工程的一个绝佳范例，始终具备夺冠潜力。
 $simbridge_source_editors_car_2924_description,"这台紧凑的敞篷跑车在2012赛季加入ADAC GT Masters，一出场便成为强有力的竞争者。V8发动机最高转速可达9,000rpm，扭矩曲线漂亮，性能表现同样出色。"
-$simbridge_source_editors_car_2925_description,在欧洲GT赛场上，Camaro被视为一位“狂野新来者”，凶悍的外表正好衬托出那台蛮横发动机的性能与惊人的制动力。它是一头大胆的野兽，走到哪里都是焦点。
-$simbridge_source_editors_car_2926_description,Nissan是GT Masters中唯一的日本品牌，GT-R在赛道上自然不缺车迷。GT-R GT3搭载Nissan久经考验、爆发力十足且极为可靠的3.8 V6双涡轮增压发动机。这是一道来自东方的高科技闪电。
+$simbridge_source_editors_car_2925_description,Camaro 初登欧洲 GT 赛场就以狂野著称。凶悍的外形与强劲的发动机和惊人的制动力相得益彰。这台猛兽气势十足，走到哪里都是焦点。
+$simbridge_source_editors_car_2926_description,Nissan 是 GT Masters 中唯一的日本品牌，驾驶 GT-R 参赛自然少不了车迷为你加油。GT-R GT3 搭载 Nissan 久经考验的 3.8 升 V6 双涡轮增压发动机，爆发力十足，可靠性也极高。它就像一道来自东方的高科技闪电。
 $simbridge_source_editors_car_2927_description,自2011年首个赛季亮相以来，这台造型惊艳的鸥翼Mercedes便一直是ADAC GT Masters中最受欢迎的跑车之一。它看起来漂亮，听起来更动人，而且具备赢下比赛的实力。
 $simbridge_source_editors_car_2333_2930_description,这台中置引擎原型车由5.0升Chevrolet V8发动机驱动。复合材质车身之下，是一台为让Corvette重返耐力赛最高峰而专门打造的高科技赛车。
 $simbridge_source_editors_car_2923_2939_description,Audi R8 LMS ULTRA是ADAC GT Masters历史上最成功超级跑车的继任者。它速度快、可靠，也深受车手喜爱，是赛车工程的一个绝佳范例，始终具备夺冠潜力。
@@ -3804,7 +3804,7 @@ $simbridge_source_editors_car_2846_3082_description,依照FIA Super 2000规格�
 $Status_DNF,未完赛
 $Status_DQ,取消资格
 $Status_Running,行驶中
-$Status_Pit,进站
+$Status_Pit,维修区内
 $Portal_NewsFeed_Entry_Friendship_UserFollowedUser,%s开始关注%s
 $Portal_Brands_ExplainComps_NeedToDownloadTheGame,还没有RaceRoom？
 $Portal_Brands_ExplainComps_YouAreAboutToDownloadR3eSoftware,你即将下载RaceRoom Racing Experience软件
@@ -3823,7 +3823,7 @@ $Menu_TrackTest_WheelButton_CarSelection_Notes,选择你的赛车
 $Menu_SingleRace_WheelButton_NumberOfOpponents,对手数量
 $Menu_SingleRace_WheelButton_NumberOfOpponents_Notes,最多可选择21名AI对手
 $Menu_SingleRace_WheelButton_GridPosition_Notes,选择你的发车位，或让游戏为你选择
-$Menu_SingleRace_WheelButton_GridPosition,发车格位置
+$Menu_SingleRace_WheelButton_GridPosition,发车位
 $Menu_SingleRace_WheelButton_Damage,损伤
 $Menu_SinglePlayer_TrackTest_TrackTestSelection_WheelButton_AIDrivers,AI车手
 $Portal_User_Developer,开发商
@@ -3853,24 +3853,24 @@ $simbridge_source_editors_car_2339_3287_description,造型前卫的中置引擎B
 $simbridge_source_editors_car_2339_3288_description,造型前卫的中置引擎BMW M1于1978年至1981年间手工打造，是为跑车赛事认证而生的特别版本。M1总共只生产了456台，是BMW最稀有的车型之一，但其设计又让它成为BMW史上最著名的车型之一。
 $simbridge_source_editors_car_2339_3289_description,造型前卫的中置引擎BMW M1于1978年至1981年间手工打造，是为跑车赛事认证而生的特别版本。M1总共只生产了456台，是BMW最稀有的车型之一，但其设计又让它成为BMW史上最著名的车型之一。
 $simbridge_source_editors_car_2339_3290_description,造型前卫的中置引擎BMW M1于1978年至1981年间手工打造，是为跑车赛事认证而生的特别版本。M1总共只生产了456台，是BMW最稀有的车型之一，但其设计又让它成为BMW史上最著名的车型之一。
-$simbridge_source_editors_car_252_3298_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3299_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3300_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3301_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3302_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3303_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3304_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3305_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3306_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3307_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3308_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3309_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3310_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3311_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3312_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3313_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3314_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
-$simbridge_source_editors_car_252_3315_description,Aquila CR1 Sports GT 是一台在丹麦打造的双座双门跑车，从设计之初就只为赛道赛事、赛道日和赛车学校服务。CR 概念车的目标很明确：造出一台老手和新手都能挑战、也都愿意挑战的车。
+$simbridge_source_editors_car_252_3298_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3299_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3300_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3301_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3302_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3303_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3304_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3305_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3306_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3307_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3308_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3309_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3310_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3311_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3312_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3313_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3314_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
+$simbridge_source_editors_car_252_3315_description,Aquila CR1 Sports GT 是一款在丹麦打造的双座双门跑车，专为比赛、赛道活动、赛道日和赛车学校设计。CR 的设计理念是让新手和经验丰富的车手都能感受到挑战。
 $MilkyWay_Error_UserIdAlreadyAssociated,用户 ID 已关联
 $simbridge_source_editors_car_1831_3321_description,SR9 生来就是为了征战世界各大著名赛道。它轻盈、直接、响应迅速。这一型号搭载 Judd V8 发动机，低转速下的爆发力比高转速取向的涡轮增压版本更胜一筹。
 $simbridge_source_editors_car_1831_3322_description,SR9 生来就是为了征战世界各大著名赛道。它轻盈、直接、响应迅速。这一型号搭载 Judd V8 发动机，低转速下的爆发力比高转速取向的涡轮增压版本更胜一筹。
@@ -3905,7 +3905,7 @@ $Menu_MainMenu_WheelButton_OnlineCompetitions_Notes,"与全球车手同场竞技
 仅限在线"
 $MP_Join_failed_no_response_from_server,服务器无响应
 $Portal_Store_Item_OriginalPrice,原价：%s
-$simbridge_source_editors_car_2409_description,这是Ford GT GT1的轻度降功率版本，但它本身就是一位组别冠军。复古的车身线条致敬1960年代标志性的Ford GT40，再加上一台出色的V8发动机，让它天生就是经典。
+$simbridge_source_editors_car_2409_description,这是Ford GT GT1的轻度降功率版本，但它也凭自身实力赢得过组别冠军。复古的车身线条致敬1960年代标志性的Ford GT40，再加上一台出色的V8发动机，让它天生就是经典。
 $Menu_MainMenu_WheelButton_LeaderboardChallange_DTM,排行榜挑战
 $Menu_MainMenu_WheelButton_LeaderboardChallange_DTM_Notes,"与全球车手比较圈速，并与真实DTM车手对决
 仅限在线"
@@ -3915,7 +3915,7 @@ $Menu_MainMenu_WheelButton_Championship_DTM_Notes,"体验完整的2013 DTM锦标
 $Portal_Multiplayer_MissingServers,我们似乎遇到了技术问题，请重试。
 $Menu_TrackTest_WheelButton_TrackSelection_DTM_Notes,从9条官方DTM赛道中选择一条
 $Practice_Session_Notes,比赛前先练习赛道。
-$Qualify_Session_Notes,通过排位赛争取发车格位置。开启此项时，将不使用发车格位置。
+$Qualify_Session_Notes,通过排位赛成绩决定发车位。开启后将无法手动选择发车位。
 $Flag_Sytem_Notes,开启旗语系统以启用比赛规则。
 $simbridge_source_editors_car_3380_description,"2014年的DTM中，空气动力学至关重要，因此Audi赛季前的重点就是优化整套空气动力学套件，并细化2014款R5的悬架。
 他们的DTM赛车如今在车头用上了量产车的蜂窝状格栅，还新增了为发动机和刹车导风的风道。"
@@ -3950,25 +3950,25 @@ $simbridge_source_editors_car_3380_3458_description,"2014年的DTM中，空气�
 $simbridge_source_editors_track_trackitem_3463_description,Zhuhai International Circuit建成于1996年，是中国第一条永久性公路赛道。这条4.3 km长、获FIA二级认证的赛道，出自设计Adelaide一级方程式赛道的团队之手，2004年又由Tilke GmbH进行了升级。14个弯角将高速大弧线弯与慢速发夹弯结合，超车机会相当丰富。这里曾举办FIA GT锦标赛、耐力世界锦标赛、A1 Grand Prix、GT Asia、亚洲勒芒系列赛与TCR Asia等众多赛事，堪称中国赛车运动的家园。
 $Portal_Store_Item_IncludedCars,包含车辆
 $simbridge_source_editors_car_2037_3467_description,Audi R8 LMS ULTRA是ADAC GT Masters历史上最成功超级跑车的继任者。它速度快、可靠，也深受车手喜爱，是赛车工程的一个绝佳范例，始终具备夺冠潜力。
-$Menu_Options_Keybinding_Cockpit_head_movement___increase,头部运动：增加
-$Menu_Options_Keybinding_Cockpit_head_movement___decrease,头部运动：减少
-$Cockpit_head_movement,头部移动
-$simbridge_source_editors_car_3479_description,与大多数参加DTM房车赛的赛车不同，C-Coupé搭载自然吸气发动机和2xDOHC凸轮轴。这款车型沿用自2013年，但工程师们进行了大量优化与改进，为Mercedes征战2014赛季铺路。
+$Menu_Options_Keybinding_Cockpit_head_movement___increase,增大头部晃动幅度
+$Menu_Options_Keybinding_Cockpit_head_movement___decrease,减小头部晃动幅度
+$Cockpit_head_movement,头部晃动幅度
+$simbridge_source_editors_car_3479_description,与大多数参加 DTM 房车赛的赛车不同，C-Coupé 搭载自然吸气发动机，采用两组双顶置凸轮轴（DOHC）。这款车型沿用自 2013 年，工程师为其做了大量优化和改进，力求让 Mercedes 在 2014 赛季取得佳绩。
 $simbridge_source_editors_car_3500_description,Audi R8 LMS ultra是2012年推出的Audi R8 LMS的后继车型。自2009年以来斩获无数胜利，R8是ADAC GT Masters中最成功的跑车之一。
 $simbridge_source_editors_car_3508_description,由Callaway Competition开发的Corvette Z06.R GT3自ADAC GT Masters创办起便出现在参赛名单中，这支总部位于Heilbronn的车队每个赛季都对它加以改进。
 $simbridge_source_editors_car_3516_description,水平对置6缸发动机全力嘶吼时那独特的声浪绝不会认错，RUF把这声音带进了RaceRoom。这是一款后置发动机车型，生来就是为了在赛道上称霸。别指望它有多少舒适性，换来的是出色的操控，以及在极限边缘依然良好的抓地力和可预见性。
-$simbridge_source_editors_car_3527_description,McLaren MP4-12C GT3由这支战绩辉煌的一级方程式车队打造，是现役GT3跑车中唯一采用碳纤维单体壳的车型。除Nissan外，McLaren也是唯一将涡轮增压技术用于V8发动机的厂商。
+$simbridge_source_editors_car_3527_description,McLaren MP4-12C GT3 由战绩辉煌的 McLaren 一级方程式车队打造，是当时唯一采用碳纤维单体壳的 GT3 跑车。除 Nissan 外，McLaren 是该组别唯一采用涡轮增压技术的厂商，12C GT3 的 V8 发动机就采用了这项技术。
 $StandaloneBuild_PlayerLastName,车迷
 $simbridge_source_editors_car_3530_description,BMW Z4 GT3是ADAC GT Masters中最轻的跑车之一。2013年，这台紧凑灵活的BMW首次登上Nürburgring 24小时耐力赛领奖台。
 $simbridge_source_editors_car_3534_description,这台美国血统的Chevrolet Camaro GT3由经验丰富的Reiter Engineering团队开发，为2014锦标赛赛季进行了多项改装。
 $gameplay_setting_cut_track_rules_standard,标准
 $gameplay_setting_cut_track_rules_dtm,通过维修区处罚
 $gameplay_setting_cut_track_rules_mp_arcade,关闭
-$gameplay_setting_cut_track_rules_mp_casual,减速
+$gameplay_setting_cut_track_rules_mp_casual,减速处罚
 $gameplay_setting_cut_track_rules_mp_expert,停走处罚
 $gameplay_setting_flag_system_all,全部
 $Cockpit_Head_Movement,座舱视角移动
-$simbridge_source_editors_car_3539_description,抢眼的Mercedes 190E EVO II DTM开起来和看起来一样出色。1992年，Klaus Ludwig驾驶这款车夺得年度冠军，Ellen Lohr则在她的190E方向盘后成为首位赢得DTM分站冠军的女性。
+$simbridge_source_editors_car_3539_description,抢眼的Mercedes 190E EVO II DTM开起来和看起来一样出色。1992年，Klaus Ludwig驾驶这款车夺得年度冠军，Ellen Lohr 则驾驶她的 190E，成为首位赢得 DTM 分站冠军的女车手。
 $Portal_Multiplayer_ServerInfo_CutRules,切弯处罚
 $simbridge_source_editors_car_3549_description,借着E30的成功与人气，BMW在1990年以M3 Sport Evolution把这代车型推向新高度。如今这些备受喜爱的车只剩下寥寥几台，但在RaceRoom里，你每天都能驾驶BMW M3 Sport Evolution。
 $TimingScreen_GridHeader_Lap_Text,圈
@@ -3976,7 +3976,7 @@ $simbridge_source_editors_car_3626_description,这台Corvette搭载5.5升V8发�
 $Portal_Store_Item_TotalRegularPrice,常规总价
 $Portal_Store_Item_OwnedContentReduction,相关内容折扣
 $simbridge_source_editors_track_trackitem_3537_description,Sachsenring的赛事始于1927年，最初是一条漫长的街道赛道。当现代赛车呼啸穿过村庄变得过于危险后，专用赛道便应运而生。如今的Sachsenring全长3.671 km，14个弯角间遍布令人兴奋的高度变化。
-$simbridge_source_editors_track_trackitem_2866_description,Paul Ricard是所有主要车队赛历上的固定一站，这里是检验极限的地方。赛道上标志性的蓝色涂装构成了巨大的缓冲区，让车队可以拼到101%而不用担心失误后要从砂石里挖车。这条充满挑战又乐趣十足的赛道承办从方程式到GT、房车的各类赛事，日程繁忙——而现在，你终于能细细体验它了。
+$simbridge_source_editors_track_trackitem_2866_description,Paul Ricard是所有主要车队赛历上的固定一站，这里是检验极限的地方。赛道上标志性的蓝色涂装构成了巨大的缓冲区，让车队可以拼到101%而不用担心失误后还得清理车里堆积的砂石。这条充满挑战又乐趣十足的赛道承办从方程式到GT、房车的各类赛事，日程繁忙——而现在，你终于能细细体验它了。
 $simbridge_source_editors_car_3662_description,以公路版兄弟车型为基础，Audi开发了A组规格的V8，进军德国房车锦标赛（DTM）。90年代初属于Audi V8 DTM——它是当时系列赛中唯一同时拥有V8发动机和四驱系统的赛车。
 $gameplay_setting_race_format_selection_one_race,单场比赛
 $gameplay_setting_start_mode_selection_standing,静止起步
@@ -4041,7 +4041,7 @@ $Portal_Store_Item_PackOwnedContentReduction,你已拥有
 $Portal_Store_Item_TotalDiscount,总折扣
 $gameplay_setting_cut_track_rules_display_name,切弯处罚
 $gameplay_setting_cut_track_rules_selection_arcade,关闭
-$gameplay_setting_cut_track_rules_selection_casual,减速
+$gameplay_setting_cut_track_rules_selection_casual,减速处罚
 $gameplay_setting_cut_track_rules_selection_expert,停走处罚
 $gameplay_setting_pit_stops_display_name,强制进站
 $Portal_Store_Item_Saves,节省：%s
@@ -4049,9 +4049,9 @@ $Portal_Store_Item_FreeTrial,试驾
 $Portal_Store_Item_FreeTestDrive,试驾
 $simbridge_source_editors_car_3754_description,复古线条致敬1960年代标志性的Ford GT40，再加上一台出色的V8发动机，让Ford GT一问世便成为车迷与车手眼中的经典。它与GT1组别的“大哥”同步开发，这台GT3赛车具备了成为冠军的一切条件。
 $InGame_GarageScreen_CarSetup_WheelButton_SteeringSettings_Text,转向设置
-$InGame_GarageScreen_CarSetup_WheelButton_SteeringSettings_Notes,自定义方向盘转向范围和转向角
-$InGame_GarageScreen_CarSetup_BoxSteering_Option_WheelRange_Text,方向盘转向范围
-$InGame_GarageScreen_CarSetup_BoxSteering_Option_SteeringLock_Text,转向角
+$InGame_GarageScreen_CarSetup_WheelButton_SteeringSettings_Notes,自定义方向盘转角范围和前轮最大转角
+$InGame_GarageScreen_CarSetup_BoxSteering_Option_WheelRange_Text,方向盘转角范围
+$InGame_GarageScreen_CarSetup_BoxSteering_Option_SteeringLock_Text,前轮最大转角
 $InGame_GarageScreen_CarSetup_BoxSteering_Title_Text,转向
 $Portal_Multiplayer_Classes,组别
 $Portal_Multiplayer_Duration,时长
@@ -4076,8 +4076,8 @@ $Menu_Options_Keybinding_Control___Menu_Up,MFD上移
 $Menu_Options_Keybinding_Control___Menu_Down,MFD下移
 $Menu_Options_Keybinding_Control___Menu_Inc,MFD右移
 $Menu_Options_Keybinding_Control___Menu_Dec,MFD左移
-$Portal_Store_Listing_Layout,%s布局
-$Portal_Store_Listing_Layouts,%s布局
+$Portal_Store_Listing_Layout,%s 个布局
+$Portal_Store_Listing_Layouts,%s 个布局
 $Portal_Global_Lap,圈
 $Portal_Global_Laps,圈
 $Portal_Global_Register,注册
@@ -4099,10 +4099,10 @@ $Portal_Modal_Purchase_Item_PurchaseVrpMissing,购买缺少的 vRP（%s）
 $PitItem_PerformPenalty,执行处罚
 $PitItem_DriverChange,更换车手
 $PitItem_AddFuel,加油
-$PitItem_Front,前轮
-$PitItem_Rear,后轮
-$PitItem_FrontAeroDamage,前部空气动力学损伤
-$PitItem_RearAeroDamage,后部空气动力学损伤
+$PitItem_Front,前胎
+$PitItem_Rear,后胎
+$PitItem_FrontAeroDamage,前部空力部件损伤
+$PitItem_RearAeroDamage,后部空力部件损伤
 $PitItem_SuspensionDamage,悬挂损伤
 $PitItem_PitInRequest,请求进站
 $PitItem_CanclePitRequest,取消进站
@@ -4112,9 +4112,9 @@ $PitItem_No,否
 $PitItem_DontFix,不维修
 $PitItem_ConfirmPitstopActions,确认进站操作
 $PitItem_CancelPitstop,取消
-$PitItem_PitstopEstimate,进站预估
+$PitItem_PitstopEstimate,预计进站用时
 $PitItem_Preset,预设
-$PitItem_Rotate,换位
+$PitItem_Rotate,轮胎换位
 $Portal_Modal_Purchase_Item_OrderSummary,订单摘要
 $Portal_Modal_Purchase_Item_Items,商品
 $Portal_Modal_Purchase_Item_DeductCurrentVrpBalance,从当前 vRP 余额中扣除
@@ -4157,15 +4157,15 @@ $Pitstop_CurrentSpeedText,当前速度
 $PitItem_PitstopActionsConfirmed,进站操作已确认
 $PitItem_StopAndGo,停走处罚
 $PitItem_PitStop,进站
-$InGame_DTMHud_Overlay_OptionTireChangeSoon_Description,可选轮胎即将需要更换
+$InGame_DTMHud_Overlay_OptionTireChangeSoon_Description,必须尽快更换软胎
 $PERFORMING_DRIVE_THROUGH_PENALTY,正在执行通过维修区处罚
 $PERFORMING_STOP_AND_GO_PENALTY,正在执行停走处罚
 $PERFORMING_PITSTOP_PENALTY,正在执行进站处罚
 $CHANGING_DRIVER,正在更换车手
 $REFUELLING,正在加油
-$ROTATING_TYRES,正在换位轮胎
+$ROTATING_TYRES,正在为轮胎换位
 $CHANGING_TYRES,正在更换轮胎
-$REPAIRING_AERODAMAGE,正在修复空气动力学损伤
+$REPAIRING_AERODAMAGE,正在修复空力部件
 $Pitstop_Window,进站窗口
 $PitWindow_MustPitSoon,你必须尽快进站！
 $PitWindow_ClosesNextLap,下一圈关闭
@@ -4173,10 +4173,10 @@ $PitWindow_MustPitThisLap,你本圈必须进站！
 $PitWindow_OpensIn,距开启
 $time_minutes,分钟
 $time_minute,分钟
-$PitWindow_Open,打开
+$PitWindow_Open,已开启
 $PitWindow_ClosesIn,距关闭
 $PitWindow_Closed,已关闭
-$PitWindow_Laps,圈数
+$PitWindow_Laps,圈
 $PitWindow_Lap,圈
 $Pitstop_InPitlane,维修区限速
 $PitWindow_OpensNextLap,下一圈开启
@@ -4191,8 +4191,8 @@ $Portal_NewsFeed_Entry_Generic_ItemWasDiscounted,%s 在商店中降价 %s
 $PitItem_PitstopCancelled,进站已取消
 $Portal_NewsFeed_Entry_Generic_ItemWasAdded,商店中新增了 %s
 $Portal_Store_YouCanOnlyAddOnePackToCartAtATime,一次只能结算一个组合包。
-$simbridge_source_editors_car_3899_description,"2014款Citroen WTCC C-Elysee是前轮驱动工程的杰作。
-它快如闪电，但这份原始潜力也意味着在极限状态下相当难驾驭。如果你能降服它，Elysee就是2014年房车赛场上那个众矢之的。"
+$simbridge_source_editors_car_3899_description,"2014 款 Citroen WTCC C-Elysee 是前驱赛车的工程杰作。
+它快如闪电，但在极限状态下颇难驾驭。只要能掌控它，Elysee 就是 2014 年房车赛场上最难击败的赛车。"
 $InGame_DTMHud_Overlay_Shared_StopAndGoPenalty_Text,停走处罚
 $InGame_DTMHud_Overlay_Shared_PitstopPenalty_Text,进站处罚
 $InGame_DTMHud_Overlay_Shared_TimePenalty_Text,罚时
@@ -4222,8 +4222,8 @@ $InGame_DTMHud_Overlay_DriveThroughPenaltyCompleted_Description,你已执行通�
 $InGame_DTMHud_Overlay_StopAndGoPenaltyCompleted_Description,你已执行停走处罚
 $InGame_DTMHud_Overlay_PitstopPenaltyCompleted_Description,你已执行进站处罚
 $InGame_DTMHud_Overlay_TimePenaltyCompleted_Description,你已执行罚时
-$PERFORMING_TIME_PENALTY,正在执行时间处罚
-$Pre_Race_Success_Ballast,成功配重
+$PERFORMING_TIME_PENALTY,正在执行罚时
+$Pre_Race_Success_Ballast,成绩配重
 $simbridge_source_editors_car_3964_description,这台Skyline在1990年问世时以摧枯拉朽之势席卷日本赛车界，后来因其压倒性的统治力被冠以“Godzilla”的绰号。此后数年，“Godzilla”更进一步，征战全球房车赛场并大获成功。
 $Portal_Multiplayer_ServerInfo_MandatoryPitStops,强制进站
 $simbridge_source_editors_track_trackitem_4038_description,"Silverstone也被称为“英国赛车之家”，是世界上最知名、最受喜爱的赛道之一。
@@ -4237,7 +4237,7 @@ $Portal_NewsFeed_LeaderboardNotificationFrequencyWeekly,每周
 $Portal_Index_SignIn,登录
 $simbridge_source_editors_car_4046_description,"私人运营的RML车队对2014款Cruze进行了升级与打磨，以对抗其他品牌的厂队。这台Cruze血统纯正、实力经过验证，足以在2014赛季留下印记。
 只要开得聪明，Cruze自会完成任务。"
-$simbridge_source_editors_car_4067_description,Lada初入WTCC时并不被看好，但这支来自俄罗斯的厂队迅速迎头赶上，2014年由Rob Huff驾驶拿下2场胜利。你能复制这样的成绩，把Granta开进胜利之门吗？
+$simbridge_source_editors_car_4067_description,Lada初入WTCC时并不被看好，但这支来自俄罗斯的厂队迅速迎头赶上，2014年由Rob Huff驾驶拿下2场胜利。你能复制这样的成绩，驾驶 Granta 夺冠吗？
 $Portal_Championship_SelectTracks,选择赛道
 $Portal_Championship_AddTrack,添加赛道
 $Portal_Championship_Rounds,分站
@@ -4246,15 +4246,15 @@ $simbridge_source_editors_car_4075_description,媒体给它起了个“Batmobile
 $simbridge_source_editors_car_4114_description,传奇的Nissan R90CK是一台C组赛车，1990年为征战世界跑车锦标赛（WSC）而生，之后又转战北美IMSA GT锦标赛。这台快得惊人的原型车搭载3.5升双涡轮增压V8发动机，输出700+ HP，在低下压力设定下极速可超过350 km/h。
 $Menu_Options_ControllerSettings_ForceFeedback_Spring,力反馈弹簧
 $Menu_Options_ControllerSettings_ForceFeedback_Spring_Notes,调整弹簧力
-$Menu_Options_ControllerSettings_ForceFeedback_Damper,力反馈减振
-$Menu_Options_ControllerSettings_ForceFeedback_Damper_Notes,调整减振效果
+$Menu_Options_ControllerSettings_ForceFeedback_Damper,力反馈阻尼
+$Menu_Options_ControllerSettings_ForceFeedback_Damper_Notes,调整阻尼效果
 $Menu_Options_ControllerSettings_ForceFeedback_Friction,力反馈摩擦
 $Menu_Options_ControllerSettings_ForceFeedback_Friction_Notes,调整转动方向盘时的阻力
 $simbridge_source_editors_car_4145_description,Chevrolet Monza Dekon 曾征战 IMSA GT 系列赛，与同时代最优秀的 GT 赛车同场竞技并屡获佳绩。这款为 AAGT 组别打造、搭载 Corvette 发动机的 Monza，在 70 年代中期几乎不可战胜，此后又在 IMSA 赛事中征战了十余年。
 $InGame_DTMHud_Overlay_DriveThroughPenalty_FalseStart_Description,因抢跑而判通过维修区处罚
-$simbridge_source_editors_car_4197_description,作为仍以官方厂队身份运营的车型，2013 款 Civic 在成功的基础上换装了更流畅的空气动力学套件，行驶质感非常均衡，发动机也经过调校，压榨出更强的动力。2014 款 Civic 则是一副肌肉感十足的架势，完全有实力成为有力的争冠者。
+$simbridge_source_editors_car_4197_description,Honda 继续以厂队身份参赛。在战绩出色的 2013 款 Civic 基础上，车队换装了线条更流畅的空气动力学套件，让赛车的操控更加均衡，同时重新调校了发动机，进一步提升了动力。2014 款 Civic 外形充满力量感，有实力争夺冠军。
 $Shared_PhysicsModel,物理模型
-$Shared_PhysicsModel_Notes,通过选择物理模型来调整场次难度，从非常适合新手的 Novice 模型到拟真模型 Get Real 均可选择。
+$Shared_PhysicsModel_Notes,选择物理模型来调整本场难度，从适合初学者的“新手”（Novice）到追求拟真驾驶的“真实模式”（Get Real）。
 $Shared_TimeOfDay,时段
 $Shared_TimeOfDay_Notes,调整时段以设定场次的氛围
 $Portal_Competitions_LoadMoreCompetitions,加载更多竞赛
@@ -4267,14 +4267,14 @@ $simbridge_source_editors_track_trackitem_4252_description,"Buriram 是远东繁
 $Menu_InfoPane_Opponent,对手
 $Menu_InfoPane_Opponents,对手
 $simbridge_source_editors_car_4261_description,参加 2015 赛季 DTM 的 AUDI RS5 DTM 本质上是 2014 款赛车的精修与打磨版本。Audi 的工程师利用休赛期挖掘尚未发挥的潜力，对整个赛车方案进行了优化。这让 Audi 手里握着一套久经考验的配置，从第一场比赛起就能为冠军而战。
-$simbridge_source_editors_car_4264_description,"2015 年，Mercedes 注册了全新的车型 Mercedes-AMG C 63 DTM，意在让品牌重新回到发车格的前列。
-这款车最抢眼的部件之一是前格栅设计——当你追上去准备超车时，它一定会牢牢抓住你的视线。该车是 AMG Mercedes C-Class 的继任者，后者在 159 场比赛中拿下 85 胜，是 DTM 三十年历史上最成功的赛车。"
+$simbridge_source_editors_car_4264_description,"2015 年，Mercedes 为全新车型 Mercedes-AMG C 63 DTM 完成了赛事认证，力求重返领先行列。
+当这辆车从后方追上来准备超车时，醒目的前格栅一定会吸引你的目光。它的前身 AMG Mercedes C-Class 在 159 场比赛中拿下 85 胜，是 DTM 三十年历史上最成功的赛车。"
 $simbridge_source_editors_car_4267_description,2015 年驶上发车格的 BMW M4 DTM，是 2014 赛季一系列改进与调整的最终成果。2015 款车身更流畅，各处的空气动力学细节也全面提升。从 2015 赛季 DTM 的第一场比赛起，它就是一位强劲的争冠者。
-$simbridge_source_editors_car_4299_description,"生于 Nürburgring、长于 Nürburgring，Audi TT RS 的诞生只有一个目的：成为有史以来跑 Nordschleife 最快的前驱赛车。
+$simbridge_source_editors_car_4299_description,"Audi TT RS 在 Nürburgring 诞生并完成开发。Audi 的目标只有一个——打造 Nordschleife 有史以来最出色的前驱赛车。
 
-五缸发动机输出接近 400 马力，空气动力学套件几乎算得上一件艺术品。这让它的行驶质感极为均衡，对新手相当宽容，但只要走对线路，速度就快得惊人。
+五缸发动机输出接近 400 马力，空气动力学套件堪称艺术品。赛车操控均衡，对新手相当宽容，沿着理想线路行驶时更是快得惊人。
 
-由于这款车的空气动力学特性，你无法靠前驱赛车惯用的循迹刹车来找弯速，关键在于保持车身滚动的速度。"
+受空气动力学特性影响，前驱赛车常用的循迹刹车并不能让这辆车更快过弯。关键是保持弯中车速。"
 $simbridge_source_editors_car_4308_description,"Audi R18 几乎无需介绍，你早已见过它昼夜兼程、一次又一次赢下 Le Mans 24 Hours 的身影。
 神话背后，它是一台高技术耐力赛车，搭载 Audi 著名的 TDI 涡轮增压柴油发动机，操控也近乎完美，是精密工程的结晶。在任何原型车组别的比赛中，它永远都是潜在的赢家。"
 $Menu_Options_CreditsScreen_CreditsText_DTM14_Standalone,"<font size='37'>由Sector3 Studios AB开发</font>
@@ -6406,7 +6406,7 @@ Thomas Pfeiffer
 $UserNameDialog_Title,玩家名称
 $UserNameDialog_Text,请输入你的全名
 $UserNameDialog_ErrorText,请输入名字和姓氏
-$Menu_Shared_Raceline,行车线
+$Menu_Shared_Raceline,辅助线
 $Menu_ADACPopup_Title,ADAC GT Masters Experience在线
 $Menu_ADACPopup_Description,"激活ADAC GT Masters 2014在线内容！
 
@@ -6458,9 +6458,9 @@ $Menu_ADAC14_Retail_ExitScreenButton_3_Text,退出
 $Menu_Options_ControllerSettings_Advanced_BrakeRange,刹车上限死区
 $Menu_Options_ControllerSettings_Advanced_BrakeRange_Notes,调高此项可让刹车更早达到最大输入，适合压感刹车踏板。
 $Menu_Options_ControllerSettings_Advanced_ClutchRange,离合器上限死区
-$Menu_Options_ControllerSettings_Advanced_ClutchRange_Notes,调整以给离合器添加上限死区
-$Menu_Options_ControllerSettings_Advanced_ShiftDeltaTime,防止连续换挡
-$Menu_Options_ControllerSettings_Advanced_ShiftDeltaTime_Notes,设置忽略第二次输入的时间
+$Menu_Options_ControllerSettings_Advanced_ClutchRange_Notes,调整离合器踏板的上限死区
+$Menu_Options_ControllerSettings_Advanced_ShiftDeltaTime,防止重复换挡
+$Menu_Options_ControllerSettings_Advanced_ShiftDeltaTime_Notes,设置换挡后忽略第二次换挡输入的时长
 $Menu_MainMenu_WheelButton_BrandedDTMDemoButton_Annotation_Notes,点击了解更多关于DTM Experience 2014的信息
 $Menu_TrackTest_WheelButton_TrackSelection_Notes_DTM14_Demo,选择本 DTM Experience 2014 试玩版中可用的两条赛道之一
 $Menu_TrackTest_WheelButton_TrackSelection_Notes_DTM14_Retail,从 9 条官方 DTM 2014 赛道中选择一条
@@ -6483,7 +6483,7 @@ $Menu_Options_AudioOptions_WindVolume_Notes,调整风声音效的音量
 $Menu_Options_AudioOptions_BackfireVolume,回火
 $Menu_Options_AudioOptions_BackfireVolume_Notes,调整回火音效的音量
 $Shared_CutTrackRules,切弯规则
-$simbridge_source_editors_car_4386_description,有人说 IMSA GTO Mustang 方方正正，也有人觉得它那股凶悍的力量感美得惊人。但没人能否认它的动力和战绩。车身大体上沿用了那个年代的 Fox Body Mustang 造型，骨架之下却是钢管车架。IMSA GTO Mustang 搭载一台肌肉感十足的美国 V8 发动机，动力夸张，声浪更是令人热血沸腾。
+$simbridge_source_editors_car_4386_description,有人说 IMSA GTO Mustang 方方正正，也有人觉得它那股凶悍的力量感美得惊人。但没人能否认它的动力和战绩。车身大体上沿用了那个年代的 Fox Body Mustang 造型，车身外壳下则是钢管车架。IMSA GTO Mustang 搭载一台肌肉感十足的美国 V8 发动机，动力夸张，声浪更是令人热血沸腾。
 $Shared_CutTrackRules_Description,选择切弯的处罚系统
 $Portal_Global_Options,选项
 $Menu_Shared_PitStops_Description,设置进站为可选还是必须执行
@@ -6511,44 +6511,44 @@ $Menu_DTM14_Retail_Popup_Description,"激活 DTM Experience 2014 在线内容！
 
 要在线游玩，请按 DVD 中的安装程序操作，或点击“激活”按钮。在线内容的兑换码和安装说明见《快速入门手册》。"
 $simbridge_source_editors_car_4518_description,"Audi R8 LMS ultra 是 2012 年推出的 Audi R8 LMS 的继任者。自 2009 年以来斩获无数胜利的 R8，是 ADAC GT Masters 中最成功的跑车之一。
-全新的 2015 款 Pirelli 轮胎让比赛的竞争更加激烈，对这台灵巧的赛车来说，想要夺冠将是实打实的挑战。"
+全新的 2015 款 Pirelli 轮胎更适合对手的赛车，这台灵巧的赛车要想夺冠可就不容易了。"
 $Menu_Options_Keybinding_Control___Switch_Led_Display_Setting,Fanatec® LED 显示屏
 $simbridge_source_editors_car_4544_description,"BMW Z4 GT3 是 ADAC GT Masters 中最轻的跑车之一。2013 年，这台紧凑敏捷的 BMW 首次登上 Nürburgring 24 Hours 的领奖台。
-全新的 2015 款 Pirelli 轮胎让比赛的竞争更加激烈，对这台灵巧的赛车来说，想要夺冠将是实打实的挑战。"
+全新的 2015 款 Pirelli 轮胎更适合对手的赛车，这台灵巧的赛车要想夺冠可就不容易了。"
 $simbridge_source_editors_car_4551_description,Mercedes-Benz SLS GT3为赛道而生，长短距离赛事都能从容征服。这台车外形夺目、身姿矫健，看起来漂亮，听起来更动人，而且具备赢下比赛的实力。选择这件V8杰作，永远不会错。
 $Portal_Experience_Spectate,观战
 $Portal_ChangeExperienceHere,在此更换体验
 $simbridge_source_editors_car_4554_description,2015 款 Honda Civic 脱胎于外形肌肉感十足的 2014 款，而后者曾在世界各地赛道上大杀四方、战绩斐然。2015 年它同样会是任何一场比赛中不容小觑的争冠者。均衡性依旧出色，正面交锋时绝不该低估它。
-$simbridge_source_editors_car_4557_description,"Nissan 是 GT Masters 中唯一的日本品牌，GT-R 因此能保证你在赛道边收获大批车迷。GT-R GT3 采用 Nissan 久经考验、爆发力强且极其可靠的 3.8 V6 双涡轮增压发动机。它是来自东方的科技闪电。
+$simbridge_source_editors_car_4557_description,"Nissan 是 GT Masters 中唯一的日本品牌，GT-R 因此能保证你在赛道边收获大批车迷。GT-R GT3 采用 Nissan 久经考验、爆发力强且极其可靠的 3.8 升 V6 双涡轮增压发动机。它是来自东方的科技闪电。
 全新的 2015 款 Pirelli 轮胎将帮助这台车把庞大的动力传递到路面上。"
 $simbridge_source_editors_car_4570_description,"由 Callaway Competition 开发的 Corvette Z06.R GT3，自 ADAC GT Masters 开办以来就一直参赛，来自 Heilbronn 的车队每个赛季都会对它进行升级。
 全新的 2015 款 Pirelli 轮胎将帮助这台车把庞大的动力传递到路面上。"
-$simbridge_source_editors_car_4579_description,私营车队 RML 再次在休赛期施展车库魔法，把原本就强劲的 2014 款赛车打造成了更强的 2015 版本。即便服役多年，改进后的 Cruze 依旧保有血统与实力，足以在竞争激烈的 2015 赛季留下自己的印记。和之前的车型一样：聪明地开，Cruze 就会把活干好。
+$simbridge_source_editors_car_4579_description,独立车队 RML 在休赛期再次展现了改装功力，让本就实力不俗的 2014 款赛车在 2015 年更进一步。尽管参赛多年，改进后的 Cruze 依然有实力在竞争激烈的 2015 赛季取得佳绩。和之前的车型一样，只要驾驶得当，Cruze 就能助你跑出好成绩。
 $simbridge_source_editors_car_4582_description,"这台美国血统的 Chevrolet Camaro GT3 由经验丰富的 Reiter Engineering 团队开发，为 2014 赛季的锦标赛做出了多项改装。
 全新的 2015 款 Pirelli 轮胎将帮助这台车把庞大的动力传递到路面上。"
 $simbridge_source_editors_car_4585_description,"2015 款 Citroen WTCC C-Elysee 建立在 2014 赛季那台大获成功的冠军车之上，外观与操控都得到进一步打磨。
-它快如闪电，但这份原始潜力也意味着，把它开到极限会是件相当棘手的事。如果你能驾驭它，Elysee 依然是 2015 年那个别人必须击败的房车。"
+它快如闪电，但这份原始潜力也意味着，把它开到极限会是件相当棘手的事。如果你能驾驭它，Elysee 依然是 2015 年房车赛场上最难击败的赛车。"
 $InGame_TimingScreen_WheelButton_DisplayNextPrev,前车/后车
 $simbridge_source_editors_car_4598_description,FR2 是一台高下压力赛车，全速行驶时最多可产生 1.7 吨的下压力。这让它在高速下极为精准、飞快，也相对好开；但同样意味着，想把它推到极限边缘，对任何人都是挑战。平稳、精准、果断——这就是把它送上排行榜榜首的方式。
 $Portal_Competitions_CurrentRound,当前轮次
 $Portal_Competitions_Standings,排名
 $Portal_Championship_MyPosition,我的名次
-$simbridge_source_editors_car_4675_description,"最新一代 Porsche 911 GT3 Cup 基于这款跑车标志的第七代车型打造，无愧于它的使命：赛道上毫不妥协的性能。
-四升六缸水平对置发动机最高输出 485 马力。动力通过六速序列式犬牙变速箱传递至后轴。
-911 GT3 Cup 的命运在 Porsche 单一品牌锦标赛中揭晓，那里唯一重要的就是车手个人的表现。"
+$simbridge_source_editors_car_4675_description,"最新一代 Porsche 911 GT3 Cup 基于经典跑车 911 的第七代车型打造，目标是在赛道上发挥极致性能。
+4 升水平对置六缸发动机最高输出 485 马力，动力通过六速序列式犬牙变速箱传至后轴。
+Porsche 单一品牌锦标赛是 911 GT3 Cup 一展身手的舞台，胜负全看车手个人的表现。"
 $simbridge_source_editors_track_trackitem_3869_description,Spa-Francorchamps 在大多数车迷心中占据着特殊的位置，理由很充分——没有任何赛道能与之相比。它是赛车运动史上的一颗皇冠明珠，会考验每一位车手的胆识与技艺，尤其是通过赛车界最著名的那一个弯——Eau Rouge。无论虚拟还是现实，这个弯都会检验你的意志，以及你赛车的调校。
 $LoadOpponentCockpits_Text,对手座舱
 $LoadOpponentCockpits_Notes,加载对手车辆的座舱
-$simbridge_source_editors_car_4681_description,"Audi Sport TT cup 是一台专为赛道打造的全新赛用运动机器。2 升 TFSI 发动机最高输出 340 HP，推动仅 1125 kg 的车重。再配上偏重赛道的几何设定与调校，这台车响应极快，开起来令人兴奋。
+$simbridge_source_editors_car_4681_description,"Audi Sport TT cup 是一款专为赛道打造的全新赛车。2 升 TFSI 发动机最高输出 340 HP，车重仅 1125 kg。配合为比赛设计的悬架几何和整车调校，赛车反应敏捷，开起来让人兴奋。
 
 德国赛车名将 Markus Winkelhock 这样评价这台新车：“TT cup 是一台真正的赛车，适合新手，却又不失挑战性。”
-这台车会轻松跟随你的指令直到极限，但若想赢，你还得学会在极限之外驯服它。幸运的是，在这台灵巧而强劲的赛车上探索未知，本身就是种乐趣。"
-$simbridge_source_editors_car_4720_description,Vesta 是一款全新车型，也宣告了 Lada 向 WTCC 强队发起挑战的决心。Lada 汲取了最初几个 WTCC 赛季的经验，把所有知识与技术积累都倾注到这台全新打造的 Vesta WTCC 2015 上。这个赛季，别惊讶于在领奖台最高处看到黄色。
+在达到极限之前，这台车很听话。想赢得比赛，还得学会在突破极限后控制它。好在驾驶这台灵巧而强劲的赛车探索极限，本身就是一种乐趣。"
+$simbridge_source_editors_car_4720_description,Vesta 是一款全新车型，也宣告了 Lada 向 WTCC 强队发起挑战的决心。Lada 汲取了最初几个 WTCC 赛季的经验，把所有知识与技术积累都倾注到这台全新打造的 Vesta WTCC 2015 上。这个赛季，如果你看到身披黄色涂装的 Lada 赛车夺冠，可别惊讶。
 $Portal_Store_SelectWhichCarLivery,选择要使用的车辆涂装
 $simbridge_source_editors_track_trackitem_2122_description,世界上几乎没有第二条赛道能在布局基本不变的情况下延续60年历史，而澳门Guia赛道恰恰做到了。自1954年起，车手们便在这条赛道上穿过险象环生的弯角、巨大的海拔起伏和超长的主直道，使它成为世界上最完整、也最具挑战性的赛道之一。
-$simbridge_source_editors_car_4810_description,"NSU 当年的广告词是“会跳跃、却紧贴地面的车”，凭借这一点，它在 60 年代末顺理成章地被选作赛车和拉力车，而到 70 年代初，赛车版 Prinz 已经拥有一批狂热的追随者。
+$simbridge_source_editors_car_4810_description,"NSU 当年在广告中这样形容它：“一跃而起，却又紧贴地面。”在 60 年代末，它是参加场地赛或拉力赛的理想选择。到 70 年代初，赛车版 Prinz 已经拥有一批忠实车迷。
 
-赛用规格的 TTS 搭载双化油器风冷发动机，右脚之下有 120 Hp 可用。而负责把你停下来的，是 60 年代风格的鼓式刹车——在全速推进的一圈里，这足以让生活相当刺激。这颗历史瑰宝会奖励平顺的驾驶，专注于保持动量、走准线路。但它也有足够的动力让你横着走，如果你喜欢那种风格的话。"
+赛用 TTS 搭载双化油器风冷发动机，右脚一踩就能释放 120 Hp。再配上 60 年代的鼓式刹车，跑一个全力冲刺圈就足够刺激了。想开好这台经典小车，动作要平顺，尽量保持车速并走准线路。要是你喜欢甩尾，它的动力也绰绰有余。"
 $simbridge_source_editors_car_4865_description,Formula RR Jr 是一台入门级单座赛车，也是迈入方程式世界的绝佳途径。它极具辨识度的外形来自“没有任何空气动力学装置”——没有前翼，也没有尾翼。这看起来或许像一台新手车，但这并不代表它老旧或缓慢；我们相信，它正是学习正确赛车技术的完美车型。你在这里学到的东西，可以一路沿用至更高级别。
 $Portal_Global_Livery,涂装
 $Menu_Options_Keybinding_Control___Toggle_FFB_Meter,切换 FFB 曲线图
@@ -6556,7 +6556,7 @@ $Menu_Options_ControllerSettings_ForceFeedback_MinimumForce,力反馈最小力
 $Menu_Options_ControllerSettings_ForceFeedback_MinimumForce_Notes,调整以放大小幅力反馈
 $simbridge_source_editors_car_5051_description,"“Tatuus F4 采用经官方认证的 Tatuus 碳纤维复合材料单体壳底盘，来自世界各地的年轻车手正是在这里坐进座舱，证明自己配得上 FIA 赛车阶梯上更高的位置。当你掌握了 Formula RR Jr，它就是顺理成章的下一步。
 
-这台车具备可调空气动力学设定，动力也足够充沛，转眼就能让你失去控制。在 Tatuus F4 里，平稳最重要——一切都在于动量与聪明的比赛技巧。”"
+这台车具备可调空气动力学设定，动力也足够充沛，转眼就能让你失去控制。驾驶 Tatuus F4 时动作要平顺，关键是保持车速、灵活运用比赛技巧。”"
 $InGame_DTMHud_Overlay_RefuelSoon_Description,燃油或电量不足
 $country_thailand,泰国
 $Country_Thailand,泰国
@@ -6614,8 +6614,8 @@ $InGame_GarageScreen_CarSetup_UnsavedChanges_Text,离开游戏场次后更改将
 $InGame_GarageScreen_CarSetup_BoxRearsuspension_Option_AntiRollBarRear_Text,后防倾杆
 $InGame_GarageScreen_CarSetup_BoxFrontsuspension_Option_AntiRollBarFront_Text,前防倾杆
 $InGame_GarageScreen_CarSetup_BreadcrumbNavigation_SteeringSetupScreen,转向调校
-$simbridge_source_editors_car_5259_description,"2015 年，Mercedes 注册了全新的车型 Mercedes-AMG C 63 DTM，意在让品牌重新回到发车格的前列。
-这款车最抢眼的部件之一是前格栅设计——当你追上去准备超车时，它一定会牢牢抓住你的视线。该车是 AMG Mercedes C-Class 的继任者，后者在 159 场比赛中拿下 85 胜，是 DTM 三十年历史上最成功的赛车。"
+$simbridge_source_editors_car_5259_description,"2015 年，Mercedes 为全新车型 Mercedes-AMG C 63 DTM 完成了赛事认证，力求重返领先行列。
+当这辆车从后方追上来准备超车时，醒目的前格栅一定会吸引你的目光。它的前身 AMG Mercedes C-Class 在 159 场比赛中拿下 85 胜，是 DTM 三十年历史上最成功的赛车。"
 $InGame_GarageScreen_CarSetup_BoxFuel_Title_Text,燃油
 $InGame_GarageScreen_CarSetup_BoxFuel_Option_Amount_Text,数量
 $PitItem_Safe,安全
@@ -6666,16 +6666,16 @@ $simbridge_source_editors_car_5396_description,"FR3 是一台开轮式赛车，�
 
 总而言之，FR3 是必须掌握的关键车型，同时也非常有驾驶乐趣！"
 $simbridge_source_editors_car_5399_description,2016 年驶上发车格的 BMW M4 DTM，是 2015 赛季一系列改进与调整的最终成果。2016 款车身更流畅，各处的空气动力学细节也全面提升。从 2016 赛季 DTM 的第一场比赛起，它就是一位强劲的争冠者。
-$simbridge_source_editors_car_5402_description,Mercedes-AMG C 63 DTM 最抢眼的部件之一是前格栅设计——当你追上去准备超车时，它一定会牢牢抓住你的视线。该车是 AMG Mercedes C-Class 的继任者，后者在 159 场比赛中拿下 85 胜，是 DTM 三十年历史上最成功的赛车。
+$simbridge_source_editors_car_5402_description,Mercedes-AMG C 63 DTM 最抢眼的部件之一是前格栅设计——当它从后方追上来准备超车时，你一定会注意到它。该车是 AMG Mercedes C-Class 的继任者，后者在 159 场比赛中拿下 85 胜，是 DTM 三十年历史上最成功的赛车。
 $simbridge_source_editors_car_5411_description,参加 2016 赛季 DTM 的 AUDI RS5 DTM 本质上是 2015 款赛车的精修与打磨版本。Audi 的工程师利用休赛期挖掘尚未发挥的潜力，对整个赛车方案进行了优化。这让 Audi 手里握着一套久经考验的配置，从第一场比赛起就能为冠军而战。
 $Portal_Global_ProfileName,档案名称
 $Portal_User_Settings_EmailNotVerified,电子邮箱尚未激活
 $RetryLoginButton_Text,重试
 $RetryingLogin_Text,正在尝试登录…
-$simbridge_source_editors_car_5588_description,"Audi Sport TT 是一台专为赛道打造的全新赛用运动机器。2 升 TFSI 发动机最高输出 340 HP，推动仅 1.125 kg 的车重。再配上偏重赛道的几何设定与调校，这台车响应极快，开起来令人兴奋。
+$simbridge_source_editors_car_5588_description,"Audi Sport TT 是一款专为赛道打造的全新赛车。2 升 TFSI 发动机最高输出 340 HP，车重仅 1125 kg。配合为比赛设计的悬架几何和整车调校，赛车反应敏捷，开起来让人兴奋。
 
 德国赛车名将 Markus Winkelhock 这样评价这台新车：“TT cup 是一台真正的赛车，适合新手，却又不失挑战性。”
-这台车会轻松跟随你的指令直到极限，但若想赢，你还得学会在极限之外驯服它。幸运的是，在这台灵巧而强劲的赛车上探索未知，本身就是种乐趣。"
+在达到极限之前，这台车很听话。想赢得比赛，还得学会在突破极限后控制它。好在驾驶这台灵巧而强劲的赛车探索极限，本身就是一种乐趣。"
 $Portal_modal_difficultySelection_selectDifficultyLevel,难度等级
 $Portal_Store_NoItems,无商品
 $Portal_Store_ItemDetails,购物车详情
@@ -6703,7 +6703,7 @@ $Portal_Store_ShopTestDriveTitle,随时试驾任何车辆
 $Portal_Store_ShopTestDriveDescription,你可以试驾任何车辆，帮助做出购买决定
 $Portal_Site_Nav_SupportForum,支持论坛
 $Portal_Store_SeeAll,查看全部
-$Portal_Store_BuySectionClassCollection,购买 %s 级别合集
+$Portal_Store_BuySectionClassCollection,购买 %s 组别车辆合集
 $Portal_Store_Item_ClickForFreeRide,点击免费试驾
 $Portal_Store_Item_GetCarInTheseCarDeals,相关组合包优惠
 $Portal_Store_Item_GetTrackInTheseCarDeals,以下优惠组合包包含这条赛道
@@ -6717,10 +6717,10 @@ $Portal_Store_Turns,弯道数
 $Portal_Store_Length,长度
 $Portal_Store_Layouts,布局
 $Portal_Store_Year,年份
-$Portal_Store_Power,动力
+$Portal_Store_Power,功率
 $Portal_Store_Weight,重量
 $Portal_Store_Engine,发动机
-$Portal_Store_Drive,驾驶
+$Portal_Store_Drive,驱动方式
 $Portal_Store_YouOwnParts,你总共可节省 %s%
 $Portal_Store_ThisIsTimeLimitedDiscount,此为限时折扣
 $Portal_General_Circuit,赛道竞速
@@ -6731,19 +6731,19 @@ $Portal_Index_ModernClassicsWeHaveGotYouCoveredOnAllAnglesAndManufacturers,现�
 $Portal_Index_20Tracks,40+ 条赛道
 $Portal_Index_TakeTheOpportunityToRaceOnTracksFromAllCornersOfTheWorldFromTheUsToEuropeToAsia,把握机会，在世界各地的赛道上竞速——从美国到欧洲，再到亚洲。
 $Portal_Index_TryBeforeYouBuy,先试后买
-$Portal_Index_WeAllowYouToTestAllCarsForAnUnlimitedTimeBeforeYouDecideToPurchaseOrNot,你可以无限时地测试所有车辆，再决定是否购买。
+$Portal_Index_WeAllowYouToTestAllCarsForAnUnlimitedTimeBeforeYouDecideToPurchaseOrNot,你可以不限时试驾任意车辆，再决定是否购买。
 $Portal_Index_RealisticSound,逼真音效
 $Portal_Index_OurIndustryLeadingSoundEngineGivesYouTheMostRealisticAndBreathtakingSounds,我们业界领先的音效引擎带来最逼真、最震撼的声音。
 $Portal_Index_Multiplayer,多人游戏
 $Portal_Index_GetOnlineAndTestYourSkillsAgainstOtherRacersOrSetupYourPrivateServerAndRaceWithFriends,上线与其他车手比拼技术，或搭建私人服务器与好友竞速。
 $Portal_Index_Championship,锦标赛
 $Portal_Index_CreateAChampionshipWithYourPersonalCarClassAndTrackSelection,按你选择的车辆组别和赛道创建锦标赛。
-$Portal_Index_SinglePlayer,单人游戏
-$Portal_Index_GetSomeLapsUnderYourBeltInOurPracticeModeOrDoAQuickSingleRaceAgainstTheAi,在练习模式中积累圈数，或与 AI 进行一场快速单人比赛。
+$Portal_Index_SinglePlayer,单人模式
+$Portal_Index_GetSomeLapsUnderYourBeltInOurPracticeModeOrDoAQuickSingleRaceAgainstTheAi,在练习模式中多跑几圈，或与 AI 来一场快速比赛。
 $Portal_Index_RealCars,真实赛车
 $Portal_Index_25Manufacturers,45+ 家厂商
 $Portal_Index_RealTracks,真实赛道
-$Portal_Index_20AroundTheWorld,40+ 条遍布全球
+$Portal_Index_20AroundTheWorld,全球 40 多条赛道
 $Portal_Index_RaceSeries,赛事系列
 $Portal_Index_DtmGtMastersAmpWtcc,DTM、GT Masters 与 WTCR
 $Portal_Index_RealDrivers,真实车手
@@ -6822,15 +6822,15 @@ $gameplay_setting_qualifying_type_4_round_elimination_with_hotlap,4轮淘汰
 $gameplay_setting_timed_session_final_lap_display_name,额外圈
 $gameplay_setting_minimum_pit_stop_duration_display_name,最短进站时间
 $gameplay_setting_disqualify_on_late_penalties_display_name,逾期处罚取消资格
-$gameplay_setting_success_weight_bool_display_name,成功配重
+$gameplay_setting_success_weight_bool_display_name,成绩配重
 $gameplay_setting_race_session_length_type_display_name,比赛长度类型
 $gameplay_setting_race_session_length_type_minutes,分钟
 $gameplay_setting_race_session_length_type_laps,圈数
 $gameplay_setting_grid_order_display_name,第二场发车顺序
 $gameplay_setting_grid_order_own_qualifying,排位赛
-$gameplay_setting_grid_order_reverse_previous_qualifying,排位赛1倒序
-$gameplay_setting_grid_order_race_result,第一场结果
-$gameplay_setting_grid_order_reverse_race_result,第一场结果倒序
+$gameplay_setting_grid_order_reverse_previous_qualifying,第一节排位赛成绩倒序
+$gameplay_setting_grid_order_race_result,第一场正赛成绩
+$gameplay_setting_grid_order_reverse_race_result,第一场正赛成绩倒序
 $Portal_Experience_Championship_SelectPreset,选择锦标赛预设
 $Portal_Experience_RulesPreset,规则预设
 $Menu_Options_Control___Manual_DOF_Mode,切换手动景深
@@ -6882,9 +6882,9 @@ $Portal_MpListing_FlagRules,旗语规则
 $Portal_MpListing_MechanicalDamage,损伤
 $Portal_MpListing_TireWear,轮胎磨损
 $Portal_MpListing_FuelUsage,燃油消耗
-$Menu_Options_Keybinding_Control___Increment_Headset_Translations_Multiplier,增大世界缩放
-$Menu_Options_Keybinding_Control___Decrement_Headset_Translations_Multiplier,减小世界缩放
-$Menu_Options_Keybinding_Control___Reset_Headset_Translations_Multiplier,重置世界缩放
+$Menu_Options_Keybinding_Control___Increment_Headset_Translations_Multiplier,调大世界比例
+$Menu_Options_Keybinding_Control___Decrement_Headset_Translations_Multiplier,调小世界比例
+$Menu_Options_Keybinding_Control___Reset_Headset_Translations_Multiplier,重置世界比例
 $Portal_Store_LiveriesOwned,%s 款涂装，已拥有 %s 款
 $MonitorText,显示器
 $MonitorNotes,选择游戏使用的显示器
@@ -6899,7 +6899,7 @@ $simbridge_source_editors_track_trackitem_6139_description,Falkenberg 靠近海�
 $Portal_Purchase_ClickHereToPurchaseAllLiveries,或以 %s 添加全部涂装
 $Menu_Options_ControllerSettings_Advanced_ThrottleRange,油门上限死区
 $Menu_Options_ControllerSettings_Advanced_ThrottleRange_Notes,调整以设置油门的上限死区
-$InGame_DTMHud_Overlay_InvalidLap_PitSpeeding_Description,圈速无效。在维修区超速。
+$InGame_DTMHud_Overlay_InvalidLap_PitSpeeding_Description,因维修区超速，本圈无效
 $simbridge_source_editors_car_6168_description,"Mercedes-AMG GT3 从开发之初就志在夺冠。它基于 GT 量产版打造，并汲取了 SLS AMG GT3 屡获佳绩所积累的丰富经验。
 它将顶尖技术与惊艳设计融为一体，以最高水准的安全性、精准的动态表现与轻松的驾驶性令人折服。"
 $InGame_DTMHud_Overlay_InvalidLap_TimePenalty_Description_Pre,已判罚
@@ -6914,14 +6914,14 @@ $BLACK_FLAG,黑旗
 $BlackFlag_disqualified,取消资格
 $CHECKERED_FLAG,方格旗
 $CheckeredFlag_lastlap,最后一圈！
-$YellowFlag_return,交还位置
-$YellowFlag_positions,个位置
+$YellowFlag_return,让回
+$YellowFlag_positions,个名次
 $BLUE_FLAG,蓝旗
 $BlueFlag_yield,让后方车辆通过
 $BlueFlag_warning1,第二次警告
 $BlueFlag_warning2,第三次警告
 $BlackAndWhiteFlag_wrongway,逆行
-$gameplay_setting_flag_type_all,完整
+$gameplay_setting_flag_type_all,完整旗语规则
 $InGame_DTMHud_Overlay_DriveThroughPenalty_IgnoredBlue_Description,通过维修区处罚 - 无视蓝旗
 $YellowFlag_clear,注意！
 $YellowFlag_noovertake,注意！
@@ -6948,7 +6948,7 @@ $simbridge_source_editors_car_6314_description,"Citroen WTCC C-Elysee 是一台�
 $simbridge_source_editors_car_6321_description,2017 款 Honda Civic 是在 2016 赛季大获成功的基础车型上进一步打磨的成果。凭借经验与巧妙的工程，Honda 让这台车在弯中贴地更稳、极限状态下更可预判。这意味着你可以榨干发动机的每一分动力，去探索附着圆的极限。
 $simbridge_source_editors_car_6329_description,RC Motorsport 在 2017 年派出两台 Lada Vesta 参赛，凭借俄罗斯国旗配色的涂装，你在赛道上能一眼认出它们。这是一台有实力争胜的车，在锦标赛中绝对不输任何对手。
 $simbridge_source_editors_car_6334_description,Volvo 与 Polestar 对 WTCC 并不陌生，凭借 Volvo S60 Polestar TC1，他们强势回归 FIA WTCC 系列赛，随时准备一鸣惊人。这台车配备了全新的偏时点火系统，动力输出极为线性，几乎感觉不到迟滞。踩下油门，动力立刻就到。开得正确，这位新面孔完全能与其它参赛者正面较量；但如果过于激进或稍有分心，它会立刻提醒你。在 Volvo 上，平顺就是快。
-$gameplay_setting_flag_type_all_visual_only,仅视觉
+$gameplay_setting_flag_type_all_visual_only,仅显示旗帜
 $InGame_DTMHud_Overlay_InvalidLap_CurrentAndNext_CuttingTrack_Description,本圈和下一圈无效 - 驶离赛道
 $InGame_DTMHud_Overlay_InvalidLap_CurrentAndNext_WallRide_Description,本圈和下一圈无效 - 碰撞
 $simbridge_source_editors_car_6349_description,"Porsche 911 GT3 R 是当前 911 家族中最极致的赛道取向车型。它比前代更轻、更快，运营成本也更低。
@@ -7013,7 +7013,7 @@ $Competition_LapsAttemptsLeft,剩余 {laps} 次尝试
 $Competition_LastLapAttempt,最后一次尝试
 $Competition_TimeLeft,剩余时间：{time_left}
 $Waiting_for_next_session,即将进入下一场次。
-$Waiting_for_joining_players,正在等待仍在加载进入服务器的玩家。
+$Waiting_for_joining_players,正在等待其他玩家完成加载。
 $Menu_Options_Keybinding_Control___Reset_FFB,FFB 重置
 $simbridge_source_editors_car_6623_description,"GT4 CS MR 基于 Porsche Cayman GT4 Clubsport 赛车打造，并加装了由 Manthey-Racing 开发的完整升级套件。
 升级之后，这台车符合 GT4 认证赛车的标准，可以参加国内及国际 GT4 组别赛事。与 CS 版本相比，GT4 认证版最大的区别在于：碳纤维车门和发动机盖带来的更低车重、可调尾翼与减振器，以及车内可调的刹车偏置。"
@@ -7032,11 +7032,11 @@ $simbridge_source_editors_track_trackitem_6657_description,这条赛道位于日
 $simbridge_source_editors_track_trackitem_6586_description,Dubai Autodrome 于 2004 年落成，是阿联酋第一座综合性赛车设施。这条 5.4 km 长、获 FIA 认证的赛道承办过世界级赛事，包括 FIA GT Championship、European Touring Car Championship、A1 GP、GP2 Asia、Porsche GT3 Cup Challenge ME 和 Radical Middle East Cup 的分站，但最出名的还是享誉赛坛的 Hankook 24H Dubai 耐力赛。
 $Menu_Options_ControllerSettings_ForceFeedback_CollisionEffect_Notes,接触产生的冲击强度
 $simbridge_source_editors_car_6849_description,AMG-Mercedes C-Klasse DTM 2005 是 AMG-Mercedes CLK DTM 的继任者，Gary Paffett 驾驶它在一场惊心动魄的车手冠军争夺战中胜出，加冕 2005 赛季 DTM 年度冠军。凭借 5:3 的分站胜利数，冠军头衔归属 Paffett；赛季结束后，他转投 Formula 1 担任测试车手。
-$simbridge_source_editors_car_6860_description,抢眼的Mercedes 190E EVO II DTM开起来和看起来一样出色。1992年，Klaus Ludwig驾驶这款车夺得年度冠军，Ellen Lohr则在她的190E方向盘后成为首位赢得DTM分站冠军的女性。
-$SLOWDOWN_TIME_LEFT,减速处罚。交还时间
-$SLOWDOWN_PENALTY_SERVED,处罚已完成，时间已交还。
-$simbridge_source_editors_car_6949_description,"2015 年，Mercedes 注册了全新的车型 Mercedes-AMG C 63 DTM，意在让品牌重新回到发车格的前列。
-这款车最抢眼的部件之一是前格栅设计——当你追上去准备超车时，它一定会牢牢抓住你的视线。该车是 AMG Mercedes C-Class 的继任者，后者在 159 场比赛中拿下 85 胜，是 DTM 三十年历史上最成功的赛车。"
+$simbridge_source_editors_car_6860_description,抢眼的Mercedes 190E EVO II DTM开起来和看起来一样出色。1992年，Klaus Ludwig驾驶这款车夺得年度冠军，Ellen Lohr 则驾驶她的 190E，成为首位赢得 DTM 分站冠军的女车手。
+$SLOWDOWN_TIME_LEFT,减速处罚，需让回时间
+$SLOWDOWN_PENALTY_SERVED,处罚已执行，已让回所需时间。
+$simbridge_source_editors_car_6949_description,"2015 年，Mercedes 为全新车型 Mercedes-AMG C 63 DTM 完成了赛事认证，力求重返领先行列。
+当这辆车从后方追上来准备超车时，醒目的前格栅一定会吸引你的目光。它的前身 AMG Mercedes C-Class 在 159 场比赛中拿下 85 胜，是 DTM 三十年历史上最成功的赛车。"
 $simbridge_source_editors_car_6978_description,AMG-Mercedes C-Klasse DTM 1995 是有史以来在欧洲赛场征战过的最具标志性的房车之一。1995 年，International Touring Car Series（ITC）与之并行创立，赛事登陆意大利、芬兰、英国、葡萄牙和法国，DTM 由此走向国际化。Mercedes 车手 Bernd Schneider 统治了整个赛季，将两项冠军一并收入囊中。
 $Fixed_Text,固定
 $Menu_Options_Keybinding_Control___Toggle_Input_Meter,切换输入指示条
@@ -7049,7 +7049,7 @@ $Menu_Shared_DrivingAid_TractionControl,牵引力控制
 $Menu_Shared_DrivingAid_ESP,车身稳定控制
 $Menu_Shared_DrivingAid_ESP_Notes,调节各车轮转速以避免失去抓地力
 $Menu_Shared_DrivingAid_SteerAssist,反打方向辅助
-$Menu_Shared_DrivingAid_SteerAssist_Notes,通过自动转向输入补偿转向过度
+$Menu_Shared_DrivingAid_SteerAssist_Notes,自动反打方向，纠正转向过度
 $Menu_Options_WheelButton_GameplaySettings,玩法设置
 $Menu_Options_Gameplay_General_Title,驾驶
 $Menu_Shared_Autopit,维修区 AI 控制
@@ -7071,11 +7071,11 @@ $Menu_Options_Keybinding_Control___Decrease_Player_Gaze_Horizontal_Offset_from_M
 $Menu_Options_Keybinding_Control___Increase_Player_Gaze_Vertical_Offset_from_Main_Screen_Center,座舱视角上移
 $Menu_Options_Keybinding_Control___Decrease_Player_Gaze_Vertical_Offset_from_Main_Screen_Center,座舱视角下移
 $Menu_Options_Keybinding_Control___Nullify_Player_Gaze_and_Eye_Distance_Adjustments,座舱视角重置
-$Menu_Options_Keybinding_Control___Toggle_Player_Car_Physics,切换玩家车辆物理
-$simbridge_source_editors_car_7029_description,打造无可匹敌的赛车是 Romeo Ferraris 的激情所在，Alfa Romeo Giulietta TCR 的诞生则是这家意大利公司的重要里程碑。每一个部件都由 Romeo Ferraris 设计，他们也为能在 FIA WTCR presented by OSCARO 中代表 Alfa Romeo 而自豪——这个品牌在房车赛场上有着辉煌而悠久的历史。Giulietta TCR 搭载 1.742 cm3 四缸发动机，于 2016 赛季在 Bahrain 首次亮相。
+$Menu_Options_Keybinding_Control___Toggle_Player_Car_Physics,切换玩家车辆的物理模拟
+$simbridge_source_editors_car_7029_description,"打造无可匹敌的赛车是 Romeo Ferraris 的激情所在，Alfa Romeo Giulietta TCR 的诞生则是这家意大利公司的重要里程碑。每一个部件都由 Romeo Ferraris 设计，他们也为能在 FIA WTCR presented by OSCARO 中代表 Alfa Romeo 而自豪——这个品牌在房车赛场上有着辉煌而悠久的历史。Giulietta TCR 搭载 1,742 cm³ 四缸发动机，于 2016 赛季在 Bahrain 首次亮相。"
 $Portal_User_Ranking,排名
 $Portal_User_Competition_Rank,计时赛组别
-$Portal_User_Competition_Ranking_Description,基于最近 10 场排名竞赛的结果
+$Portal_User_Competition_Ranking_Description,根据最近 10 场计入排名的计时赛成绩计算
 $simbridge_source_editors_car_7036_description,Peugeot 308 TCR 是 308 Racing Cup 的技术进化版本，后者由 Peugeot Sport 基于 Peugeot 308 GTi 打造。350 HP 的四缸涡轮增压发动机在 3000 rpm 时输出 420 Nm 扭矩。凭借这样的特性，如果你想与最强对手一较高下，Peugeot 308 TCR 是完美之选。
 $simbridge_source_editors_car_7040_description,"Porsche Cayman GT4 Clubsport 专为赛道需求量身开发，服务于 Nürburgring 上的 VLN Endurance Championship、GT4 European Series 等诸多赛事。
 它搭载中置 3.8 升水平对置发动机，输出 385 hp，最大扭矩 420 Nm。"
@@ -7087,15 +7087,15 @@ $Menu_Options_CockpitCamHeadMovement_Notes,视点在 G 力作用下的移动幅�
 $Menu_Options_CockpitCamLookToApex,看向弯心
 $Menu_Options_CockpitCamLookToApex_Notes,视点随转向输入左右转动的幅度
 $Menu_Options_CockpitCamSpringX,俯仰延迟
-$Menu_Options_CockpitCamSpringX_Notes,如果你希望获得对海拔变化的视觉感受，此项会有帮助
+$Menu_Options_CockpitCamSpringX_Notes,让你更直观地感受赛道的高低起伏
 $Menu_Options_CockpitCamSpringY,偏航延迟
 $Menu_Options_CockpitCamSpringY_Notes,左右转向时摄像机的滞后程度
 $Menu_Options_CockpitCamSpringZ,横滚延迟
-$Menu_Options_CockpitCamSpringZ_Notes,如果你希望获得对横向重心转移的视觉感受，此项会有帮助
-$Menu_Options_Keybinding_Control___Launch_Control,起步控制
+$Menu_Options_CockpitCamSpringZ_Notes,让你更直观地感受过弯时车身的横向载荷转移
+$Menu_Options_Keybinding_Control___Launch_Control,弹射起步
 $Menu_Options_AudioOptions_BrakeHissVolume,刹车啸叫音量
 $Menu_Options_AudioOptions_BrakeHissVolume_Notes,调整刹车盘摩擦音效的音量
-$simbridge_source_editors_car_7117_description,i30 N TCR 的诞生，是 Hyundai Motorsport 进军场地赛的第一步，也是踏入这项发展最快的赛车类别之一的入场券。TCR 项目的设计阶段于 2016 年 9 月启动，首台完成测试车于 2017 年 4 月下场。i30 N TCR 以公路版 i30 为基础，按照 TCR 规则搭载 2.0 升涡轮增压发动机，匹配六速序列式变速箱。
+$simbridge_source_editors_car_7117_description,i30 N TCR 的诞生，是 Hyundai Motorsport 进军场地赛的第一步，也是踏入这项发展最快的赛车类别之一的入场券。TCR 项目的设计阶段于 2016 年 9 月启动，首辆完工的测试车于 2017 年 4 月下场。i30 N TCR 以公路版 i30 为基础，按照 TCR 规则搭载 2.0 升涡轮增压发动机，匹配六速序列式变速箱。
 $simbridge_source_editors_track_trackitem_7111_description,这条 4.2 km 长的赛道位于捷克共和国西北部，建于 1983 年，此后一直定期承办摩托车、卡车和汽车赛事。2018 年，它进入 ADAC GT Masters 赛历，证明了自己是一流的赛车场地，也是对车手的真正考验：高速路段与周围环境自然融合，几乎没有人工缓冲区。
 $simbridge_source_editors_car_7125_description,在基于 FK1 车型的前代版本大获成功之后，J.A.S. Motorsport 以最新一代 Honda Civic 掀背车（FK7）继续投入 TCR 赛事。与 2016-17 赛季的 Civic TCR 相比，这台车已完全不同：空气动力学更强、悬架几何更复杂、电子系统也是全新的。它符合各国 TCR 锦标赛的参赛资格，也将出战全新的 FIA WTCR presented by OSCARO。
 $WITHIN,在接下来的
@@ -7111,9 +7111,9 @@ $Menu_Options_KeyBindings_Game_Title,玩法
 $Menu_Options_KeyBindings_TripleScreen_Title,三屏
 $Menu_Options_KeyBindings_Development_Title,开发
 $simbridge_source_editors_car_7193_description,2018 款 Mercedes-AMG C 63 DTM 标志着一个时代的终结。在 Mercedes-Benz 转投 Formula E 之前的最后一个 DTM 赛季，Gary Paffett 在最后一站锁定车手总冠军，Mercedes 也自 2010 年以来首次拿下厂商冠军。发动机盖下，自然吸气 V8 的输出超过 500 hp。
-$Launch_Control,起步控制
+$Launch_Control,弹射起步
 $Launch_Control_Unavailable,弹射起步：不可用
-$Launch_Control_Hold_Throttle_and_Release_key_when_ready,弹射起步：按住油门，准备好后松开按键
+$Launch_Control_Hold_Throttle_and_Release_key_when_ready,弹射起步：踩住油门，准备好后松开按键
 $Launch_Control_Let_off_Throttle_to_disengage,弹射起步：松开油门以解除
 $Launch_Control_Disengaged,弹射起步：已解除
 $simbridge_source_editors_car_7215_description,FR 90 V8 带你回到开轮赛车的那个年代——那无疑是赛车史上有过最漂亮设计的时期，也是原始发动机动力造就震撼声浪的时代，直到今天仍让每一位真正的赛车迷汗毛直立。
@@ -7133,10 +7133,10 @@ $Portal_Multiplayer_Clutch,离合器
 $Portal_Multiplayer_DrivingAssistsTitle,驾驶辅助
 $Portal_Multiplayer_Esp,车身稳定控制
 $Portal_Multiplayer_ForcedAuto,强制全自动
-$Portal_Multiplayer_ForcedDownloadedOrOwn,强制已下载或已拥有
+$Portal_Multiplayer_ForcedDownloadedOrOwn,强制使用已下载或自己的走线
 $Portal_Multiplayer_ForcedFactoryDefault,强制出厂默认
 $Portal_Multiplayer_ForcedHigh,强制高
-$Portal_Multiplayer_ForcedIdealLine,强制理想路线
+$Portal_Multiplayer_ForcedIdealLine,强制使用理想走线
 $Portal_Multiplayer_ForcedLow,强制低
 $Portal_Multiplayer_ForcedManual,强制全手动
 $Portal_Multiplayer_ForcedMedium,强制中
@@ -7144,13 +7144,13 @@ $Portal_Multiplayer_ForcedOff,强制关闭
 $Portal_Multiplayer_ForcedOn,强制开启
 $Portal_Multiplayer_FreeChoice,自由选择
 $Portal_Multiplayer_General,显示…
-$Portal_Multiplayer_HideCurrentlyRacing,已关闭的场次
-$Portal_Multiplayer_HideEmpty,空
-$Portal_Multiplayer_HideFull,完整
-$Portal_Multiplayer_HideNonFavorite,仅收藏
-$Portal_Multiplayer_HideNotOwned,仅已拥有赛道
-$Portal_Multiplayer_HidePrivate,私人
-$Portal_Multiplayer_Raceline,行车线
+$Portal_Multiplayer_HideCurrentlyRacing,不可加入的场次
+$Portal_Multiplayer_HideEmpty,空房间
+$Portal_Multiplayer_HideFull,已满员
+$Portal_Multiplayer_HideNonFavorite,仅显示已收藏的服务器
+$Portal_Multiplayer_HideNotOwned,仅显示已拥有的赛道
+$Portal_Multiplayer_HidePrivate,私人服务器
+$Portal_Multiplayer_Raceline,辅助线
 $Portal_Multiplayer_SearchTipText,输入你想比赛的任意车辆组别、赛道或服务器名称。
 $Portal_Multiplayer_SearchTitle,搜索
 $Portal_Multiplayer_Shift,换挡
@@ -7166,9 +7166,9 @@ $Portal_Multiplayer_All,显示全部
 $Portal_Multiplayer_RaceTime,比赛时间
 $simbridge_source_editors_car_7396_description,Porsche 911 Carrera Cup（964）于 1990 至 1994 年间生产，并在那些年里用于 Carrera Cup 系列赛。该车配备 5 速变速箱和 3.6 升水平对置六缸发动机，输出 250+ HP。911 轮廓的永恒设计、灵动好玩的驾驶特性与独特的发动机声浪，让 964 成为 Porsche 历久弥新的经典。
 $simbridge_source_editors_car_7399_description,Porsche 962 C Team Joest 是有史以来最易辨认的跑车之一。1984 年底，它取代 956 以满足 IMSA 的 GTP 规则，后来又征战欧洲 Group C 系列赛。这台特定的 962 由 Joest Racing 开发，配备 5 速变速箱与 700 HP 双涡轮增压发动机，车重约 850 kg，极速接近 350 km/h。
-$Portal_Modal_Overwrite,要覆盖吗
-$Portal_Modal_DoYouWantToRemove,要移除吗
-$Portal_Modal_DoYouWantToRename,要重命名吗
+$Portal_Modal_Overwrite,是否覆盖
+$Portal_Modal_DoYouWantToRemove,是否移除
+$Portal_Modal_DoYouWantToRename,是否重命名
 $Portal_Modal_EnterNewPresetName,输入新的预设名称
 $Portal_LiverySelection_SelectAiOpponents,选择 AI 对手
 $Portal_LiverySelection_GarageSpots,车库车位
@@ -7189,12 +7189,12 @@ $Portal_LiverySelection_LoadSelectedPreset,加载预设
 $Portal_LiverySelection_RemoveSelectedPreset,删除预设
 $Portal_LiverySelection_RenameSelectedPreset,重命名预设
 $Portal_LiverySelection_YouHaveSelectedTooManyLiveries,选择的对手过多，请移除一些或按自动填充。
-$PositionBarMultiClassShowAllToggle,位置条多组别模式
+$PositionBarMultiClassShowAllToggle,排名栏多组别模式
 $PositionBarMultiClassShowAllToggle_Note,显示其他组别的车辆
-$PositionBarRelativeToggle,位置条相对模式
+$PositionBarRelativeToggle,排名栏相对模式
 $REPAIRING_SUSPENSION,正在修复悬挂
 $DriveThrough_Text,通过维修区处罚
-$ServeWithin,须在以下时间执行
+$ServeWithin,执行时限
 $NextLapTimeInvalid,下一圈不计入成绩
 $InGame_DTMHud_Overlay_InvalidLap_Next_CuttingTrack_Description,驶离赛道。
 $InGame_DTMHud_Overlay_InvalidLap_CNext_WallRide_Description,碰撞。
@@ -7247,12 +7247,12 @@ $simbridge_source_editors_car_7859_description,为了把 GTI 基因带上赛道�
 $Portal_Store_NotOwned,未拥有
 $simbridge_source_editors_car_7926_description,Lynk & Co 03 TCR 由 Geely Group Motorsport 打造，由 Cyan Racing 驾驶，出征 Lynk & Co 的首个 FIA WTCR 赛季。按照规则，该车搭载 2.0 升四缸涡轮增压发动机，输出 350hp、420Nm。Yvan Muller、Thed Björk、Andy Priaulx 和 Yann Ehrlacher 四位车手参与了 Cyan Racing 主导的研发工作。
 $Menu_Options_Keybinding_Control___Reset_Hud_Elements,重置 HUD 元素
-$InGame_DTMHud_Overlay_MoveableHud_Information_Message,"左键单击移动元素，
-右键单击缩放元素。"
+$InGame_DTMHud_Overlay_MoveableHud_Information_Message,"用鼠标左键移动元素，
+用右键调整大小。"
 $Portal_Site_Nav_YouHavePending,你有 %s 项待处理
-$simbridge_source_editors_car_7983_description,"最新一代 Porsche 911 GT3 Cup 基于这款跑车标志的第七代车型打造，无愧于它的使命：赛道上毫不妥协的性能。
-四升六缸水平对置发动机最高输出 485 马力。动力通过六速序列式犬牙变速箱传递至后轴。
-911 GT3 Cup 的命运在 Porsche 单一品牌锦标赛中揭晓，那里唯一重要的就是车手个人的表现。"
+$simbridge_source_editors_car_7983_description,"最新一代 Porsche 911 GT3 Cup 基于经典跑车 911 的第七代车型打造，目标是在赛道上发挥极致性能。
+4 升水平对置六缸发动机最高输出 485 马力，动力通过六速序列式犬牙变速箱传至后轴。
+Porsche 单一品牌锦标赛是 911 GT3 Cup 一展身手的舞台，胜负全看车手个人的表现。"
 $TrackMapStaticToggle,静态 HUD 赛道地图
 $Menu_Options_Keybinding_Control___Activate_First_TC_preset,TC 等级 1
 $Menu_Options_Keybinding_Control___Activate_Second_TC_preset,TC 等级 2
@@ -7270,14 +7270,14 @@ $simbridge_source_editors_car_8078_description,在基于 FK1 车型的前代版�
 $simbridge_source_editors_car_8082_description,只看一眼，CUPRA 的曲线就明确宣告了它的运动基因。相比前代车型，性能进一步提升，让你尽情享受 350 HP 的动力、更大的转向角，以及功能更丰富的方向盘。CUPRA TCR 已准备好迎接当今赛场的挑战。
 $simbridge_source_editors_car_8084_description,为了把 GTI 基因带上赛道，Volkswagen 开发了 Golf GTI TCR。18 英寸赛车轮圈、比量产 Golf 宽出约 15 厘米的车身，以及醒目的铝合金尾翼，共同保证了最佳操控表现。2.0 升缸内直喷涡轮增压发动机输出 243 kW（330 hp），峰值扭矩 420 Nm。
 $simbridge_source_editors_car_8087_description,Audi RS 3 LMS 由 Audi Sport customer racing 为相对年轻的 TCR 组别开发。这台厂队打造的入门级赛车拥有外扩夸张的轮拱和低矮的前扰流板，让人联想到 DTM 赛车，只是它更贴近量产车型。四缸 TFSI 发动机可输出 350 HP，0 到 100 km/h 加速约 4.5 秒，极速可达 265 km/h。
-$simbridge_source_editors_car_8090_description,i30 N TCR 的诞生，是 Hyundai Motorsport 进军场地赛的第一步，也是踏入这项发展最快的赛车类别之一的入场券。TCR 项目的设计阶段于 2016 年 9 月启动，首台完成测试车于 2017 年 4 月下场。i30 N TCR 以公路版 i30 为基础，按照 TCR 规则搭载 2.0 升涡轮增压发动机，匹配六速序列式变速箱。
+$simbridge_source_editors_car_8090_description,i30 N TCR 的诞生，是 Hyundai Motorsport 进军场地赛的第一步，也是踏入这项发展最快的赛车类别之一的入场券。TCR 项目的设计阶段于 2016 年 9 月启动，首辆完工的测试车于 2017 年 4 月下场。i30 N TCR 以公路版 i30 为基础，按照 TCR 规则搭载 2.0 升涡轮增压发动机，匹配六速序列式变速箱。
 $simbridge_source_editors_car_8115_description,"Georg Plasa 的作品名气不亚于他本人，部分归功于其疯狂的外形，部分归功于动力系统——源自 Le Mans 的 Judd KV675 V8，输出远超 550bhp，冲向高得几乎不可能的 10,000RPM 红线时发出癫狂而令人胆寒的尖啸！再加上两台车都装备了先进的 KW 悬架，就不难理解 Plasa 的 BMW 为何如此受人喜爱。"
 $Menu_Options_ControllerSettings_Advanced_ThrottleReleaseDeceleration,油门回位速率
 $Menu_Options_ControllerSettings_Advanced_ThrottleReleaseDeceleration_Notes,松开后油门输入回落到零的速度
 $Menu_Options_ControllerSettings_Advanced_BrakeReleaseDeceleration,刹车回位速率
 $Menu_Options_ControllerSettings_Advanced_BrakeReleaseDeceleration_Notes,松开后刹车输入回落到零的速度
 $ShowChat,驾驶时显示聊天消息
-$ShowChat_Note,驾驶时是否受干扰
+$ShowChat_Note,选择驾驶时是否显示聊天消息，关闭后可减少干扰。
 $simbridge_source_editors_car_8143_description,NSX GT3 Evo 是 Honda 中置发动机超跑的赛车版本，由 Honda Performance Development 与 JAS Motorsport 共同开发。量产车的混合动力系统被取消，3.5 升双涡轮 V6 则保留下来，纵向布置在驾驶者身后。该车 2017 年首次参赛，2019 年升级至 Evo 规格，征战过北美、欧洲和日本的 GT3 系列赛。
 $Aid_Penalty_Base,服务器施加的配重
 $simbridge_source_editors_car_8149_description,Opel Astra TCR 具备在竞争激烈的环境中取得成功所需的一切。Astra TCR 由 Opel 与其经验丰富的老牌合作伙伴 Kissling Motorsport 合作开发并制造。
@@ -7288,7 +7288,7 @@ $gameplay_setting_damage,损伤
 $gameplay_setting_damage_off,关闭
 $gameplay_setting_damage_minimal,最低
 $gameplay_setting_damage_full,完整
-$simbridge_source_editors_track_trackitem_7818_description,4.2 km 的赛道上有 19 个弯，海拔变化幅度高达 26%，沿途还有不下 44 处坡顶与下凹。这些数字只是 BILSTER BERG 让每位汽车爱好者着迷的部分数据。这条赛道 2013 年开放，专为测试与展示活动而设，坐落于美丽的北莱茵-威斯特法伦州 Teutoburger Forest 中央，被赛车专业人士视为欧洲要求最高的赛道之一。
+$simbridge_source_editors_track_trackitem_7818_description,4.2 km 的赛道上有 19 个弯，最大坡度达 26%，沿途还有不下 44 处坡顶与下凹。这些数字只是 BILSTER BERG 让每位汽车爱好者着迷的部分数据。这条赛道 2013 年开放，专为测试与展示活动而设，坐落于美丽的北莱茵-威斯特法伦州 Teutoburger Forest 中央，被赛车专业人士视为欧洲要求最高的赛道之一。
 $simbridge_source_editors_car_8201_description,全新 718 Cayman GT4 Clubsport 代表纯粹的赛车运动。配方众所周知且久经验证：轻量化、均衡的性能。无论是在赛道日驾驶，还是轮对轮缠斗，它都如鱼得水。但小心：开得越久，你越不想停下来。
 $simbridge_source_editors_car_8242_description,全新 911 GT2 RS Clubsport 是 Porsche 有史以来打造的最强、非道路合法的 GT 客户赛车——一台开箱即战的高性能赛车，专为全球各赛道的赛道日和 Clubsport 活动而生。全球限量 200 台。
 $simbridge_source_editors_car_8249_description,"Manthey-Racing 是 Porsche 在 Nürburgring 的长期合作伙伴，这台 718 Cayman GT4 Clubsport 的 MR 版本正是由它开发，为 GT4 赛事进一步磨砺。驾驶者身后是 3.8 升自然吸气水平对置六缸发动机，输出 420 hp；含车手在内车重 1,435 kg。"
@@ -7301,8 +7301,8 @@ $IncidentPoints,事故
 $simbridge_source_editors_car_8467_description,"一台按 TCR 规格打造、为 RaceRoom 电竞比赛准备的 Honda Civic Type R。2.0 升涡轮增压四缸发动机驱动前轮，赛车以 FIA 性能平衡（Balance of Performance）规定的 1,260 kg 车重参赛。"
 $simbridge_source_editors_car_8487_description,全新 Porsche 911 RSR 是耐力赛车的典范，已准备好出战 FIA World Endurance Championship 和北美 IMSA WeatherTech SportsCar Championship。它搭载 4.2 升水平对置发动机、翻转布置的传动系统，以及排气口改到车身两侧的全新排气系统——一切为了最大化可靠性，专为世界最艰苦的长距离赛事而生。
 $simbridge_source_editors_car_8498_description,Scirocco 是 Volkswagen 最早取得成功的量产衍生赛车之一。它在上世纪 70 年代的战绩，让 Volkswagen 下定决心更深入地投入赛车运动。1.6 升发动机劲头十足，声浪也极为动听。在经典车赛场上，这台车绝对是一颗明珠。
-$Portal_Multiplayer_OnlyRanked,仅排名赛
-$Portal_MpServerInfo_Ranked,排名赛
+$Portal_Multiplayer_OnlyRanked,仅显示积分赛
+$Portal_MpServerInfo_Ranked,积分赛
 $simbridge_source_editors_track_trackitem_8074_description,Zhejiang Circuit 位于中国东部浙江省绍兴市，是一条 3.2km 长、FIA 二级认证的赛道，由 Apex Circuit Design 设计。每年都有国内外 TCR 系列赛到访，它也出现在多项 GT 系列赛的赛历上。
 $simbridge_source_editors_car_8593_description,全新升级的 Bentley Continental GT3 Evo 由 M-Sport 设计与制造，拥有高效的空气动力学外形；更靠后的重量分配让它比前代更敏捷，同时依旧忠于其独特气质与迷人的双涡轮 V8 声浪。
 $simbridge_source_editors_car_8604_description,Audi R8 LMS GT3 Evo 是 Audi Sport customer racing 项目中的顶级产品。它是非常成功的 R8 LMS GT3 的进化版本，Audi 在过去几年里持续对其进行开发。2019 年，该车经过修改，提升了驾驶友好度与空气动力学效率，成为众多国际 GT 锦标赛中的有力竞争者。
@@ -7335,8 +7335,8 @@ $simbridge_source_editors_car_8938_description,全新 911 GT3 R 基于道路合�
 $simbridge_source_editors_car_8940_description,"Mercedes-AMG GT3 从开发之初就志在夺冠。它基于 GT 量产版打造，并汲取了 SLS AMG GT3 屡获佳绩所积累的丰富经验。
 它将顶尖技术与惊艳设计融为一体，以最高水准的安全性、精准的动态表现与轻松的驾驶性令人折服。"
 $simbridge_source_editors_car_8942_description,全新的 Callaway Corvette C7 GT3-R 建立在著名的 Corvette Z06.R GT3 之上，性能与空气动力学再度升级。这台令人惊叹的赛车由位于 Leingarten（德国 Heilbronn）的 Callaway Competition 公司开发，引擎盖下是一台 6.2 升 V-8 发动机，最高输出 600 HP，是迄今为止开发出的最快的 C7 赛车版本。
-$Menu_Options_Keybinding_Control___Regeneration_Amount_Incr,回收制动 +
-$Menu_Options_Keybinding_Control___Regeneration_Amount_Decr,回收制动 -
+$Menu_Options_Keybinding_Control___Regeneration_Amount_Incr,制动能量回收 +
+$Menu_Options_Keybinding_Control___Regeneration_Amount_Decr,制动能量回收 -
 $simbridge_source_editors_car_9031_description,"最新一代 Audi R8 LMS 紧随成功的前作脚步，搭载了更多赛车技术。
 它将轻量化特质与独特的安全理念相结合，并配备高效的 585 HP V-10 发动机。"
 $Menu_Options_Keybinding_Control___Engine_Map_Regeneration_Amount_Incr,发动机映射 - 增加
@@ -7372,15 +7372,15 @@ $Portal_Career_LastRacesRatingGraph,最近比赛：评分
 $Portal_Career_LastRacesReputation,最近 %s 场比赛：声望
 $Portal_Career_LastRacesReputationGraph,最近比赛：声望
 $Portal_Career_LoadMoreResults,加载更多结果
-$Portal_Career_NoRankedMultiplayerServerExplanation1,此页面显示该车手在所有排名多人服务器中的成绩。
-$Portal_Career_NoRankedMultiplayerServerExplanation2,当前档案在此类服务器中没有记录的成绩。
-$Portal_Career_NoRankedMultiplayerServers,该车手尚未在排名多人服务器中比赛
+$Portal_Career_NoRankedMultiplayerServerExplanation1,此页面显示该车手在所有多人积分赛服务器上的成绩。
+$Portal_Career_NoRankedMultiplayerServerExplanation2,当前车手在这类服务器上还没有成绩记录。
+$Portal_Career_NoRankedMultiplayerServers,该车手还没有参加过多人积分赛
 $Portal_Career_NoRecordedData,无记录数据
 $Portal_Career_PositionPlusMinus,名次 +/-
 $Portal_Career_QualificationResults,排位赛结果
 $Portal_Career_RaceResults,正赛结果
-$Portal_Career_RankedMultiplayer,排名多人
-$Portal_Career_RankedRaceList,排名赛列表
+$Portal_Career_RankedMultiplayer,多人积分赛
+$Portal_Career_RankedRaceList,积分赛列表
 $Portal_Career_Rating,评分
 $Portal_Career_RatingPlusMinus,评分 +/-
 $Portal_Career_Reputation,声望
@@ -7396,12 +7396,12 @@ $Menu_Options_Keybinding_Control___PTP,超车加速
 $Menu_Options_Keybinding_Control___Increase_FFB_Multiplier,FFB 倍率 +
 $Menu_Options_Keybinding_Control___Decrease_FFB_Multiplier,FFB 倍率 -
 $simbridge_source_editors_car_9154_description,Lynk & Co 03 TCR 由 Geely Group Motorsport 打造，由 Cyan Racing 驾驶，出征 Lynk & Co 的首个 FIA WTCR 赛季。按照规则，该车搭载 2.0 升四缸涡轮增压发动机，输出 350hp、420Nm。Yvan Muller、Thed Björk、Andy Priaulx 和 Yann Ehrlacher 四位车手参与了 Cyan Racing 主导的研发工作。
-$Menu_Options_Keybinding_Control___Activate_First_Regen_preset,回收制动 1
-$Menu_Options_Keybinding_Control___Activate_Second_Regen_preset,回收制动 2
-$Menu_Options_Keybinding_Control___Activate_Third_Regen_preset,回收制动 3
-$Menu_Options_Keybinding_Control___Activate_Fourth_Regen_preset,回收制动 4
-$Menu_Options_Keybinding_Control___Activate_Fifth_Regen_preset,回收制动 5
-$Menu_Options_Keybinding_Control___Activate_Sixth_Regen_preset,回收制动 6
+$Menu_Options_Keybinding_Control___Activate_First_Regen_preset,制动能量回收 1
+$Menu_Options_Keybinding_Control___Activate_Second_Regen_preset,制动能量回收 2
+$Menu_Options_Keybinding_Control___Activate_Third_Regen_preset,制动能量回收 3
+$Menu_Options_Keybinding_Control___Activate_Fourth_Regen_preset,制动能量回收 4
+$Menu_Options_Keybinding_Control___Activate_Fifth_Regen_preset,制动能量回收 5
+$Menu_Options_Keybinding_Control___Activate_Sixth_Regen_preset,制动能量回收 6
 $Menu_Options_Keybinding_Control___Engine_Map_Incr,发动机映射 +
 $Menu_Options_Keybinding_Control___Engine_Map_Decr,发动机映射 -
 $Menu_Options_Keybinding_Control___Activate_First_Map_preset,发动机映射 1
@@ -7451,7 +7451,7 @@ $simbridge_source_editors_car_9278_description,借助3D打印技术，一种全�
 $Menu_Triple_Screen_Advanced_Culling_Notes,分别计算三块屏幕各自可见的内容，而不是对整个视野只计算一次
 $Menu_Triple_Screen_Advanced_Culling,高级剔除
 $Menu_Options_Keybinding_Control___TCOverride,TC 覆盖
-$Menu_Triple_Screen_Notes,适用于环绕模式下的三台显示器
+$Menu_Triple_Screen_Notes,适用于三屏显示
 $Menu_Triple_Screen,三屏
 $Menu_Triple_Screen_Separate_Sizes_Notes,为侧屏设置与中屏不同的尺寸
 $Menu_Triple_Screen_Separate_Sizes,独立屏幕尺寸
@@ -7462,7 +7462,7 @@ $simbridge_source_editors_car_9467_description,"Renault Mégane RS TCR 项目于
 2020赛季，Vuković Motorsport 是 FIA WTCR 中唯一的新车队。
 
 对这支队伍来说，学习曲线相当陡峭，但他们仍然奉献了精彩的缠斗，并在与汽车工业巨头车队的较量中取得亮眼成绩。"
-$CONTROL_WHEN_PLAYER_CROSSES,玩家在起跑线获得控制
+$CONTROL_WHEN_PLAYER_CROSSES,自己通过起跑线时接管
 $simbridge_source_editors_track_trackitem_9472_description,1960年，标志性的 Grand Prix 环线加入 Brands Hatch，让原有的 Indy 布局长度翻倍，也为这条本已充满挑战的赛道增添了新的维度。它始终是车手们的宠儿，F1 世界锦标赛与世界跑车锦标赛的经典对决更让它声名远播。几乎每个锦标赛都把它列入愿望清单；近年来，DTM、世界房车锦标赛以及几乎所有主要 GT 系列赛都在此留下过足迹。
 $simbridge_source_editors_track_trackitem_9176_description,Watkins Glen International，车迷口中的“The Glen”，在赛车运动中历史悠久。上世纪60、70年代，F1 美国大奖赛曾在此举办。赛道顺着周围的山丘舒展铺开，唯一的打断，是背直道上那座著名的 Bus Stop Chicane。
 $Menu_Score_Results,最终成绩
@@ -7470,7 +7470,7 @@ $simbridge_source_editors_car_9548_description,Audi R8 LMS GT3 Evo 是 Audi Spor
 $simbridge_source_editors_car_9565_description,全新升级的 Bentley Continental GT3 Evo 由 M-Sport 设计与制造，拥有高效的空气动力学外形；更靠后的重量分配让它比前代更敏捷，同时依旧忠于其独特气质与迷人的双涡轮 V8 声浪。
 $simbridge_source_editors_car_9575_description,相比前作，McLaren 720S GT3 在车身、空气动力学和悬挂上都做了突破性升级。在耐力赛的极端压力下，它不断把“可能”推向更远。赛车化调校的 M840T 4.0升双涡轮 V8 发动机性能惊人，让它跻身 GT 赛车界最先进的车型之列。
 $simbridge_source_editors_car_9581_description,全新 Mercedes-AMG GT3 以焕然一新的设计语言令人过目难忘：抢眼的前包围、辨识度极高的翼片，以及全新的前扩散器。2020年初，它在客户赛车赛场完成首秀，此后带领众多车队登上最高领奖台。
-$CONTROL_WHEN_LEADER_CROSSES,领先者通过时获得控制
+$CONTROL_WHEN_LEADER_CROSSES,领跑车通过起跑线时接管
 $simbridge_source_editors_car_9603_description,全新 Mercedes-AMG GT3 以焕然一新的设计语言令人过目难忘：抢眼的前包围、辨识度极高的翼片，以及全新的前扩散器。2020年初，它在客户赛车赛场完成首秀，此后带领众多车队登上最高领奖台。
 $simbridge_source_editors_car_9644_description,Mercedes-AMG GT4 于2020年正式发布，迅速成为蓬勃发展的全球 GT4 组别中最成功的车型之一。作为 Mercedes-AMG GT3 的“小兄弟”，它搭载4.0升直喷双涡轮 V8 发动机，是踏入 GT 赛车迷人世界的最佳入口。
 $simbridge_source_editors_car_9660_description,KTM 那台个性十足的 X-Bow 迎来最新进化——GTX：532hp 的涡轮增压猛兽，性能直逼 GT3，锐利硬朗的线条让它在车流中一眼可辨。GTX 与德国赛车专家 Reiter Engineering 联合开发，拥有专属的独立组别，在那里，决定胜负的只有车手的技术。
@@ -7483,9 +7483,9 @@ $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackMinimumForce_Notes,�
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackMinimumForce,FFB 最小力
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackMaximumForce_Notes,此项控制 FFB 输出的“削顶点”。##默认 100% 时，游戏允许输出一直达到 100% 的满输出，多数方向盘都应保持这一设置。如果你的方向盘力量很强，或因其他原因不希望力超过某个值，可用此项限制最大输出。请注意，此项完全不会改变 FFB 力的缩放，只会削去高于设定百分比的部分。如果你既想让整体力度更低，又想限制方向盘的最大输出，可将 FFB 强度与此项配合使用。
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackMaximumForce,FFB 最大力
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackBumpAmplification_Notes,放大所有垂直方向的力，将路面噪声带入 FFB。
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackBumpAmplification_Notes,放大垂直方向的力，让方向盘的力反馈（FFB）更清晰地传递路面起伏。
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackBumpAmplification,颠簸放大
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackEngineVibrations_Notes,将振动带入 FFB
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackEngineVibrations_Notes,在力反馈（FFB）中加入振动
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackEngineVibrations,发动机振动
 $Menu_Options_Keybinding_Control___Add_keyframe,添加关键帧
 $Menu_Options_Keybinding_Control___Clear_keyframes,清除关键帧
@@ -7518,7 +7518,7 @@ $simbridge_source_editors_track_trackitem_9464_description,Vålerbanen 是挪威
 $simbridge_source_editors_car_10127_description,全新的 Callaway Corvette C7 GT3-R 建立在著名的 Corvette Z06.R GT3 之上，性能与空气动力学再度升级。这台令人惊叹的赛车由位于 Leingarten（德国 Heilbronn）的 Callaway Competition 公司开发，引擎盖下是一台 6.2 升 V-8 发动机，最高输出 600 HP，是迄今为止开发出的最快的 C7 赛车版本。
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackShiftJolt_Notes,每次换挡时产生一次冲击
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackShiftJolt,换挡效果
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackStationaryFriction,静止摩擦
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackStationaryFriction,静止转向阻力
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackStationaryFriction_Notes,"模拟多少静止摩擦力。##仅在车辆静止时起作用，不会影响正常行驶时的 FFB。
 
 **0%:** 力度更轻，如同轮胎在轻微滚动
@@ -7526,8 +7526,8 @@ $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackStationaryFriction_N
 $simbridge_source_editors_car_10263_description,"继纯电动的 Mustang Cobra Jet 1400 之后，Mustang Mach-E 1400 凭借七台电机与超高性能电池，预计可输出1,400峰值马力，并在160mph时产生超过2,300 lb.的下压力。"
 $PitItem_None,无
 $PitItem_DontChange,不更换
-$PRIVATE_START,私人排位赛
-$Private_Start,私人排位赛
+$PRIVATE_START,单独排位赛
+$Private_Start,单独排位赛
 $Menu_CockpitCamPitch,座舱摄像机俯仰
 $ShowGarageChat_Note,关闭聊天对儿童更安全
 $ShowGarageChat,在车库菜单中显示聊天消息
@@ -7568,7 +7568,7 @@ $Menu_Options_Keybinding_Control___Activate_Fourth_Discharge_Rate_preset,放电 
 $Menu_Options_Keybinding_Control___Activate_Second_Discharge_Rate_preset,放电 2
 $Menu_Options_Keybinding_Control___Activate_Sixth_Discharge_Rate_preset,放电 6
 $Menu_Options_Keybinding_Control___Activate_Third_Discharge_Rate_preset,放电 3
-$Menu_Options_Keybinding_Control___Brake_Water_Spray,刹车水喷淋
+$Menu_Options_Keybinding_Control___Brake_Water_Spray,刹车喷水冷却
 $Menu_Options_Keybinding_Control___Discharge_Rate_Decr,放电速率 -
 $Menu_Options_Keybinding_Control___Discharge_Rate_Incr,放电速率 +
 $WebMaxHeightNotes,高于 1080 的分辨率可能导致卡顿
@@ -7682,7 +7682,7 @@ $Portal_Overview_RankingsInCountry,排名：
 $Portal_Overview_RankingsWorldwide,世界排名
 $Portal_Overview_ClickOnARaceToDisplayResults,点击比赛以显示结果
 $Portal_ExperienceMain_DriverProfile,车手档案
-$Portal_Overview_HasNotRaced,该玩家最近未参加排名赛
+$Portal_Overview_HasNotRaced,该玩家近期没有参加积分赛
 $simbridge_source_editors_car_12090_description,没有 Porsche 的 GT 赛事，就不算真正的 GT 赛事；992 世代的 GT3 R 让 Porsche 始终站在这个组别的最前沿。它比以往更强，同时通过更宽的轮距、夸张的空气动力学和优化的牵引力，把易驾性也做到了极致。
 $Portal_Experience_SinglePlayer_ReputationPromptMin,声望：%s < 所需 %s
 $Portal_Experience_SinglePlayer_ReputationPromptMax,声望：%s > 上限 %s
@@ -7692,7 +7692,7 @@ $simbridge_source_editors_car_12163_description,"全新992世代 GT3 Cup 于2022
 $simbridge_source_editors_car_12197_description,没有 Porsche 的 GT 赛事，就不算真正的 GT 赛事；992 世代的 GT3 R 让 Porsche 始终站在这个组别的最前沿。它比以往更强，同时通过更宽的轮距、夸张的空气动力学和优化的牵引力，把易驾性也做到了极致。
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSlipEffect_Notes,轮胎超出极限时的振动，对转速不足和抱死尤为敏感
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSlipEffect,FFB 打滑效果
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackUndersteerEffect_Notes,打方向过多时 FFB 的夸张衰减
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackUndersteerEffect_Notes,方向盘转角过大时，让力反馈（FFB）的减弱更明显
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackUndersteerEffect,FFB 转向不足效果
 $simbridge_source_editors_car_12237_description,BMW 2022年的 GT3 利器，速度与凶悍外形一样出众；它也是新一代“对车手友好”的 GT 赛车之一，搭载最新的 KW 悬挂技术。这台前沿赛车已为 BMW 拿下多场胜利，包括2023年 Dubai 24 Hours。
 $simbridge_source_editors_car_12240_description,全新 Mercedes-AMG GT3 以焕然一新的设计语言令人过目难忘：抢眼的前包围、辨识度极高的翼片，以及全新的前扩散器。2020年初，它在客户赛车赛场完成首秀，此后带领众多车队登上最高领奖台。
@@ -7801,17 +7801,17 @@ $RadarToggle_Note,在 HUD 雷达上显示你车辆周围的对手车辆。
 $RadarToggle,车辆接近雷达
 $simbridge_source_editors_car_13355_description,"Lestrup Racing Team（LRT）NXT1是一台100%纯电房车，围绕青少年赛事与人才发掘而开发。
 独特的Push-to-Pass系统为比赛增添了策略：车手必须先蓄力五秒，才能激活一段短暂的加速窗口，时机把握对超车至关重要。"
-$simbridge_source_editors_car_13394_description,"Alpine A110 Cup是一台轻量化中置引擎赛车，专为一品牌赛事打造。它基于量产A110，将轻车身、均衡操控与易于掌握的性能结合在一起。
+$simbridge_source_editors_car_13394_description,"Alpine A110 Cup是一台轻量化中置引擎赛车，专为单一车型赛事打造。它基于量产A110，将轻车身、均衡操控与易于掌握的性能结合在一起。
 它更看重驾驶技术而非绝对动力，奖励精准的操作、流畅的节奏与稳定的发挥。"
 $simbridge_source_editors_car_13398_description,"Alpine A110 GT4+是A110 GT4的进化版本，面向GT4赛事开发，在性能、可靠性与易驾性上均有提升。
 它保持轻量化设计与出色平衡，在各类赛道上都能提供灵活与稳定，无论冲刺赛还是耐力赛都得心应手。"
 $InGame_DTMHud_Overlay_InvalidLap_ExcessiveForce_Description,悬挂受力过大
 $Manual_Text,手动
-$Menu_Options_SteeringAutomaticRange_Notes,"自动：支持的基座会自动设置转向旋转角度。
-手动：与基座驱动的旋转角度保持一致。每辆车都会应用软限位。"
-$Menu_Options_SteeringAutomaticRange,转向旋转模式
-$Menu_Options_SteeringMaxRotation_Notes,与基座驱动的旋转角度保持一致。每辆车的软限位会限制旋转，但不会超过此值。
-$Menu_Options_SteeringMaxRotation,最大转向旋转角度
+$Menu_Options_SteeringAutomaticRange_Notes,"自动：使用受支持的基座时，游戏会自动设置方向盘转角。
+手动：请设为与基座驱动中相同的转角，游戏会按车型设置软限位。"
+$Menu_Options_SteeringAutomaticRange,方向盘转角模式
+$Menu_Options_SteeringMaxRotation_Notes,请设为与基座驱动中相同的转角。游戏会按车型设置软限位，最大转角不会超过此值。
+$Menu_Options_SteeringMaxRotation,方向盘最大转角
 $simbridge_source_editors_track_trackitem_13424_description,"Adria Raceway的2021年布局是对这条紧凑意大利赛道的重新演绎：弯角序列经过修改，路面更新，缓冲区扩大。
 
 这一布局曾在FIA WTCR中使用，新增了多个发夹弯，最后一个计时段颇有街道赛的趣味。中速弯、狭窄减速弯与需要精准刹车的路段交替出现，奖励平顺的操作与干净的走线。
@@ -7832,7 +7832,7 @@ $simbridge_source_editors_track_trackitem_13532_description,"这是1988年之前
 Corkscrew依然在，那个落差18 m的盲区左右弯。缓慢的内场不在，因此原始单圈更短、更快。上世纪70、80年代Can-Am与IMSA GT赛车驰骋的，正是这条赛道。"
 $simbridge_source_editors_car_13539_description,"406按Super Touring规格打造：两升自然吸气四缸发动机，最高转速8500 rpm，前轮驱动，六速序列式变速箱，含车手重1055 kg。在RaceRoom中输出291 bhp。
 Laurent Aïello驾驶Peugeot Esso的406赢得1997年STW冠军，20场比赛拿下11胜。涂装中包含他1998年的1号赛车，还有Tim Harvey与Paul Radisich在1998年BTCC驾驶的Esso Ultron赛车，以及2000年法国Supertourisme锦标赛中Gémo Sport的赛车。"
-$simbridge_source_editors_car_13548_description,"Ford的Super Touring Mondeo以两升V6发动机打造，当时发车格上大多数赛车用的还是四缸。在RaceRoom中，它通过前轮与六速序列式变速箱在8500 rpm输出298 bhp，含车手重1055 kg。与厂队赛车一样，转向没有助力。
+$simbridge_source_editors_car_13548_description,"Ford的Super Touring Mondeo以两升V6发动机打造，当时发车格上大多数赛车用的还是四缸。在RaceRoom中，发动机在 8500 rpm 时输出 298 bhp，通过六速序列式变速箱驱动前轮，含车手重1055 kg。与厂队赛车一样，转向没有助力。
 Nigel Mansell在1998年驾驶Mondeo参加了三站BTCC，并在Donington的雨战主赛中领先，直到在最后一个减速弯冲得过深。涂装中包含他的55号赛车，以及1998年Ford Mondeo Racing、1999与2000年Ford Team Mondeo的赛车。2000年，BTCC最后一个Super Touring赛季，Alain Menu驾驶Mondeo夺得冠军，Anthony Reid与Rickard Rydell分列二三。"
 $simbridge_source_editors_car_13572_description,"2026款Porsche 911 GT3 R是现代GT赛事中最成功车型之一的再精进。
 自然吸气4.2升水平对置六缸发动机依然是核心，但空气动力学与悬架获得了大量细节改进。
@@ -7870,7 +7870,7 @@ $HudMaxRefreshRate,HUD 刷新率上限
 $HudResolutionScaleNotes,以低于屏幕分辨率的分辨率渲染 HUD，以节省 GPU 时间。数值越低，HUD 文字和图像越模糊，不影响画面其余部分。
 $HudResolutionScale,HUD 分辨率
 $Menu_Options_Keybinding_Control___Toggle_HUD,切换 HUD
-$Menu_Options_Keybinding_Control___Toggle_Delta,切换差值计时器
+$Menu_Options_Keybinding_Control___Toggle_Delta,切换圈速差计时器
 $Menu_Options_Keybinding_Control___Toggle_Resource_Bars,切换资源条
 $Menu_Options_Keybinding_Control___Toggle_Timing_Display,切换计时面板
 $Menu_Options_Keybinding_Control___Toggle_Track_Map_Static,切换赛道地图样式
@@ -7880,8 +7880,8 @@ $simbridge_source_editors_car_13679_description,"Fiat 600的车壳，一升发�
 它的许多涂装来自今天仍在Kampf der Zwerge小型房车德国历史系列赛Abarth Coppa Mille组别征战的赛车，车队包括Scuderia Topolino、Tessaro Team与Classic Racing Altena。在RaceRoom中，它与Mini Cooper S、NSU TTS、VW Scirocco同属Group 2。"
 $gameplay_setting_start_mode_selection_formation,编队圈
 $InGame_DTMHud_Overlay_SlowDownPenalty_CutTrack_1st_Description,因切弯被判减速处罚
-$InGame_DTMHud_Overlay_SlowDownPenalty_Served_Text,减速处罚已执行。时间已返还。
-$InGame_DTMHud_Overlay_SlowDownPenalty_CutTrack_Mult_Description,因切弯被判加长减速处罚
+$InGame_DTMHud_Overlay_SlowDownPenalty_Served_Text,减速处罚已执行，已让回所需时间。
+$InGame_DTMHud_Overlay_SlowDownPenalty_CutTrack_Mult_Description,因切弯，减速处罚时间延长
 $InGame_DTMHud_Overlay_Shared_SlowDownPenalty_Text,减速处罚
 $Menu_Options_Keybinding_Control___Toggle_Data_Display,切换数据面板
 $simbridge_source_editors_track_trackitem_13631_description,"Glasbachrennen沿L1027公路穿过图林根森林，从Bad Liebenstein附近的Steinbach起爬。它于1974年首次举办，当时还在东德境内，如今是FIA欧洲爬山锦标赛的一站。
@@ -7889,12 +7889,12 @@ RaceRoom中的这条山路全长略超5 km，路面狭窄，在森林中爬升22
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSmoothing_Notes,平滑转向力中的尖锐峰值和高频振动，带来更舒适、真实的手感。
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackSmoothing,平滑
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackRoadNoise_Notes,根据赛道表面添加高频路面振动。##模拟通过车身而非转向机构感受到的颠簸和振动。
-$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackRoadNoise,路面噪音
+$Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackRoadNoise,路面振动
 $Menu_Options_ControllerSettings_ForceFeedback_PowerSteering_Realistic,真实
 $Menu_Options_ControllerSettings_ForceFeedback_PowerSteering_AllCars,所有车辆
 $Menu_Options_ControllerSettings_ForceFeedback_PowerSteering_Notes,"选择现实中不带助力的车辆是否也获得助力。无论是否启用助力，FFB 都会缩放到相同的峰值输出。##控制哪些车辆使用助力转向：
 
-**拟真:** 仅现实中带有助力的车辆
+**真实:** 仅现实中带有助力的车辆
 **所有车辆:** 每辆车，包括现实中不带助力的车辆，如经典房车、GT 赛车和许多方程式赛车"
 $Menu_Options_ControllerSettings_ForceFeedback_PowerSteering,助力转向
 $Menu_Options_ControllerSettings_ForceFeedback_ForceFeedbackGyroDamping_Notes,"随速度增长的阻尼。可抑制方向盘摆动，且不会增加力度。##增强旋转前轮带来的陀螺阻尼。在稳定过弯时不会增加任何力度，因此转向重量保持不变。
@@ -7924,7 +7924,7 @@ $Menu_VR_HudSize_Notes,在 VR 中驾驶时 HUD 显示的大小。也可在赛道
 $Menu_VR_HudSize,VR HUD 大小
 $Menu_Options_Keybinding_Control___Decrement_VR_HUD_Size,减小 HUD 大小
 $Menu_Options_Keybinding_Control___Increment_VR_HUD_Size,增大 HUD 大小
-$Menu_Options_CockpitCamHorizonLock_Notes,从座舱摄像机中去除多少车辆的俯仰和侧倾，使地平线保持水平，而座舱在车手周围移动
+$Menu_Options_CockpitCamHorizonLock_Notes,调整座舱视角抵消车身俯仰和侧倾的程度。数值越高，地平线越稳定，座舱相对视野的晃动越明显。
 $Menu_Options_CockpitCamHorizonLock,地平线锁定
 $Menu_VR_FoveatedRendering_Notes,在 VR 中，将焦点区域以全分辨率渲染，其余区域以较低分辨率渲染，以节省 GPU 时间。推荐使用 DXVK。##在 Steam 中使用“RaceRoom (VR) with DXVK”启动选项时收益更大。在 GPU 限制帧率时帮助最大：它会增加一些 CPU 负载，因此当 CPU 是瓶颈时可能降低帧率。下次加载赛道时生效。
 $Menu_VR_FoveatedRendering,注视点渲染
@@ -7952,10 +7952,12 @@ $simbridge_source_editors_car_14155_description,"这辆前轮驱动的四门赛�
 涂装来自 1997 至 1999 年英国房车锦标赛和 1998 年德国 STW 房车赛。在 RaceRoom 的 Super Touring 组，它与阿尔法·罗密欧 156、奥迪 A4、宝马 320i、福特 Mondeo、本田 Accord、欧宝 Vectra、标致 406、雷诺 Laguna、沃尔沃 850 和 S40 同场竞技。"
 $simbridge_source_editors_car_14164_description,"这是第五代 Clio Cup 的 2024 年改款车型，参加了 2026 年 Clio Cup 系列赛。它搭载 1.3 升涡轮增压四缸发动机，通过序列式变速箱驱动前轮。
 2026 年赛季在欧洲设有七站，多数与 Ultimate Cup Series 同场举行。游戏收录了 GPA Racing、Rangoni Corse、Milan Compétition、GM Sport、Stucki Motorsport 和 Westbourne Motorsport 等参赛车队的涂装。David Pouget 和 GPA Racing 分别夺得了 2025 年车手和车队冠军。Clio 在 RaceRoom 中设有独立组别。"
-$simbridge_source_editors_car_14161_description,"这款改款 911 Cup 于 2025 年 8 月亮相，从 2026 赛季起在保时捷美孚 1 号超级杯和部分卡雷拉杯赛事中接替 992 GT3 Cup。保时捷将车名简化为 911 Cup。它基于 992.2 代 911 打造，车头沿用了同期 911 GT3 的设计。
+$simbridge_source_editors_car_14161_description,"这款改款 911 Cup 于 2025 年 8 月亮相，从 2026 赛季起在保时捷美孚 1 号超级杯和部分卡雷拉杯赛事中接替 992 GT3 Cup。保时捷从车名中去掉了 GT3，改称 911 Cup。它基于 992.2 代 911 打造，车头沿用了同期 911 GT3 的设计。
 4.0 升自然吸气水平对置六缸发动机输出 512 bhp，比前款多 10 bhp，搭配六速序列式变速箱。截至 2025 年 8 月，保时捷已为单一车型赛事制造了 5,381 辆 911。在 RaceRoom 中，这款车与耐力赛版 992 同属保时捷 992 GT3 Cup 组。"
 $simbridge_source_editors_track_trackitem_9656_description,"第戎-普勒努瓦赛道坐落在法国勃艮第的丘陵间，靠近第戎市。赛道于 1972 年 5 月启用，为举办 1977 年法国大奖赛而延长至现在的 3.801 公里。
 这里举办过六场 F1 大奖赛，分别是 1974、1977、1979、1981 和 1984 年的法国大奖赛，以及 1982 年的瑞士大奖赛。1979 年，让-皮埃尔·雅布依为雷诺拿下 F1 涡轮增压赛车的首胜，同场的吉尔·维伦纽夫和勒内·阿尔努则为第二名展开了轮对轮的较量。如今，法国 FFSA GT 锦标赛仍在这里举行。
 赛道按顺时针方向行驶，共有 12 个弯，高低落差约 30 米，节奏流畅，平均速度很高。"
 $InGame_GarageScreen_CarSetup_Box4WD_Title_Text,四轮驱动
 $Portal_Global_Eula,最终用户许可协议
+$SplashScreen_MotD_Header2,弯心猎手
+$Menu_MediaItemOverlay_ApexHunt,弯心猎手

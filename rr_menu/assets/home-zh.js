@@ -150,6 +150,32 @@
   };
 
   function rankedDetails(parent, text) {
+    if (parent.closest('.鍴 a.殰') && text.startsWith('Registration opens: ')) {
+      return '开放报名时间：' + text.slice('Registration opens: '.length);
+    }
+    if (parent.matches('.殳')) {
+      const split = /^Split (\d+)$/.exec(text);
+      if (split) return '第 ' + split[1] + ' 组';
+    }
+    if (parent.matches('.殳 > strong') && text === 'of') return '／';
+    if (parent.matches('.碉 > .碍')) {
+      const race = /^Race (\d+)( Rolling start)?$/.exec(text);
+      if (race) return '第 ' + race[1] + ' 场正赛' + (race[2] ? '滚动发车' : '');
+    }
+    if (parent.matches('.峔 > .峪')) {
+      const length = /^(\d+) (LAPS|MIN)$/.exec(text);
+      if (length) return length[1] + (length[2] === 'LAPS' ? ' 圈' : ' 分钟');
+    }
+    if (parent.matches('.碢, .磸, .碉 > .碛')) {
+      const session = /^(?:(Q|R\d*): )?(\d+)\s*(min|laps?)(?: \(~(\d+)min\)| · ~(\d+)min)?$/.exec(text);
+      if (session) {
+        const [, mode, count, unit, estimate, tableEstimate] = session;
+        const phase = !mode ? '' : mode === 'Q' ? '排位赛：' : mode === 'R' ? '正赛：' :
+          '第 ' + mode.slice(1) + ' 场正赛：';
+        const minutes = estimate ?? tableEstimate;
+        return phase + count + (unit === 'min' ? ' 分钟' : ' 圈') + (minutes ? '（约 ' + minutes + ' 分钟）' : '');
+      }
+    }
     if (parent.matches('.殼 > p > strong')) {
       const best = matchLabel(text, /^(?<label>.+?:)\s+(?:(?<minutes>\d+)m\s+)?(?<seconds>\d{2}\.\d{3})s$/,
         { label: 'c974ed4d37ef7fd0' });
@@ -165,7 +191,7 @@
         return duration.race ? `正赛：${time}` : time;
       }
     }
-    if (parent.matches('.纊, .羨, .潪')) {
+    if (parent.matches('.纊, .羨, .潪, .羙 > .羖')) {
       const round = /^Round (\d+)(?: · (Current round|Round closed|Upcoming))?$/.exec(text);
       if (round) {
         const state = { 'Current round': '当前轮次', 'Round closed': '本轮已结束', Upcoming: '即将开始' }[round[2]];
@@ -209,9 +235,19 @@
   function translateMenuDetails(section, parent, text, id) {
     if (parent.matches('.铞 > .铒') && /^enter$/i.test(text)) return '回车';
     if (parent.matches('.覲')) {
+      const minimum = /^Type at least (\d+) characters to search$/.exec(text);
+      if (minimum) return '输入至少 ' + minimum[1] + ' 个字符以搜索';
       const empty = /^No results for "([\s\S]*)"$/.exec(text);
       if (empty) return `未找到与“${empty[1]}”相关的结果`;
       if (text === 'Searching…') return '正在搜索…';
+    }
+    if (parent.matches('dialog.倬 .杩')) {
+      const items = /^(\d+) items$/.exec(text);
+      if (items) return items[1] + ' 件商品';
+    }
+    if (parent.matches('dialog.倬 .杄')) {
+      const layouts = /^Track · includes (\d+) layouts$/.exec(text);
+      if (layouts) return '赛道 · 含 ' + layouts[1] + ' 种布局';
     }
     if ((section === 'leaderboards' && parent.matches('.违.迹')) ||
         (section === 'profile' && parent.matches('.謩 .狱'))) {
@@ -258,6 +294,10 @@
     }
     if (section === 'competitions') {
       if (parent.matches('.孺 .壂')) {
+        const days = /^1 day (\d+) h left$/.exec(text);
+        if (days) return '剩余 1 天 ' + days[1] + ' 小时';
+        const clock = /^(?:(\d+) h )?(\d+) min left$/.exec(text);
+        if (clock) return '剩余 ' + (clock[1] ? clock[1] + ' 小时 ' : '') + clock[2] + ' 分钟';
         const remaining = /^(\d+) (day|days|hour|hours|minute|minutes) left$/.exec(text);
         if (remaining) {
           const unit = remaining[2].startsWith('day') ? '天' : remaining[2].startsWith('hour') ? '小时' : '分钟';

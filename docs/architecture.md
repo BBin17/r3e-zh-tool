@@ -1,6 +1,6 @@
 # R3E 汉化工具架构审查
 
-2026-12-13 · 基于 v0.4.4 · 目标预览版 0.4.5-preview.1
+2026-12-13 · 基于 v0.4.5 · 目标预览版 0.4.6-preview.1
 
 **可以在 .NET 10 / WPF 上继续升级。** 当前主要风险集中在写入游戏文件后的中断恢复、跨版本兼容和发布验证。继续保留 Windows 原生界面、NSIS 安装程序和游戏网页所需的 JavaScript。日常运行、离线译文处理、发布签名与测试已从旧 Python 工程迁出。
 
@@ -12,7 +12,8 @@
 | [启动与还原](../windows/R3eZh/LocalizationWorkflow.cs) | 确认游戏已关闭，按顺序准备基础文本、HUD、网页菜单并启动游戏 | 端口冲突或基础文本失败需用户同意才能跳过。游戏启动失败时停止本次菜单会话 |
 | [游戏数据](../windows/TranslationFormat/) | JCA 编解码、语言段、CSV、签名译文、更新清单 | .NET 10 共享库，无 WPF 依赖。窗口、工作表和签名工具共用文件格式 |
 | [基础文本](../windows/R3eZh/BaseLocalization.cs) 和 [Steam](../windows/R3eZh/Steam.cs) | 备份、安装记录、缓存与跨构建恢复 | 同一哈希可回退到其他完好副本。损坏副本保留，校验失败时禁止写回。游戏版本变化时核对 Steam 本地清单 |
-| [HUD](../windows/R3eZh/HudLocalization.cs) 和 [字体](../windows/R3eZh/HudFont.cs) | 面板、动态信号、字形与校验记录 | 兼容第 1 至 7 版备份。第 8 版仍有 24 个面板，分别校验字体。修订号 9 会重建旧缓存，补齐「正在保存回放」「刷新历史最快圈」等赛中提示所需字形，仅排行榜和多功能面板扩充车手姓名字库 |
+| [HUD](../windows/R3eZh/HudLocalization.cs) 和 [字体](../windows/R3eZh/HudFont.cs) | 面板、动态信号、字形与校验记录 | 第 9 版备份兼容第 1 至 8 版。保留 24 个必需面板，逐面板校验字体。修订号 10 重建旧缓存，消息框和消息日志覆盖内置基础译文的汉字，排行榜和多功能面板另含扩展姓名字库 |
+| [座舱仪表](../windows/R3eZh/DashboardLocalization.cs) | 按车型识别并翻译支持的仪表 | 首次安装时只处理 `Cosmo/datadisplays` 下原件哈希匹配的仪表。之后发现新增且匹配的仪表时提示更新。已经写入备份记录的仪表必须通过校验才能升级或恢复 |
 | [网页菜单](../windows/R3eZh/MenuLocalization.cs) | 本机页面发现、连接、观察器和停用 | 复用 [8 份 JSON 和 1 份 JS](../rr_menu/assets/)。仅含属性翻译的页面也可保持连接，等待动态内容 |
 | [安装](../windows/R3eZh/Installation.cs) 与 [更新](../windows/R3eZh/Updater.cs) | 安装位置、偏好、更新源、替换程序和卸载 | 各下载源独立验签，标签和哈希必须匹配。新版启动时核对已安装版本。窗口和卸载共用还原流程，任何恢复错误都会阻止卸载清理 |
 | [离线工具](../windows/TranslationTool/) 与 [签名工具](../windows/ReleaseTool/) | 导出和回读、签名译文包与发布清单 | 两个命令行工具均可在 macOS 和 Windows 上运行。私钥不进入客户端、安装包或构建验证程序 |

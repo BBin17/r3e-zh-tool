@@ -10,7 +10,7 @@ internal sealed class HudLocalization
     internal const string FontName = "r3eracezh";
     private const string ReceiptName = "receipt.json";
     private const int Version = 8;
-    private const int TranslationRevision = 8;
+    private const int TranslationRevision = 9;
     private static readonly Regex Digest = new(@"\A[0-9a-f]{64}\z");
     private static readonly Lazy<JsonObject> Definitions =
         new(() => JsonNode.Parse(Assets.Read("HudTranslations.json"))!.AsObject());
@@ -43,9 +43,18 @@ internal sealed class HudLocalization
         var table = Assets.ParseTranslations(input.Bytes, input.Signed);
         string[] keys = ["$BeatTargetTime", "$Player_Control", "$AI_Control", "$hold", "$second",
             "$MultiPlayer_ReturnToGarage", "$TryBeforeYouBuy_ReturnToStore", "$WrongWay", "$Disqualified",
-            "$DeviceDisconnected", "$ScreenshotTaken", "$NewSessionBest", "$MP_Player_Entered_game", "$MP_Player_left_game"];
+            "$DeviceDisconnected", "$ScreenshotTaken", "$MP_Player_Entered_game", "$MP_Player_left_game",
+            "$Saving_Replay", "$Paused", "$GOT_CONTROL", "$NewSessionBest", "$NewAlltimeBest",
+            "$New_Fastest_Lap_capitalized", "$LapWillNotCount", "$InvalidLap", "$Invalid_Lap_Time_capitalized",
+            "$CurrentLapTimeInvalid", "$NextLapTimeInvalid", "$Outlap", "$Outlap_capitalized",
+            "$Finish_capitalized", "$Race_Finish_In"];
+        var overlays = table.Where(pair => pair.Key.StartsWith("$InGame_Message_", StringComparison.Ordinal) ||
+            pair.Key.StartsWith("$InGame_Overlay_", StringComparison.Ordinal) ||
+            pair.Key.StartsWith("$InGame_DTMHud_Overlay_", StringComparison.Ordinal));
+        var messages = keys.Select(key => table.GetValueOrDefault(key)).Concat(overlays.Select(pair => pair.Value));
+        // Line breaks in multi-line notices control layout and have no glyph.
         return Recipe["alphabet"]!.GetValue<string>() + "打破目标时间" +
-            string.Concat(keys.Select(key => table.GetValueOrDefault(key)));
+            string.Concat(messages).ReplaceLineEndings("");
     }
 
     private string Panel(string name) => Path.Combine(Path.GetDirectoryName(hud)!, name switch

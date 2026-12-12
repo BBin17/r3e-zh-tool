@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>R3E-ZH-Tool</AssemblyName>
-    <Version Condition="'$(Version)' == ''">0.4.4-preview.2</Version>
+    <Version Condition="'$(Version)' == ''">0.4.5-preview.1</Version>
     <DefineConstants Condition="'$(NativeOfficial)' == 'true' and '$(LegacyPythonUpgrade)' == 'true'">$(DefineConstants);LEGACY_PYTHON_UPGRADE</DefineConstants>
     <ApplicationIcon>../../app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>

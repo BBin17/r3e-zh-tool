@@ -161,8 +161,20 @@ internal static class DataChecks
             "target lap and earlier pack glyphs");
         Check(titles["$MP_Player_Entered_game"] == "已加入房间" && titles["$MP_Player_left_game"] == "已离开房间" &&
             "已加入离开房间".All(alphabet.Contains), "room notices without trailing punctuation");
+        Check(titles["$Saving_Replay"] == "正在保存回放" && titles["$NewAlltimeBest"] == "刷新历史最快圈" &&
+            !alphabet.Any(char.IsControl), "replay and record prompts, no control glyphs");
+        var box = Message("message_box", "message", "", new() { ["message"] = "messageBoxText" });
+        var best = titles["$NewAlltimeBest"];
+        foreach (var text in new[] { best, best + "\n1232", best + " 1:19.062", titles["$Saving_Replay"] })
+        {
+            var popup = Display(box, new() { ["messageBoxText"] = text });
+            var log = Display(message, new() { ["msg2_text"] = text, ["msg2_sender"] = "" });
+            Check(popup == text && log == text, "HUD preserves message " + text.ReplaceLineEndings("\\n"));
+        }
         foreach (var key in new[] { "$BeatTargetTime", "$Player_Control", "$AI_Control", "$WrongWay",
-            "$Disqualified", "$DeviceDisconnected", "$ScreenshotTaken", "$NewSessionBest" })
+            "$Disqualified", "$DeviceDisconnected", "$ScreenshotTaken", "$NewSessionBest", "$Saving_Replay",
+            "$NewAlltimeBest", "$InvalidLap", "$Paused", "$CurrentLapTimeInvalid", "$NextLapTimeInvalid",
+            "$New_Fastest_Lap_capitalized", "$InGame_DTMHud_Overlay_InvalidLap_ExcessiveForce_Description" })
             Check(titles[key].All(alphabet.Contains), "HUD glyphs " + key);
         foreach (var key in new[] { "$MultiPlayer_ReturnToGarage", "$TryBeforeYouBuy_ReturnToStore" })
             Check($"{titles["$hold"]} ESC 1 {titles["$second"]}: {titles[key]}".All(alphabet.Contains), "HUD glyphs " + key);
@@ -217,7 +229,10 @@ internal static class DataChecks
             panel!["font"] = FileOps.Hash(bytes);
         }
         File.WriteAllText(receipt, current.ToJsonString());
-        Check(hud.Status() == "已安装", "current HUD receipt with separate driver fonts");
+        Check(hud.Status() == "待更新", "HUD v8 revision 8 needs regenerated message fonts");
+        current["translation_revision"] = 9;
+        File.WriteAllText(receipt, current.ToJsonString());
+        Check(hud.Status() == "已安装", "HUD v8 revision 9 with separate driver fonts");
         var driverFont = Path.Combine(cosmo, "hud", "standings", "fonts", "r3eracezh.ttf");
         File.WriteAllText(driverFont, "font");
         Check(hud.Status().StartsWith("读取失败"), "swapped driver font rejected");

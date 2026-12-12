@@ -113,7 +113,9 @@ try
     Console.WriteLine(hud.Install());
     Check(hud.Status()=="已安装" && hud.Install().Contains("已就绪"), "HUD install and cache");
     foreach (var name in new[] { "message_log", "message_box" })
-        CheckFont(root, panels[name], table["$BeatTargetTime"] + " 1:19.062 " + table["$Player_Control"] + "打破目标时间");
+        CheckFont(root, panels[name], table["$BeatTargetTime"] + " 1:19.062 " + table["$Player_Control"] +
+            "打破目标时间" + table["$Saving_Replay"] + table["$NewAlltimeBest"] + table["$NewSessionBest"] +
+            table["$InvalidLap"] + table["$Paused"]);
     foreach (var name in new[] { "standings", "mfd" })
     {
         CheckFont(root, panels[name], "Z. 张晓宇陈林王龍賽車");

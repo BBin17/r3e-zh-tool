@@ -29,4 +29,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File windows\check.ps1
 
 ## 版本与发行
 
-预览版本在 [R3eZh.csproj](windows/R3eZh/R3eZh.csproj) 中定义。每次新出测试包递增预览编号，按版本号使用独立输出目录。正式构建从验收通过的源码使用 `-ReleaseVersion` 传入三段正式版本号。正式版依赖签名译文包与公钥，由维护者在可信环境中验证并签名。保留历史正式版及其原有附件，旧客户端八版升级规则见 [兼容约定](windows/README.md#兼容约定)。
+预览版本在 [R3eZh.csproj](windows/R3eZh/R3eZh.csproj) 中定义。每次新出测试包递增预览编号，按版本号使用独立输出目录。正式构建从验收通过的源码使用 `-ReleaseVersion` 传入三段正式版本号。正式版依赖签名译文包与公钥，由维护者在可信环境中验证并签名。GitHub 保留历史正式版及其原有附件，Gitee 镜像仅保留最近 5 个正式版的附件。旧客户端八版升级规则见 [兼容约定](windows/README.md#兼容约定)。

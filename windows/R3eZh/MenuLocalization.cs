@@ -1,4 +1,7 @@
 using System.Diagnostics;
+using System.Buffers.Binary;
+using System.Net;
+using System.Runtime.InteropServices;
 using System.Net.Http;
 using System.Net.WebSockets;
 using System.Text.Json;
@@ -38,29 +41,43 @@ internal sealed class MenuLocalization : IDisposable
         LocallyListening();
     }
 
+    [DllImport("iphlpapi.dll")]
+    private static extern uint GetExtendedTcpTable([Out] byte[] table, ref int size, bool sort,
+        int family, int tableClass, uint reserved);
+
+    // TCP_TABLE_OWNER_PID_LISTENER. The IPv6 table also includes two scope IDs.
+    private static IEnumerable<(IPAddress Address, int Pid)> Listeners(bool ipv6)
+    {
+        var buffer = new byte[4096];
+        for (var attempt = 0; ; attempt++)
+        {
+            var size = buffer.Length;
+            var status = GetExtendedTcpTable(buffer, ref size, false, ipv6 ? 23 : 2, 3, 0);
+            if (status == 0) break;
+            if (status != 122 || attempt >= 3 || size is < 4 or > 16777216)
+                throw new IOException($"无法检查网页菜单端口（Windows {status}）。");
+            buffer = new byte[size];
+        }
+        var stride = ipv6 ? 56 : 24;
+        var count = BitConverter.ToUInt32(buffer);
+        if (count > (buffer.Length - 4) / stride) throw new IOException("无法读取网页菜单端口。");
+        for (var i = 0; i < count; i++)
+        {
+            var row = 4 + i * stride;
+            if (BinaryPrimitives.ReadUInt16BigEndian(buffer.AsSpan(row + (ipv6 ? 20 : 8))) != 8080) continue;
+            var address = new IPAddress(buffer.AsSpan(row + (ipv6 ? 0 : 4), ipv6 ? 16 : 4));
+            yield return (address, BitConverter.ToInt32(buffer, row + stride - 4));
+        }
+    }
+
     private static bool LocallyListening()
     {
-        using var process = Process.Start(new ProcessStartInfo("netstat", "-ano -p tcp")
-        {
-            UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true
-        }) ?? throw new IOException("无法检查网页菜单端口。");
-        var output = process.StandardOutput.ReadToEndAsync();
-        if (!process.WaitForExit(4000))
-        {
-            process.Kill();
-            throw new IOException("检查网页菜单端口超时。");
-        }
-        if (process.ExitCode != 0) throw new IOException("无法检查网页菜单端口。");
-        var listeners = output.GetAwaiter().GetResult().Split('\n')
-            .Select(line => line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
-            .Where(row => row.Length >= 5 && row[0] == "TCP" && row[1].EndsWith(":8080", StringComparison.Ordinal) &&
-                (row[3] == "LISTENING" || row[2] is "0.0.0.0:0" or "[::]:0")).ToArray();
         var isIpv4 = false;
         var owners = new HashSet<string>();
-        foreach (var row in listeners)
+        foreach (var (address, pid) in Listeners(false).Concat(Listeners(true)))
         {
             var owner = "未知进程";
-            if (int.TryParse(row[^1], out var pid))
+            if (pid > 0)
             {
                 try
                 {
@@ -76,9 +93,9 @@ internal sealed class MenuLocalization : IDisposable
                 owners.Add(owner == "未知进程" || !ProcessName.IsMatch(owner) ? "未知进程" : $"{owner}.exe");
                 continue;
             }
-            if (row[1] is not ("127.0.0.1:8080" or "[::1]:8080"))
+            if (!address.Equals(IPAddress.Loopback) && !address.Equals(IPAddress.IPv6Loopback))
                 throw new InvalidOperationException("RaceRoom 网页菜单端口超出本机回环地址。");
-            isIpv4 |= row[1] == "127.0.0.1:8080";
+            isIpv4 |= address.Equals(IPAddress.Loopback);
         }
         if (owners.Count > 0)
             throw new InvalidOperationException($"网页菜单端口 8080 被占用（{string.Join("、", owners.Order().Take(5))}）。");
@@ -151,7 +168,7 @@ internal sealed class MenuLocalization : IDisposable
             program.Replace(marker, charts.ToJsonString(), StringComparison.Ordinal) + "(true)");
     }
 
-    internal void Start(Action<string> log)
+    internal void Start(Action<string> log, Action<string> status)
     {
         if (watcher is not null) throw new InvalidOperationException("网页菜单汉化正在运行。");
         var signal = new EventWaitHandle(false, EventResetMode.ManualReset, EventName, out var created);
@@ -167,9 +184,14 @@ internal sealed class MenuLocalization : IDisposable
             {
                 using (signal)
                 {
-                    try { await Watch(scripts, signal, log, cancellation.Token); }
+                    try
+                    {
+                        await Watch(scripts, signal, log, status, cancellation.Token);
+                        status("已停用");
+                    }
                     catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
-                    catch (Exception ex) { log($"网页菜单：{ex.Message}"); }
+                    catch (Exception ex) { status("准备失败"); log($"网页菜单：{ex.Message}"); }
+                    finally { Paths = []; }
                 }
             });
         }
@@ -181,12 +203,14 @@ internal sealed class MenuLocalization : IDisposable
     }
 
     private async Task Watch((string Overlay, string Charts) scripts, EventWaitHandle signal, Action<string> log,
-        CancellationToken token)
+        Action<string> status, CancellationToken token)
     {
         var deadline = DateTime.UtcNow.AddSeconds(120);
         var documents = new Dictionary<Uri, string>();
         var failures = new Dictionary<Uri, string>();
         var applied = false;
+        var ready = false;
+        using var pages = new PageConnections();
         while (!token.IsCancellationRequested && !signal.WaitOne(0))
         {
             (string Path, Uri Endpoint)[]? targets;
@@ -195,25 +219,28 @@ internal sealed class MenuLocalization : IDisposable
             catch (OperationCanceledException) when (!token.IsCancellationRequested) { targets = []; }
             if (targets is null && applied && !Steam.IsRunning()) return;
             var active = targets ?? [];
-            if (active.Length > 0) Paths = active.Select(item => SafeRoute(item.Path)).Distinct().ToArray();
-            var current = active.Select(item => item.Endpoint).ToHashSet();
+            Paths = active.Select(item => SafeRoute(item.Path)).Distinct().ToArray();
+            var supported = active.Where(item => Route.IsMatch(item.Path)).ToArray();
+            var current = supported.Select(item => item.Endpoint).ToHashSet();
+            pages.Prune(current);
             foreach (var key in documents.Keys.Where(uri => !current.Contains(uri)).ToArray()) documents.Remove(key);
             foreach (var key in failures.Keys.Where(uri => !current.Contains(uri)).ToArray()) failures.Remove(key);
 
-            foreach (var (path, endpoint) in active.Where(item => Route.IsMatch(item.Path)))
+            foreach (var (path, endpoint) in supported)
             {
                 if (signal.WaitOne(0)) return;
                 try
                 {
                     using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
                     timeout.CancelAfter(TimeSpan.FromSeconds(4));
-                    using var page = await DebugPage.Connect(endpoint, timeout.Token);
+                    var page = await pages.Open(endpoint, timeout.Token);
                     var frame = await page.Call("Page.getFrameTree", new { });
                     var root = frame["frameTree"]!["frame"]!;
                     var frameId = root["id"]!.GetValue<string>();
                     var loader = root["loaderId"]?.GetValue<string>();
                     var document = $"{frameId}:{loader}";
                     if (loader is not null && documents.GetValueOrDefault(endpoint) == document) continue;
+                    documents.Remove(endpoint);
                     if ((await page.Evaluate(Bridge))?.GetValue<bool>() != true) continue;
                     await page.Evaluate(scripts.Charts);
                     var result = await page.Evaluate(scripts.Overlay, await page.World(frameId));
@@ -228,6 +255,8 @@ internal sealed class MenuLocalization : IDisposable
                     ex is IOException or WebSocketException or OperationCanceledException or JsonException
                         or InvalidOperationException or HttpRequestException)
                 {
+                    pages.Close(endpoint);
+                    documents.Remove(endpoint);
                     if (failures.GetValueOrDefault(endpoint) == ex.Message) continue;
                     failures[endpoint] = ex.Message;
                     log($"网页菜单暂时无法应用：{SafeRoute(path)}，{ex.Message}");
@@ -235,7 +264,13 @@ internal sealed class MenuLocalization : IDisposable
             }
             if (!applied && DateTime.UtcNow >= deadline)
                 throw new InvalidOperationException("等待 RaceRoom 网页菜单超时。");
-            await Task.Delay(850, token);
+            if (ready != (documents.Count > 0))
+            {
+                ready = documents.Count > 0;
+                status(ready ? "已应用" : "等待游戏页面");
+            }
+            // The in-page observer handles SPA changes. Poll faster only while attaching.
+            await Task.Delay(ready && documents.Count == current.Count ? 2000 : 700, token);
         }
     }
 
@@ -279,8 +314,38 @@ internal sealed class MenuLocalization : IDisposable
 
     public void Dispose() => cancellation.Dispose();
 
-    private sealed class DebugPage(ClientWebSocket socket, CancellationToken token) : IDisposable
+    // Owned exclusively by the single watcher. Reuse a socket only while the endpoint
+    // is still present in the freshly validated, loopback-only target list.
+    private sealed class PageConnections : IDisposable
     {
+        private readonly Dictionary<Uri, DebugPage> open = [];
+        internal async Task<DebugPage> Open(Uri endpoint, CancellationToken token)
+        {
+            if (!open.TryGetValue(endpoint, out var page))
+                open[endpoint] = page = await DebugPage.Connect(endpoint, token);
+            page.Token = token;
+            return page;
+        }
+
+        internal void Close(Uri endpoint)
+        {
+            if (open.Remove(endpoint, out var page)) page.Dispose();
+        }
+
+        internal void Prune(HashSet<Uri> current)
+        {
+            foreach (var endpoint in open.Keys.Where(uri => !current.Contains(uri)).ToArray()) Close(endpoint);
+        }
+
+        public void Dispose()
+        {
+            foreach (var page in open.Values) page.Dispose();
+        }
+    }
+
+    private sealed class DebugPage(ClientWebSocket socket, CancellationToken initialToken) : IDisposable
+    {
+        internal CancellationToken Token { private get; set; } = initialToken;
         private int sequence;
 
         internal static async Task<DebugPage> Connect(Uri uri, CancellationToken token)
@@ -296,6 +361,7 @@ internal sealed class MenuLocalization : IDisposable
 
         internal async Task<JsonNode> Call(string method, object parameters)
         {
+            var token = Token;
             var id = ++sequence;
             var request = JsonSerializer.SerializeToUtf8Bytes(new { id, method, @params = parameters });
             await socket.SendAsync(request, WebSocketMessageType.Text, true, token);

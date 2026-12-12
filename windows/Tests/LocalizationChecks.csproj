@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../R3eZh/Assets.cs;../R3eZh/FileOps.cs;../R3eZh/Steam.cs;../R3eZh/GlobalUsings.cs;../R3eZh/BaseLocalization.cs;../R3eZh/Jca.cs;../R3eZh/MenuLocalization.cs;../R3eZh/HudLocalization.cs" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <EmbeddedResource Include="../../rr_menu/assets/*;../../blowfish_tables.json;../../translations/zh-translations.csv;../R3eZh/HudTranslations.json" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

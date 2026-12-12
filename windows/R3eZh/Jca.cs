@@ -136,6 +136,8 @@ internal sealed record Localization(byte[] Prologue, List<Localization.Section> 
                 if (starts.Count != Languages.Length)
                     continue;
                 starts.Add(records.Count);
+                if (Enumerable.Range(0, Languages.Length).Any(i => (starts[i + 1] - starts[i]) % 2 != 0))
+                    continue;
                 var sections = new List<Section>();
                 for (var i = 0; i < Languages.Length; i++)
                 {

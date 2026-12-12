@@ -618,7 +618,7 @@ $SplashScreen_MotD_Text14,"<font size='37'>边做边学</font>
 <font size='30'>你的赛车线会变化并反映你的驾驶风格；每次刷新最快圈时，它都会自动更新。</font>
 <font size='37'>颜色含义</font>
 <font size='30'><ul><li>绿色 = 全油门</li><li>黄色 = 滑行或部分踩下油门</li><li>橙色 = 滑行或轻踩刹车</li><li>红色 = 重踩刹车</li><li>红色标记：刹车点</li><li>白色标记：换挡点</li></ul></font>"
-$SplashScreen_MotD_Header1,GET REAL 内容包
+$SplashScreen_MotD_Header1,GET REAL 组合包
 $SplashScreen_MotD_Text1,"<font size='37'>包含内容</font>
 <font size='30'><ul><li>Get Real™ 驾驶模型</li><li>车辆调校界面</li><li>轮胎磨损与升温选项</li><li>燃油消耗</li><li>损伤系统</li><li>最长 60 分钟比赛时长</li><li>大师级 Apex Hunt™</li></ul></font>"
 $SplashScreen_MotD_Text2,"<font size='37'>学习工具</font>
@@ -800,7 +800,7 @@ $Menu_Options_Keybinding_Control___Headlights,大灯
 $Menu_Options_Keybinding_Control___Display_Driver_Nametags,显示车手姓名
 $Menu_Options_Keybinding_Control___Brake_Bias_Front,刹车偏置前移
 $Menu_Options_Keybinding_Control___Brake_Bias_Rear,刹车偏置后移
-$Menu_Options_Keybinding_Control___Toggle_AI_Control,切换AI控制
+$Menu_Options_Keybinding_Control___Toggle_AI_Control,切换 AI 控制
 $Menu_Options_Keybinding_Control___Toggle_Driver_Name_Tags,切换车手姓名
 $Menu_Options_Keybinding_Control___Toggle_Virtual_Mirror,切换虚拟后视镜
 $Menu_Options_Keybinding_Control___Toggle_Position_Bar,切换排名栏
@@ -2373,7 +2373,7 @@ $simbridge_source_editors_car_caritem_1686_1943_description,Saleen S7R 是标准
 $simbridge_source_editors_car_caritem_2044_2062_description,Capri 是真正来自过去的一记重拳，曾是一个时代的海报主角，至今仍让任何驾驶者都不敢掉以轻心。钻进对手的后视镜里吧——看到它那副大胆而凶悍的线条，对方说不定就会主动让路。
 $simbridge_source_editors_car_caritem_2116_2201_description,这台标志性的E30 M3堪称经典中的经典，它在世界各地赢下无数比赛，也拥有一批狂热的全球拥趸。近乎完美的直列4缸发动机与出色的操控，让它成为这个竞争激烈组别里的标杆车型。
 $simbridge_source_editors_features_apex_hunt_description,起初，Apex Hunt是一个学习工具，帮你熟悉RaceRoom Racing Experience的所有赛道与各种布局。当你摸清了每条赛道的走法之后，Apex Hunt™就会变成一场对你技术的挑战。
-$Menu_MediaItemOverlay_TrackTest,赛道测试
+$Menu_MediaItemOverlay_TrackTest,赛道试驾
 $Menu_MediaItemOverlay_GeneratedChampionship,生成的锦标赛
 $Menu_MediaItemOverlay_Ghost,幽灵车
 $Menu_MediaItemOverlay_Hotlap_SessionBest,单圈 | 场次最佳
@@ -3983,7 +3983,7 @@ $gameplay_setting_start_mode_selection_standing,静止起步
 $Portal_Multiplayer_ServerInfo_RaceLength,正赛长度
 $Portal_Multiplayer_ServerInfo_QualifyLength,排位赛
 $Portal_Store_Item_IncludedLiveries,包含涂装
-$Menu_PurchasePopup_PackAvailableButton_Text,内容包中提供
+$Menu_PurchasePopup_PackAvailableButton_Text,组合包中提供
 $gameplay_setting_start_mode_selection_rolling,滚动发车
 $gameplay_setting_scoring_system_selection_historic,经典
 $gameplay_setting_scoring_system_selection_pole,杆位
@@ -4190,7 +4190,7 @@ $Portal_NewsFeed_PersonEnteredCompetition,%s 参加了竞赛 %s
 $Portal_NewsFeed_Entry_Generic_ItemWasDiscounted,%s 在商店中降价 %s
 $PitItem_PitstopCancelled,进站已取消
 $Portal_NewsFeed_Entry_Generic_ItemWasAdded,商店中新增了 %s
-$Portal_Store_YouCanOnlyAddOnePackToCartAtATime,一次只能结算一个内容包。
+$Portal_Store_YouCanOnlyAddOnePackToCartAtATime,一次只能结算一个组合包。
 $simbridge_source_editors_car_3899_description,"2014款Citroen WTCC C-Elysee是前轮驱动工程的杰作。
 它快如闪电，但这份原始潜力也意味着在极限状态下相当难驾驭。如果你能降服它，Elysee就是2014年房车赛场上那个众矢之的。"
 $InGame_DTMHud_Overlay_Shared_StopAndGoPenalty_Text,停走处罚
@@ -6687,11 +6687,11 @@ $Portal_Store_AfterPurchase,购买后钱包余额
 $Portal_Store_Details,详情
 $Portal_Store_Item_CarDescription,"购买车辆时可自行选择配套涂装。
 
-购买整个车辆级别会始终更划算。"
+购买该组别的全部车辆更划算。"
 $Portal_Store_Item_TrackDescription,"每条赛道均包含所有可用布局。
 关注赛道包，可更优惠地购买内容组合。"
-$Portal_Store_Item_PackDescription,"内容包是一组打包的内容。
-购买内容包比单独购买商品更划算。"
+$Portal_Store_Item_PackDescription,"组合包内含多项商品。
+购买组合包比单独购买商品更划算。"
 $simbridge_source_editors_car_5767_description,"KTM X-BOW GT4 是 KTM X-Bow 的极限封闭式赛道版本。
 由 Reiter Engineering 在巴伐利亚 Kirchanschöring 为热门的 GT4 组别打造，采用全碳纤维底盘、高效空气动力学设计，以及一台输出 353 hp 的四缸涡轮增压发动机。"
 $Portal_Store_ShortTimeOffers,限时优惠
@@ -6706,7 +6706,7 @@ $Portal_Store_SeeAll,查看全部
 $Portal_Store_BuySectionClassCollection,购买 %s 级别合集
 $Portal_Store_Item_ClickForFreeRide,点击免费试驾
 $Portal_Store_Item_GetCarInTheseCarDeals,相关组合包优惠
-$Portal_Store_Item_GetTrackInTheseCarDeals,此赛道包含在以下内容包优惠中
+$Portal_Store_Item_GetTrackInTheseCarDeals,以下优惠组合包包含这条赛道
 $Portal_Competitions_CompetitionChallenge,竞赛挑战
 $Portal_Competitions_LeaderboardChallenge,排行榜挑战
 $Portal_Store_Tracks,赛道
@@ -6737,7 +6737,7 @@ $Portal_Index_OurIndustryLeadingSoundEngineGivesYouTheMostRealisticAndBreathtaki
 $Portal_Index_Multiplayer,多人游戏
 $Portal_Index_GetOnlineAndTestYourSkillsAgainstOtherRacersOrSetupYourPrivateServerAndRaceWithFriends,上线与其他车手比拼技术，或搭建私人服务器与好友竞速。
 $Portal_Index_Championship,锦标赛
-$Portal_Index_CreateAChampionshipWithYourPersonalCarClassAndTrackSelection,按你选择的车辆级别和赛道创建锦标赛。
+$Portal_Index_CreateAChampionshipWithYourPersonalCarClassAndTrackSelection,按你选择的车辆组别和赛道创建锦标赛。
 $Portal_Index_SinglePlayer,单人游戏
 $Portal_Index_GetSomeLapsUnderYourBeltInOurPracticeModeOrDoAQuickSingleRaceAgainstTheAi,在练习模式中积累圈数，或与 AI 进行一场快速单人比赛。
 $Portal_Index_RealCars,真实赛车
@@ -6775,9 +6775,9 @@ $Portal_SiteNav_Faq,常见问题
 $Portal_SiteNav_Account,账户
 $Portal_SiteNav_Note,提醒
 $Portal_StoreItem_Description,描述
-$Portal_StoreItem_CarClassOverview,车辆级别概览
-$Portal_StoreItem_CarsTracksIncludedInThisPack,此内容包包含的车辆与赛道
-$Portal_StoreItem_PackContentDetails,内容包详情
+$Portal_StoreItem_CarClassOverview,车辆组别概览
+$Portal_StoreItem_CarsTracksIncludedInThisPack,此组合包包含的车辆与赛道
+$Portal_StoreItem_PackContentDetails,组合包详情
 $Portal_StoreItem_LayoutsIncludedInTrack,赛道包含的布局
 $Portal_ModalFaq_StoreFaq,商店常见问题
 $simbridge_source_editors_car_5786_description,"650S GT3 是 McLaren 最新一代专注赛道的赛车，为征战全球各地的 GT3 锦标赛而设计与优化。
@@ -7151,7 +7151,7 @@ $Portal_Multiplayer_HideNonFavorite,仅收藏
 $Portal_Multiplayer_HideNotOwned,仅已拥有赛道
 $Portal_Multiplayer_HidePrivate,私人
 $Portal_Multiplayer_Raceline,行车线
-$Portal_Multiplayer_SearchTipText,输入你想比赛的任意车辆级别、赛道或服务器名称。
+$Portal_Multiplayer_SearchTipText,输入你想比赛的任意车辆组别、赛道或服务器名称。
 $Portal_Multiplayer_SearchTitle,搜索
 $Portal_Multiplayer_Shift,换挡
 $Portal_Multiplayer_Steer,反打方向辅助
@@ -7173,8 +7173,8 @@ $Portal_Modal_EnterNewPresetName,输入新的预设名称
 $Portal_LiverySelection_SelectAiOpponents,选择 AI 对手
 $Portal_LiverySelection_GarageSpots,车库车位
 $Portal_LiverySelection_Apply,应用
-$Portal_LiverySelection_AddCarClass,车辆级别
-$Portal_LiverySelection_SearchForClassCarTeam,搜索级别、车辆、车队
+$Portal_LiverySelection_AddCarClass,车辆组别
+$Portal_LiverySelection_SearchForClassCarTeam,搜索组别、车辆或车队
 $Portal_LiverySelection_AddCarModelFrom,车型
 $Portal_LiverySelection_AddLiveryFrom,涂装
 $Portal_LiverySelectionTree_Selection,选择
@@ -7638,7 +7638,7 @@ $Menu_Options_Keybinding_Control___Activate_Sixth_MGU_preset,MGU 预设 6
 $Menu_Options_Keybinding_Control___Activate_Third_MGU_preset,MGU 预设 3
 $Menu_Options_Keybinding_Control___MGU_preset_Decr,MGU 预设 -
 $Menu_Options_Keybinding_Control___MGU_preset_Incr,MGU 预设 +
-$InGame_Message_MGU_Preset,MGU预设
+$InGame_Message_MGU_Preset,MGU 预设
 $InGame_Message_Discharge_Rate,放电速率
 $simbridge_source_editors_car_11474_description,Formula RaceRoom X-22 是方程式赛车的新标杆。V6 涡轮混动发动机输出超过1000hp；勾勒出优美车身轮廓的空气动力学设计，专为近距离缠斗而生。可调发动机图谱与 MGU-K 模式、3种轮胎配方，以及 Halo 视野选项，让你与下一场胜利之间再无阻碍。
 $simbridge_source_editors_car_11536_description,BMW 2022年的 GT3 利器，速度与凶悍外形一样出众；它也是新一代“对车手友好”的 GT 赛车之一，搭载最新的 KW 悬挂技术。这台前沿赛车已为 BMW 拿下多场胜利，包括2023年 Dubai 24 Hours。
@@ -7957,3 +7957,5 @@ $simbridge_source_editors_car_14161_description,"这款改款 911 Cup 于 2025 �
 $simbridge_source_editors_track_trackitem_9656_description,"第戎-普勒努瓦赛道坐落在法国勃艮第的丘陵间，靠近第戎市。赛道于 1972 年 5 月启用，为举办 1977 年法国大奖赛而延长至现在的 3.801 公里。
 这里举办过六场 F1 大奖赛，分别是 1974、1977、1979、1981 和 1984 年的法国大奖赛，以及 1982 年的瑞士大奖赛。1979 年，让-皮埃尔·雅布依为雷诺拿下 F1 涡轮增压赛车的首胜，同场的吉尔·维伦纽夫和勒内·阿尔努则为第二名展开了轮对轮的较量。如今，法国 FFSA GT 锦标赛仍在这里举行。
 赛道按顺时针方向行驶，共有 12 个弯，高低落差约 30 米，节奏流畅，平均速度很高。"
+$InGame_GarageScreen_CarSetup_Box4WD_Title_Text,四轮驱动
+$Portal_Global_Eula,最终用户许可协议

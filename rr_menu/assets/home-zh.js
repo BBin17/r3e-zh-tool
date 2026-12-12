@@ -115,6 +115,7 @@
   }
 
   const driveCounts = [
+    [null, [[5, '32ab9c91ad258756'], [4, 'b0da4fb88de26258']], count => `${count} 圈`],
     [[4, '154b49db5fd0cc04'], [[5, '3cb8d07c4a5d28b9']], count => `最多 ${count} 辆赛车`],
     [null, [[14, '390da2c6f040861c']], count => `每轮 ${count} 分钟`],
     [null, [[4, '34aaa379e981c8a8']], count => `${count} 分钟`],
@@ -431,12 +432,40 @@
   }
 
   function driveTranslation(parent, text, dictionary) {
+    if (parent.matches('.皱 span')) return storeCardTranslation(parent, text, config.store) ?? text;
+    if (parent.matches('.樯')) {
+      return text.split(' · ').map(part => {
+        const mass = /^([\d.,]+)\s*kg with driver$/i.exec(part);
+        if (mass) return mass[1] + ' 公斤（含车手）';
+        const power = /^([\d.,]+)\s*hp$/i.exec(part);
+        if (power) return power[1] + ' 马力';
+        return ({ RWD: '后轮驱动', FWD: '前轮驱动', AWD: '全轮驱动', '4WD': '四轮驱动' })[part.toUpperCase()] ?? part;
+      }).join(' · ');
+    }
+    if (parent.matches('.皆 dl dd')) {
+      return text.split(' · ').map(part => {
+        const grade = /^FIA grade (\d\w?)$/i.exec(part);
+        if (grade) return 'FIA ' + grade[1] + ' 级';
+        const more = /^(.+) and (\d+) more$/.exec(part);
+        if (more) return more[1] + '，另有 ' + more[2] + ' 项赛事';
+        return config.drive.trackDetails[textKey(part.toLowerCase())] ??
+          config.store.text[textKey(part)] ?? part.replace(/ and more$/, ' 等');
+      }).join(' · ');
+    }
+    if (parent.matches('.譋')) {
+      const parts = text.split(' · ');
+      if (parts.length > 1 && parts.some(part => /^\d+ layouts?$/i.test(part))) {
+        const id = textKey(parts[0]);
+        parts[0] = config.store.countries[id] ?? config.leaderboards.countries[id] ?? parts[0];
+        text = parts.join(' · ').replace(/\b(\d+) layouts?\b/gi, '$1 种布局');
+      }
+    }
     if (parent.matches('header.铇 .铄')) {
       const [mode, ...rest] = text.split(' · ');
       const translated = dictionary[textKey(mode)];
       if (rest.length && translated !== undefined) return [translated, ...rest].join(' · ');
     }
-    if (parent.matches('.熽, .謈 span, .途 .逘, .熌, .熃, .疹 .嫝, .疑, .瓬, .铉, .譋')) {
+    if (parent.matches('.熽, .謈 span, .途 .逘, .熌, .熃, .疹 .嫝, .疑, .瓬, .铉, .譋, .樍, .皼 .壂')) {
       for (const [before, after, render] of driveCounts) text = replaceCount(text, before, after, render);
       if (textKey(text.slice(-20)) === '340cb9992d9c0447') {
         text = `${text.slice(0, -20)} · 与我同组`;
@@ -609,11 +638,11 @@
     return null;
   }
 
-  function refresh() {
+  function translate(root, collectLabels) {
     const section = sectionForPage();
     if (section !== lastSection) restore();
     lastSection = section;
-    const labels = new Set();
+    const visible = [];
     if (!section || !document.body) return { active: Boolean(section), labels: [] };
 
     const page = config[section];
@@ -637,7 +666,7 @@
     const wizard = section === 'gameOptions' && /^\/game-menu\/options\/controls\/wizard\/?$/.test(location.pathname)
       ? config.controlWizard : null;
     const profileText = section === 'profile' ? profileTranslations(page) : null;
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const foundText = new Map();
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const source = originalText(node);
@@ -682,7 +711,9 @@
         const percentile = parent.matches('.鱨') && matchLabel(text,
           /^(?<word>.{4})(?<value>\d+(?:\.\d+)?)%$/, { word: '1bb795b4aa6517ae' });
         if (percentile) chinese = `前 ${percentile.value}%`;
-        const duration = parent.matches('.崃 .崛') && /^(?:(.+?)[,，]\s*)?(\d+(?:\.\d+)?)\s+([a-z]+)$/i.exec(text);
+        const lapRace = parent.matches('.崛') && /^(\d+) laps?(?:[,，]\s*(.+))?$/i.exec(text);
+        if (lapRace) chinese = `${lapRace[1]} 圈${lapRace[2] ? '，' + (page.text[textKey(lapRace[2])] ?? lapRace[2]) : ''}`;
+        const duration = !lapRace && parent.matches('.崃 .崛') && /^(?:(.+?)[,，]\s*)?(\d+(?:\.\d+)?)\s+([a-z]+)$/i.exec(text);
         if (duration) {
           const [, prefix, amount, unit] = duration;
           const translated = durationUnits[textKey(unit.toLowerCase())];
@@ -721,18 +752,20 @@
       const target = source.replace(text, () => chinese);
       foundText.set(node, { source, target });
       if (node.data !== target) node.data = target;
-      if (parent.getClientRects().length) labels.add(chinese);
+      if (collectLabels) visible.push([parent, chinese]);
     }
     for (const [node, { source, target }] of translatedText) {
-      if (!foundText.has(node) && node.data === target) node.data = source;
+      if (foundText.has(node) || (node.isConnected && !root.contains(node))) continue;
+      if (node.data === target) node.data = source;
+      translatedText.delete(node);
     }
-    translatedText.clear();
     for (const item of foundText) translatedText.set(...item);
 
     const toolbarAttributes = config.toolbar.attributes ?? {};
     const pageAttributes = page.attributes ?? {};
     for (const name of new Set([...Object.keys(toolbarAttributes), ...Object.keys(pageAttributes)])) {
-      for (const element of document.querySelectorAll(`[${name}]`)) {
+      const elements = root.querySelectorAll(`[${name}]`);
+      for (const element of root.hasAttribute(name) ? [root, ...elements] : elements) {
         const attributes = translatedAttributes.get(element) ?? new Map();
         const current = element.getAttribute(name);
         const previous = attributes.get(name);
@@ -758,17 +791,48 @@
       }
     }
     for (const [element, attributes] of translatedAttributes) {
+      for (const name of attributes.keys()) {
+        if (!element.hasAttribute(name)) attributes.delete(name);
+      }
       if (!element.isConnected || !attributes.size) translatedAttributes.delete(element);
     }
+    // Batch layout reads after all writes. Only manual refresh and the initial
+    // injection need visible labels for the diagnostic result.
+    const labels = new Set();
+    for (const [parent, text] of visible) if (parent.getClientRects().length) labels.add(text);
     return { active: true, section, labels: [...labels] };
   }
 
-  function schedule() {
-    if (queued || stopped) return;
+  let dirtyRoot;
+  let lastPath;
+  function refresh(collectLabels = true) {
+    const section = sectionForPage();
+    // Profile and setup labels depend on other cards and read-only input values.
+    const full = collectLabels || lastPath !== location.pathname || section === 'profile' ||
+      section === 'carSetup' || !dirtyRoot?.isConnected || !document.body?.contains(dirtyRoot);
+    const root = full ? document.body : dirtyRoot;
+    dirtyRoot = null;
+    lastPath = location.pathname;
+    try { return translate(root, collectLabels); }
+    finally { observer.takeRecords(); } // Discard only our own synchronous writes.
+  }
+
+  function schedule(records) {
+    if (stopped) return;
+    if (!Array.isArray(records)) dirtyRoot = document.body;
+    else for (const {target} of records) {
+      if (dirtyRoot === document.body) break;
+      const element = target.nodeType === Node.ELEMENT_NODE ? target : target.parentElement;
+      if (!element?.isConnected) { dirtyRoot = document.body; break; }
+      if (!dirtyRoot) dirtyRoot = element;
+      while (dirtyRoot && !dirtyRoot.contains(element)) dirtyRoot = dirtyRoot.parentElement;
+      if (!dirtyRoot) dirtyRoot = document.body;
+    }
+    if (queued) return;
     queued = true;
     requestAnimationFrame(() => {
       queued = false;
-      if (!stopped) refresh();
+      if (!stopped) refresh(false);
     });
   }
 
@@ -777,7 +841,7 @@
   const observer = new MutationObserver(schedule);
   observer.observe(document.documentElement, {
     subtree: true, childList: true, characterData: true, attributes: true,
-    attributeFilter: ['placeholder', 'title'],
+    attributeFilter: ['placeholder', 'title', 'aria-label'],
   });
   globalThis.navigation?.addEventListener('navigatesuccess', schedule);
   globalThis[key] = {

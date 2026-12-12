@@ -11,8 +11,8 @@ internal sealed class HudLocalization
 {
     private const string FontName = "r3eracezh";
     private const string ReceiptName = "receipt.json";
-    private const int Version = 6;
-    private const int TranslationRevision = 5;
+    private const int Version = 7;
+    private const int TranslationRevision = 6;
     private static readonly Regex Digest = new(@"\A[0-9a-f]{64}\z");
     private static readonly Lazy<JsonObject> Definitions =
         new(() => JsonNode.Parse(Assets.Read("HudTranslations.json"))!.AsObject());
@@ -37,8 +37,13 @@ internal sealed class HudLocalization
     private sealed record PanelHash(string Original, string Localized);
     private sealed record Receipt(string Hud, int Version, int Revision, string Font, Dictionary<string, PanelHash> Panels);
 
-    private string Panel(string name) => name == "message_box"
-        ? Path.Combine(Path.GetDirectoryName(hud)!, "message_box", name) : Path.Combine(hud, name);
+    private string Panel(string name) => Path.Combine(Path.GetDirectoryName(hud)!, name switch
+    {
+        "message_box" => "message_box",
+        "connection_error" => "error",
+        "replay_progress" => "replay",
+        _ => "hud"
+    }, name);
     private string Manifest(string name) => FileOps.Direct(Path.Combine(Panel(name), "manifest.json"));
     private string Font(string name) => FileOps.Direct(Path.Combine(Panel(name), "fonts", FontName + ".ttf"));
     private static string Original(string folder, string name) => FileOps.Direct(Path.Combine(folder, name + ".json"));
@@ -52,15 +57,15 @@ internal sealed class HudLocalization
         throw new InvalidOperationException("正在进行另一项 HUD 操作，请稍后重试。");
     }
 
-    private static HashSet<string> Expected(int version) => version switch
-    {
-        1 => ["timing_panel", "pit_limiter", "status_strip"],
-        2 => Names.Where(name => name is not ("message_log" or "message_box" or "start_procedure")).ToHashSet(),
-        3 or 4 => Names.Where(name => name is not ("message_box" or "start_procedure")).ToHashSet(),
-        5 => Names.Where(name => name != "start_procedure").ToHashSet(),
-        Version => Names.ToHashSet(),
-        _ => throw new InvalidDataException("此 HUD 备份需要兼容的汉化工具版本。")
-    };
+    // A receipt must match the catalog of its own version, including on upgrade.
+    private static readonly string[] LegacyPanels = ["timing_panel", "pit_limiter", "status_strip",
+        "mfd", "standings", "message_log", "message_box", "start_procedure"];
+    private static HashSet<string> Expected(int version) => version == Version ? Names.ToHashSet() :
+        LegacyPanels.Take(version switch
+        {
+            1 => 3, 2 => 5, 3 or 4 => 6, 5 => 7, 6 => 8,
+            _ => throw new InvalidDataException("此 HUD 备份需要兼容的汉化工具版本。")
+        }).ToHashSet();
 
     private Receipt ReadReceipt()
     {
@@ -121,7 +126,9 @@ internal sealed class HudLocalization
         try
         {
             if (!Directory.Exists(backups)) return "待安装";
-            return Verify(backups, ReadReceipt()) ? "已安装" : "待恢复";
+            var receipt = ReadReceipt();
+            if (!Verify(backups, receipt)) return "待恢复";
+            return receipt.Version == Version && receipt.Revision == TranslationRevision ? "已安装" : "待更新";
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
         {
@@ -319,6 +326,13 @@ internal sealed class HudLocalization
             if (!required.Remove(id) || element["type"]?.GetValue<string>() != "text" || !element.ContainsKey("value"))
                 throw new InvalidDataException($"{name} 的 {id} HUD 组件已变化。");
             var value = element["value"];
+            if (name == "instrument_pod" && id == "drsCount__match1")
+            {
+                var count = Expression("int", Signal("drsNumActivationsLeft"));
+                if (!JsonNode.DeepEquals(value, Expression("concat", count.DeepClone(), " left")))
+                    throw new InvalidDataException("DRS 剩余次数的显示规则已变化。");
+                value = Expression("concat", "剩余 ", count, " 次");
+            }
             if (messages[id] is { } signal && !JsonNode.DeepEquals(value, Signal(signal.GetValue<string>())))
                 throw new InvalidDataException($"{name} 的 {id} HUD 消息信号已变化。");
             if (expected[id] is JsonObject table)

@@ -1,0 +1,50 @@
+<Window x:Class="R3eZh.AboutWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Style="{StaticResource AppWindow}" Title="关于" Icon="app.ico" ShowInTaskbar="False"
+    WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Width="432" SizeToContent="Height">
+    <Window.Resources>
+        <Style TargetType="Hyperlink">
+            <Setter Property="Foreground" Value="{DynamicResource SoftBrush}"/>
+            <EventSetter Event="RequestNavigate" Handler="Navigate"/>
+        </Style>
+    </Window.Resources>
+    <StackPanel Margin="24,20,24,22">
+        <DockPanel>
+            <Image Source="app-icon-preview.png" Width="62" Height="62" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,15,0"/>
+            <StackPanel VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="R3E 汉化工具" FontWeight="SemiBold" FontSize="19"/>
+                    <TextBlock x:Name="VersionText" Style="{StaticResource Caption}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </StackPanel>
+                <TextBlock Style="{StaticResource Caption}" Text="RaceRoom 非官方中文汉化工具" Margin="0,6,0,0"/>
+            </StackPanel>
+        </DockPanel>
+        <Grid Margin="0,24,0,20" TextElement.FontSize="13">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="27"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Style="{StaticResource Caption}" Text="开发者"/>
+            <TextBlock Grid.Column="1" Text="BBin17"/>
+            <TextBlock Grid.Column="2"><Hyperlink x:Name="Releases">GitHub 发布记录 ↗</Hyperlink></TextBlock>
+            <TextBlock Grid.Row="1" Style="{StaticResource Caption}" Text="QQ 交流群"/>
+            <TextBlock x:Name="Group" Grid.Row="1" Grid.Column="1" Text="1128386065"/>
+        </Grid>
+        <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource RuleBrush}" Padding="0,15,0,20">
+            <StackPanel TextElement.Foreground="{DynamicResource MutedBrush}" TextElement.FontSize="12">
+                <TextBlock>摄影　 Steffen Prößdorf　<Hyperlink NavigateUri="https://commons.wikimedia.org/wiki/File:2023-05-28_Motorsport,_DTM,_Oschersleben_1DX_5319_by_Stepro.jpg">91 号（含改绘）</Hyperlink></TextBlock>
+                <TextBlock Margin="0,7,0,0">授权　 <Hyperlink NavigateUri="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Hyperlink>　 RR　<Hyperlink NavigateUri="https://raceroom.wpenginepowered.com/wp-content/uploads/2015/10/cropped-mstile-310x310-300x300.png">图标</Hyperlink> · <Hyperlink NavigateUri="https://game.raceroomracing.com/assets/Bfc7VK9b.svg">字标</Hyperlink></TextBlock>
+            </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Click="CopyGroup" Content="复制群号" Margin="0,0,10,0"/>
+            <Button Content="关闭" MinWidth="76" IsCancel="True" IsDefault="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

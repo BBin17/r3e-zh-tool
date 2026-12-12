@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 
 namespace R3eZh;
@@ -21,12 +22,22 @@ public partial class MainWindow : Window
     private string menuStatus = "未启用";
     private string? loggedGame;
     private bool launchModeLoaded;
+    private bool light;
+    private string? translationCount;
 
     public MainWindow()
     {
         InitializeComponent();
         Title = $"{Installation.Name} v{Installation.Version}";
         VersionText.Text = $"v{Installation.Version}";
+        MaxHeight = SystemParameters.WorkArea.Height;
+        SourceInitialized += (_, _) => SetTitleIcon(System.Windows.Media.VisualTreeHelper.GetDpi(this));
+        DpiChanged += (_, e) => SetTitleIcon(e.NewDpi);
+        StateChanged += (_, _) =>
+        {
+            MaximizeIcon.Data = (System.Windows.Media.Geometry)FindResource(
+                WindowState == WindowState.Maximized ? "Icon.shrink" : "Icon.max");
+        };
         Loaded += async (_, _) =>
         {
             try { translation = Installation.ReadPreference(); }
@@ -36,6 +47,43 @@ public partial class MainWindow : Window
             await Run("正在检测 RaceRoom…", () => Detect(null));
             if (Installation.Official && !busy) await CheckUpdate(false);
         };
+    }
+
+    private void SetTitleIcon(DpiScale dpi)
+    {
+        // WPF otherwise stretches the first 16 px ICO frame in the title bar.
+        if (Icon is BitmapFrame { Decoder: { } decoder })
+            TitleIcon.Source = decoder.Frames.MinBy(frame => Math.Abs(frame.PixelWidth - TitleIcon.Width * dpi.DpiScaleX));
+    }
+
+    private void ThemeClick(object sender, RoutedEventArgs e)
+    {
+        light = !light;
+        Application.Current.Resources.MergedDictionaries[0] = new ResourceDictionary
+        {
+            Source = new Uri(System.Windows.Navigation.BaseUriHelper.GetBaseUri(this), light ? "Light.xaml" : "Dark.xaml")
+        };
+        ThemeIcon.Data = (System.Windows.Media.Geometry)FindResource(light ? "Icon.moon" : "Icon.sun");
+        ThemeButton.ToolTip = light ? "切换到深色外观" : "切换到浅色外观";
+    }
+
+    private void MinimizeClick(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);
+
+    private void MaximizeClick(object sender, RoutedEventArgs e)
+    {
+        if (WindowState == WindowState.Maximized) SystemCommands.RestoreWindow(this);
+        else SystemCommands.MaximizeWindow(this);
+    }
+
+    private void CloseClick(object sender, RoutedEventArgs e) => Close();
+
+    private void FitArtwork(object sender, SizeChangedEventArgs e)
+    {
+        // The car occupies the right 60% of the drawing. Keep its nose clear of the controls.
+        var available = Hero.ActualWidth - HeroContent.Margin.Left - LaunchActions.ActualWidth - 23;
+        var width = Math.Min(available / 0.602, Hero.ActualHeight * 3.34);
+        Artwork.Height = Math.Max(1, Math.Round(width / 3));
+        Artwork.Width = Artwork.Height * 3;
     }
 
     private async Task Detect(string? path)
@@ -48,12 +96,12 @@ public partial class MainWindow : Window
         GamePath.Text = game ?? "尚未选择";
         gameBuild = gameVersion = "未读取";
         FileDetails.Text = "";
-        BasicSummary.Text = "";
+        translationCount = null;
+        Backup.Visibility = Visibility.Collapsed;
         if (game is null)
         {
             GameStatus.Text = "未检测到 RaceRoom";
-            GameStatus.Foreground = (System.Windows.Media.Brush)FindResource("HeroCaptionBrush");
-            LaunchStatus.Text = "请确认游戏已通过 Steam 安装，或手动选择目录。";
+            FileDetails.Text = "请确认游戏已通过 Steam 安装，或手动选择目录。";
             GameFilesToggle.IsChecked = true;
             basicStatus = "等待选择游戏";
             hudStatus = "待检测";
@@ -62,8 +110,6 @@ public partial class MainWindow : Window
         }
         var selected = game;
         GameStatus.Text = "已检测到 RaceRoom";
-        GameStatus.Foreground = (System.Windows.Media.Brush)FindResource("HeroDetectedBrush");
-        LaunchStatus.Text = "基础文本、网页菜单和赛中 HUD";
         await ReadBaseStatus(selected);
         try { hudStatus = await Task.Run(() => new HudLocalization(selected).Status()); }
         catch (Exception ex) { hudStatus = "读取失败"; Log($"赛中 HUD：{ex.Message}"); }
@@ -79,10 +125,12 @@ public partial class MainWindow : Window
             gameBuild = state.Build ?? "未读取";
             gameVersion = exeVersion ?? "未读取";
             basicStatus = state.Patched ? "已汉化" : "未安装";
-            BasicSummary.Text = $"{state.Cjk:N0} 条中文译文 · {state.Backups:N0} 份原版备份";
+            translationCount = !state.Patched ? null : state.Matched is int count
+                ? $"匹配 {count:N0} 条" : $"含中文 {state.Cjk:N0} 条";
+            Backup.Visibility = state.CanRestore ? Visibility.Visible : Visibility.Collapsed;
             var size = state.Size >= 1L << 20 ? $"{state.Size / (double)(1L << 20):F2} MB" : $"{state.Size / 1024.0:F0} KB";
             FileDetails.Text = $"Build {state.Build ?? "—"}  |  RRRE64 {exeVersion ?? "—"}    " +
-                $"原文 {state.Pairs:N0}    中文 {state.Cjk:N0}    备份 {state.Backups:N0}    大小 {size}";
+                $"原文 {state.Pairs:N0}    含中文 {state.Cjk:N0}    备份 {state.Backups:N0}    大小 {size}";
             if (state.Patched && !state.CanRestore) Log("未找到匹配的基础文本原版备份。");
             if (!string.Equals(loggedGame, selected, StringComparison.OrdinalIgnoreCase))
             {
@@ -94,17 +142,18 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             basicStatus = "读取失败";
-            BasicSummary.Text = "展开「游戏与文件」查看游戏目录，或打开「操作日志」查看原因。";
+            translationCount = null;
+            Backup.Visibility = Visibility.Collapsed;
+            FileDetails.Text = "基础文本读取失败，请检查游戏目录，或打开「操作日志」查看原因。";
             Log($"基础文本：{ex.Message}");
         }
     }
 
     private void RefreshComponents()
     {
-        BasicStatus.Text = basicStatus;
-        BasicStatus.Foreground = (System.Windows.Media.Brush)FindResource(
-            basicStatus == "已汉化" ? "ReadyBrush" : "MutedBrush");
-        Components.Text = $"网页菜单：{menuStatus}    赛中 HUD：{hudStatus}";
+        BasicStatus.ShowStatus(basicStatus, basicStatus == "已汉化" ? translationCount : null);
+        MenuStatus.ShowStatus(menuStatus == "未启用" && game is not null ? "随游戏启动" : menuStatus);
+        HudStatus.ShowStatus(hudStatus);
     }
 
     private void SetTranslationLabel() => TranslationPath.Text = translation is null ? "内置译文" : Path.GetFileName(translation);
@@ -292,27 +341,23 @@ public partial class MainWindow : Window
             RefreshComponents();
             try
             {
+                menuStatus = includeMenu ? "等待游戏页面" : "已跳过";
+                RefreshComponents();
                 if (includeMenu)
                 {
-                    menu = new MenuLocalization();
-                    menu.Start(message =>
+                    var session = menu = new MenuLocalization();
+                    session.Start(Log, state => _ = Dispatcher.InvokeAsync(() =>
                     {
-                        _ = Dispatcher.InvokeAsync(() =>
-                        {
-                            if (message.StartsWith("网页菜单已汉化", StringComparison.Ordinal)) menuStatus = "已应用";
-                            else if (message.StartsWith("网页菜单：", StringComparison.Ordinal)) menuStatus = "准备失败";
-                            RefreshComponents();
-                            Log(message);
-                        });
-                    });
+                        if (menu != session) return;
+                        menuStatus = state;
+                        RefreshComponents();
+                    }));
                 }
                 await Task.Run(() =>
                 {
                     Steam.RequireClientFor(option);
                     Steam.Launch(start, includeMenu);
                 });
-                menuStatus = includeMenu ? "等待游戏页面" : "已跳过";
-                RefreshComponents();
                 Log($"已请求启动 RaceRoom · {option.Title}");
             }
             catch
@@ -350,9 +395,11 @@ public partial class MainWindow : Window
     {
         if (menu is null) return;
         var active = menu;
-        await active.Stop();
-        active.Dispose();
         menu = null;
+        menuStatus = "已停用";
+        RefreshComponents();
+        try { await active.Stop(); }
+        finally { active.Dispose(); }
     }
 
     private async void UpdateClick(object sender, RoutedEventArgs e)
@@ -370,8 +417,9 @@ public partial class MainWindow : Window
                 }));
                 await StopMenu();
                 Updater.StartHelper(staged.Directory, staged.Hash);
+                // The watcher may already have exited. Avoid calling Close inside OnClosing.
                 exitReady = true;
-                Close();
+                _ = Dispatcher.InvokeAsync(Close);
             });
             return;
         }
@@ -401,7 +449,7 @@ public partial class MainWindow : Window
                 throw;
             }
             UpdateStatus.Text = pendingUpdate is null ? "未发现新版本" : "发现新版本";
-            UpdateButton.Content = pendingUpdate is null ? "检查更新" : $"下载更新 {pendingUpdate.Tag}";
+            UpdateLabel.Text = pendingUpdate is null ? "检查更新" : $"下载更新 {pendingUpdate.Tag}";
             if (pendingUpdate is not null) Log($"发现新版本 {pendingUpdate.Tag}。");
             else if (manual) Log("未发现新版本。");
         }, showError: manual);
@@ -413,7 +461,7 @@ public partial class MainWindow : Window
     private void DiagnosticsClick(object sender, RoutedEventArgs e)
     {
         var paths = string.Join("、", menu?.Paths ?? []);
-        Copy($"R3E 汉化工具诊断\n{VersionDetails}\n基础文本：{basicStatus}\n{Components.Text}\n菜单页面：{paths}", "已复制诊断。");
+        Copy($"R3E 汉化工具诊断\n{VersionDetails}\n基础文本：{basicStatus}\n网页菜单：{menuStatus}    赛中 HUD：{hudStatus}\n菜单页面：{paths}", "已复制诊断。");
     }
 
     private void FeedbackClick(object sender, RoutedEventArgs e)
@@ -440,32 +488,7 @@ public partial class MainWindow : Window
 
     private void SponsorClick(object sender, RoutedEventArgs e) => new SponsorWindow(this).ShowDialog();
 
-    private void AboutClick(object sender, RoutedEventArgs e)
-    {
-        const string group = "1128386065";
-        var panel = new StackPanel { Margin = new Thickness(20) };
-        panel.Children.Add(new TextBlock
-        {
-            Text = $"{Installation.Name}\n版本 {Installation.Version}\n开发者 BBin17\nQQ 交流群 {group}",
-            LineHeight = 23, Margin = new Thickness(0, 0, 0, 12)
-        });
-        var actions = new WrapPanel();
-        var copy = new Button { Content = "复制群号" };
-        copy.Click += (_, _) => { Copy(group, "已复制 QQ 群号。"); };
-        var website = new Button { Content = "发布页" };
-        website.Click += (_, _) => OpenShell(Updater.Project + "/releases");
-        actions.Children.Add(copy);
-        actions.Children.Add(website);
-        panel.Children.Add(actions);
-        var dialog = new Window
-        {
-            Title = "关于 R3E 汉化工具", Owner = this, Content = panel, Width = 365,
-            SizeToContent = SizeToContent.Height, ResizeMode = ResizeMode.NoResize,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Style = (Style)FindResource("AppWindow")
-        };
-        dialog.ShowDialog();
-    }
+    private void AboutClick(object sender, RoutedEventArgs e) => new AboutWindow(this).ShowDialog();
 
     private static void OpenShell(string target)
     {
@@ -481,8 +504,9 @@ public partial class MainWindow : Window
             {
                 SetBusy(true);
                 await StopMenu();
+                // The watcher may already have exited. Avoid calling Close inside OnClosing.
                 exitReady = true;
-                Close();
+                _ = Dispatcher.InvokeAsync(Close);
             }
         }
         base.OnClosing(e);

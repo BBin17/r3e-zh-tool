@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Geometry x:Key="Icon.sun">M 12 8 a 4 4 0 1 0 0 8 4 4 0 1 0 0 -8 Z M12 1.7v2.1m0 16.4v2.1M1.7 12h2.1m16.4 0h2.1M4.7 4.7l1.6 1.6m11.4 11.4 1.6 1.6m0-14.6-1.6 1.6M6.3 17.7l-1.6 1.6</Geometry>
+    <Geometry x:Key="Icon.moon">M21 13.3A9.3 9.3 0 1 1 10.7 3 7.4 7.4 0 0 0 21 13.3Z</Geometry>
+
+    <Geometry x:Key="Icon.max">M 5.5 4.5 h 13 q 1 0 1 1 v 13 q 0 1 -1 1 h -13 q -1 0 -1 -1 v -13 q 0 -1 1 -1 Z</Geometry>
+    <Geometry x:Key="Icon.shrink">M8 7V4h12v12h-3 M 5 8 h 10 q 1 0 1 1 v 10 q 0 1 -1 1 h -10 q -1 0 -1 -1 v -10 q 0 -1 1 -1 Z</Geometry>
+    <Geometry x:Key="Icon.close">M5 5l14 14M19 5 5 19</Geometry>
+    <Geometry x:Key="Icon.play">M5 3.9c0-1.4 1.4-2.2 2.6-1.5L21 10.6c1.1.7 1.1 2.2 0 2.9L7.6 21.6C6.4 22.3 5 21.5 5 20.1Z</Geometry>
+    <Geometry x:Key="Icon.steam">M1.3 14a11 11 0 1 0-.25-3l5.8 2.43a3.1 3.1 0 0 1 1.7-.56l3-4.14a4.3 4.3 0 1 1 4.47 4.54l-4.29 3.07a3.36 3.36 0 0 1-6.64.44Zm14.46-2.02a3.03 3.03 0 1 0 0-6.06 3.03 3.03 0 1 0 0 6.06Zm0-.77a2.26 2.26 0 1 0 0-4.52 2.26 2.26 0 1 0 0 4.52Z M6 16.4l2.02.85a1.67 1.67 0 0 0 1.32-3.06l-1.96-.84A2.65 2.65 0 1 1 6 16.4Z</Geometry>
+    <Geometry x:Key="Icon.chevron">M5.5 9l6.5 6.5L18.5 9</Geometry>
+    <Geometry x:Key="Icon.shield">M12 2 4 5.2v6.2c0 4.8 3 7.9 8 10.5 5-2.6 8-5.7 8-10.5V5.2L12 2Z M8.5 11.6l2.4 2.5 4.8-5</Geometry>
+    <Geometry x:Key="Icon.undo">M3.5 4.5V10H9 M4 9.5a8.5 8.5 0 1 1 1 7.2</Geometry>
+    <Geometry x:Key="Icon.lang">M2 6h11M7.5 3v3m3.5.5C10 11 7 14.5 2.5 17M4.4 9.3a14 14 0 0 0 6.8 6.3M12 21l4.8-12L22 21m-8.5-3.5h7</Geometry>
+    <Geometry x:Key="Icon.web">M 5 4 h 14 q 2.5 0 2.5 2.5 v 11.5 q 0 2.5 -2.5 2.5 h -14 q -2.5 0 -2.5 -2.5 v -11.5 q 0 -2.5 2.5 -2.5 Z M2.5 9.5h19M6.1 6.8h.1m3.2 0h.1m-2.8 6.4h6.5m-6.5 3.4h10.6</Geometry>
+    <Geometry x:Key="Icon.gauge">M3.5 19a10 10 0 1 1 17 0H3.5Z M6 13H5m3-4-.8-.8M12 7V6m7 7h-1m-6 2 5-6 M 12 13.6 a 1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 1 0 0 -2.8 Z</Geometry>
+    <Geometry x:Key="Icon.tick">M4 12l5 5L20 6</Geometry>
+    <Geometry x:Key="Icon.clock">M 12 2.5 a 9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0 -19 Z M12 6.6v5.6l3.4 2</Geometry>
+    <Geometry x:Key="Icon.folder">M2.2 7V5.6A1.7 1.7 0 0 1 4 4h5l2.5 2.6H20a1.8 1.8 0 0 1 1.8 1.8V18a1.9 1.9 0 0 1-2 2H4a1.9 1.9 0 0 1-1.8-2Z M2.3 10h19.4</Geometry>
+    <Geometry x:Key="Icon.terminal">M 4.8 4 h 14.4 q 2.5 0 2.5 2.5 v 11.4 q 0 2.5 -2.5 2.5 h -14.4 q -2.5 0 -2.5 -2.5 v -11.4 q 0 -2.5 2.5 -2.5 Z M6.2 9l3 3.1-3 3.1m6.2 0h5</Geometry>
+    <Geometry x:Key="Icon.message">M21 14.5a3 3 0 0 1-3 3h-8l-6.5 4v-15A2.5 2.5 0 0 1 6 4h12a3 3 0 0 1 3 3Z M8 9h8m-8 4h5</Geometry>
+    <Geometry x:Key="Icon.copy">M 10.1 8 h 8.8 q 2.1 0 2.1 2.1 v 8.8 q 0 2.1 -2.1 2.1 h -8.8 q -2.1 0 -2.1 -2.1 v -8.8 q 0 -2.1 2.1 -2.1 Z M15 5.1V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v9.5A1.5 1.5 0 0 0 4 15h1</Geometry>
+    <Geometry x:Key="Icon.refresh">M20.5 4v5h-5M3.5 20v-5h5M20 9A8.6 8.6 0 0 0 4.2 8M4 15a8.6 8.6 0 0 0 15.8 1</Geometry>
+    <Geometry x:Key="Icon.book">M12 6Q8 3 2 4.5v14Q8 17 12 20q4-3 10-1.5v-14Q16 3 12 6v14Z</Geometry>
+    <Geometry x:Key="Icon.heart">M20.5 5.6a5.3 5.3 0 0 0-7.6 0l-.9 1-.9-1a5.3 5.3 0 0 0-7.6 7.5L12 21l8.5-7.9a5.4 5.4 0 0 0 0-7.5Z</Geometry>
+    <Geometry x:Key="Icon.info">M 12 2.5 a 9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0 -19 Z M12 11v5.5m0-9v.1</Geometry>
+    <Geometry x:Key="Icon.desktop">M 4 3.5 h 16 q 2 0 2 2 v 10 q 0 2 -2 2 h -16 q -2 0 -2 -2 v -10 q 0 -2 2 -2 Z M12 17.5v3M8 21h8</Geometry>
+    <Geometry x:Key="Icon.vr">M3 6h18l1.5 10-2 2H16l-3-3h-2l-3 3H3.5l-2-2L3 6Z M7 11v1m10-1v1</Geometry>
+    <Geometry x:Key="Icon.dxvk">M12 2l9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10</Geometry>
+    <Geometry x:Key="Icon.ask">M 12 2.5 a 9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0 -19 Z M9 9a3 3 0 1 1 4 3c-.9.5-1 1-1 2m0 2.9v.1</Geometry>
+</ResourceDictionary>

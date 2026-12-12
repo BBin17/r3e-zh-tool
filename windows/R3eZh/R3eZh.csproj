@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>R3E-ZH-Tool</AssemblyName>
-    <Version Condition="'$(Version)' == ''">0.4.1-preview.6</Version>
+    <Version Condition="'$(Version)' == ''">0.4.3-preview.3</Version>
     <DefineConstants Condition="'$(NativeOfficial)' == 'true' and '$(LegacyPythonUpgrade)' == 'true'">$(DefineConstants);LEGACY_PYTHON_UPGRADE</DefineConstants>
     <ApplicationIcon>../../app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -20,6 +20,8 @@
     <EmbeddedResource Include="HudTranslations.json" LogicalName="HudTranslations.json" />
     <Resource Include="../../app.ico" Link="app.ico" />
     <Resource Include="../../app-icon-preview.png" Link="app-icon-preview.png" />
+    <Resource Include="Art/Manthey-91-color.png" />
+    <Resource Include="Art/RaceRoom.png" />
     <Resource Include="../../docs/images/donate/wechat-card.png" Link="donate/wechat-card.png" />
     <Resource Include="../../docs/images/donate/alipay-card.png" Link="donate/alipay-card.png" />
     <EmbeddedResource Include="../../translations/zh-translations.csv" LogicalName="zh-translations.csv" Condition="'$(TranslationPackDir)' == ''" />

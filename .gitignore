@@ -31,3 +31,4 @@ Windows-SSH.local.md
 # .NET 本机编译缓存
 /windows/**/bin/
 /windows/**/obj/
+/icons/node_modules/

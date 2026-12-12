@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-label="R3E 汉化工具">
+<defs>
+<clipPath id="cut"><path d="M32 2H68C77 2 82.3 2.9 87.4 6C95.5 11 98 17.6 98 32V68C98 82.4 95.5 89 87.4 94C82.3 97.1 77 98 68 98H32C23 98 17.7 97.1 12.6 94C4.5 89 2 82.4 2 68V32C2 17.6 4.5 11 12.6 6C17.7 2.9 23 2 32 2Z"/></clipPath>
+<linearGradient id="black" x2="0.18" y2="1"><stop stop-color="#212224"/><stop offset="0.54" stop-color="#0a0a0b"/><stop offset="1" stop-color="#080808"/></linearGradient>
+<linearGradient id="red" x2="0.18" y2="1"><stop stop-color="#f3111e"/><stop offset=".46" stop-color="#e00814"/><stop offset="1" stop-color="#ca0011"/></linearGradient>
+<linearGradient id="edge" x2=".4" y2="1"><stop stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+</defs>
+<g clip-path="url(#cut)">
+<path fill="url(#black)" d="M0 0H100V100H0Z"/>
+<path fill="url(#red)" d="M0 50L100 50V100H0Z"/>
+<g id="rr" transform="translate(8.000 3.160) scale(0.84)">
+<g transform="scale(6.25)"><path fill="#e00814" fill-rule="evenodd" d="M1.23 4H2.89L2.42 5.9H.78ZM2.5 6H3.67L3.4 7.05H2.23Z" />
+<path fill="#fff" fill-rule="evenodd" d="M3.1 2H4.7L4.15 3.91H2.63ZM4.98 .94H6.23L5.91 2H4.7Z" />
+<g transform="translate(.1 0) scale(.99 1)"><path fill="#fff" fill-rule="evenodd" d="M4.0 7L5.15 3H9.15Q10.47 3 10 4.2L9.85 4.82Q9.64 5.46 8.87 5.57Q9.43 5.72 9.19 6.49L9.05 7H7.84L8.08 6H5.5L5.2 7ZM6.06 4L5.77 5H8.5L8.78 4Z" />
+<g transform="translate(5.15 0)"><path fill="#e00814" fill-rule="evenodd" d="M4.0 7L5.15 3H9.15Q10.47 3 10 4.2L9.85 4.82Q9.64 5.46 8.87 5.57Q9.43 5.72 9.19 6.49L9.05 7H7.84L8.08 6H5.5L5.2 7ZM6.06 4L5.77 5H8.5L8.78 4Z" />
+</g></g></g></g>
+<g transform="scale(6.25)"><path fill="#ffffff" fill-rule="evenodd" d="M1.55 14L4.5 9H6.15L7.32 14H5.9L5.7 13H3.4L2.9 14ZM4 12H5.5L5.23 10Z" />
+<path fill="#ffffff" fill-rule="evenodd" d="M10 8.97H11.85L12 10H14.42L14.16 11H13.1Q12.6 12.1 11.65 12.85L13.76 13.58L13.05 14.6Q11.8 14.3 10.5 13.6L8.2 14.55L7.72 13.5L9.8 12.77L8.89 11.3H10.27L10.94 12.05L11.84 11H8.6L8.82 10H10.32Z" />
+</g><path d="M32 2H68C77 2 82.3 2.9 87.4 6C95.5 11 98 17.6 98 32V68C98 82.4 95.5 89 87.4 94C82.3 97.1 77 98 68 98H32C23 98 17.7 97.1 12.6 94C4.5 89 2 82.4 2 68V32C2 17.6 4.5 11 12.6 6C17.7 2.9 23 2 32 2Z" fill="none" stroke="url(#edge)" stroke-width="1.05"/>
+</g></svg>

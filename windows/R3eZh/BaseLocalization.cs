@@ -22,6 +22,7 @@ internal sealed class BaseLocalization(string game)
         [property: JsonPropertyName("time")] string Time,
         [property: JsonPropertyName("source")] string Source,
         [property: JsonPropertyName("applied")] int Applied);
+    private const int MatchVersion = 2;
     private sealed record Match(
         [property: JsonPropertyName("version")] int Version,
         [property: JsonPropertyName("languages")] string[] Languages,
@@ -29,13 +30,15 @@ internal sealed class BaseLocalization(string game)
         [property: JsonPropertyName("translations_sha256")] string TranslationsHash,
         [property: JsonPropertyName("output_sha256")] string OutputHash,
         [property: JsonPropertyName("pairs")] int Pairs,
-        [property: JsonPropertyName("cjk")] int Cjk);
+        [property: JsonPropertyName("cjk")] int Cjk,
+        [property: JsonPropertyName("matched")] int Matched,
+        [property: JsonPropertyName("built_in")] bool BuiltIn);
     private sealed record Manifest(
         [property: JsonPropertyName("backups")] List<Backup> Backups,
         [property: JsonPropertyName("installs")] List<Installation> Installs,
         [property: JsonPropertyName("localization_match")] Match? LocalizationMatch);
 
-    internal sealed record State(string? Build, int Cjk, int Backups, bool Patched, bool CanRestore, int Pairs, long Size);
+    internal sealed record State(string? Build, int Cjk, int Backups, bool Patched, bool CanRestore, int Pairs, long Size, int? Matched);
 
     private Manifest ReadManifest()
     {
@@ -170,7 +173,8 @@ internal sealed class BaseLocalization(string game)
     private static Match? Verified(Manifest manifest, string hash, string? build)
     {
         var cache = manifest.LocalizationMatch;
-        return cache is { Version: 1, Languages: not null, Cjk: >= 0 } && cache.Cjk <= cache.Pairs &&
+        return cache is { Version: MatchVersion, Languages: not null, Cjk: >= 0, Matched: > 0 } &&
+            cache.Cjk <= cache.Pairs && cache.Matched <= cache.Pairs &&
             cache.Languages.SequenceEqual(Localization.TargetLanguages) && cache.OutputHash == hash && cache.Build == build
             ? cache : null;
     }
@@ -194,7 +198,7 @@ internal sealed class BaseLocalization(string game)
             try { restorable = Restorable(manifest, data, hash, build) is not null; }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
-        return new State(build, cjk, manifest.Backups.Count, patched, restorable, cached?.Pairs ?? english!.Count, data.LongLength);
+        return new State(build, cjk, manifest.Backups.Count, patched, restorable, cached?.Pairs ?? english!.Count, data.LongLength, cached?.Matched);
     }
 
     private void RequireUnchanged(string hash, string? build)
@@ -214,7 +218,9 @@ internal sealed class BaseLocalization(string game)
         var input = Assets.LoadTranslations(preference);
         var tableHash = FileOps.Hash(input.Bytes);
         var manifest = ReadManifest();
-        if (Verified(manifest, hash, build)?.TranslationsHash == tableHash &&
+        var builtIn = string.IsNullOrWhiteSpace(preference);
+        if (Verified(manifest, hash, build) is { } verifiedMatch &&
+            verifiedMatch.TranslationsHash == tableHash && verifiedMatch.BuiltIn == builtIn &&
             Matching(manifest, hash, build) is { } cachedBackup)
         {
             CleanPreviousBackups(manifest, cachedBackup.Entry, log);
@@ -225,6 +231,16 @@ internal sealed class BaseLocalization(string game)
         var (version, plain) = JcaCipher.Decode(original);
         var document = Localization.Read(plain);
         var containsChinese = document.Sections.Where(Target).Any(section => section.Pairs.Any(item => HasChinese(item.Value)));
+        // The default table must also undo custom translations for keys it omits.
+        // Never use an unmatched backup, or change a language outside the target pair.
+        var existing = Matching(manifest, hash, build);
+        var defaults = builtIn && existing is { } baseline
+            ? Localization.Read(JcaCipher.Decode(baseline.Bytes).Plain).Sections.Where(Target)
+                .ToDictionary(s => s.Language, s => s.Pairs.ToDictionary(p => p.Key, p => p.Value))
+            : null;
+        var english = document.Sections.Single(section => section.Language == "en_GB");
+        var emptyEnglish = (defaults?["en_GB"] ?? english.Pairs.ToDictionary(p => p.Key, p => p.Value))
+            .Where(p => string.IsNullOrWhiteSpace(p.Value)).Select(p => p.Key).ToHashSet();
         var matched = new HashSet<string>();
         var changes = 0;
         foreach (var section in document.Sections.Where(Target))
@@ -232,8 +248,16 @@ internal sealed class BaseLocalization(string game)
             for (var i = 0; i < section.Pairs.Count; i++)
             {
                 var (key, value) = section.Pairs[i];
-                if (!translations.TryGetValue(key, out var translation)) continue;
-                matched.Add(key);
+                if (translations.TryGetValue(key, out var translation))
+                    matched.Add(key);
+                else
+                {
+                    if (!builtIn) continue;
+                    translation = defaults?[section.Language].GetValueOrDefault(key) ?? value;
+                    // Empty car descriptions have a visible Spanish placeholder on some builds.
+                    if (section.Language == "es_ES" && translation == "** VACÍO **" && emptyEnglish.Contains(key))
+                        translation = "";
+                }
                 if (value == translation) continue;
                 section.Pairs[i] = (key, translation);
                 changes++;
@@ -241,12 +265,11 @@ internal sealed class BaseLocalization(string game)
         }
         if (matched.Count == 0) throw new InvalidDataException("译文表与游戏文件没有匹配条目。");
         log($"译文匹配 {matched.Count:N0}/{translations.Count:N0} 个键。");
-        var english = document.Sections.Single(section => section.Language == "en_GB");
-        var cache = new Match(1, Localization.TargetLanguages, build, tableHash, hash,
-            english.Pairs.Count, english.Pairs.Count(item => HasChinese(item.Value)));
+        var cache = new Match(MatchVersion, Localization.TargetLanguages, build, tableHash, hash,
+            english.Pairs.Count, english.Pairs.Count(item => HasChinese(item.Value)), matched.Count, builtIn);
         if (changes == 0)
         {
-            if (Matching(manifest, hash, build) is { } matchedBackup)
+            if (existing is { } matchedBackup)
             {
                 RequireUnchanged(hash, build);
                 var verified = manifest with { LocalizationMatch = cache };
@@ -256,7 +279,6 @@ internal sealed class BaseLocalization(string game)
             return "匹配条目的译文已一致。";
         }
 
-        var existing = Matching(manifest, hash, build);
         if (existing is null)
         {
             if (containsChinese || manifest.Installs.Any(item => item.OutputHash == hash))

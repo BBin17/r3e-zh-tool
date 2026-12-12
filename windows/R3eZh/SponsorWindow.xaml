@@ -1,7 +1,7 @@
 <Window x:Class="R3eZh.SponsorWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Style="{StaticResource AppWindow}" Background="{StaticResource SurfaceBrush}"
+    Style="{StaticResource AppWindow}"
     Title="赞助" Icon="app.ico" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
     ResizeMode="NoResize" Width="530" SizeToContent="Height">
     <Grid Margin="22,18,22,16">

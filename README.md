@@ -1,4 +1,6 @@
-# R3E 工具箱
+# R3E 汉化工具已停止维护
+
+请前往以下新地址下载 **R3E 工具箱** 并获取后续更新。
 
 https://github.com/BBin17/r3e-toolbox
 
